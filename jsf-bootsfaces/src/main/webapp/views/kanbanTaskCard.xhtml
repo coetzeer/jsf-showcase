@@ -51,7 +51,7 @@
         </div>
         
         <!-- Click to open detail -->
-        <p:ajax event="click" listener="#{kanbanBean.selectTask(task)}" 
+        <f:ajax event="click" listener="#{kanbanBean.selectTask(task)}" 
                 oncomplete="PF('taskDialog').show()" process="@this"/>
     </div>
 </ui:composition>
