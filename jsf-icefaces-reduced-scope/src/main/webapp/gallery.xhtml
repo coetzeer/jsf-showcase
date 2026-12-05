@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ace="http://www.icefaces.org/icefaces/components">
+<h:head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Orchestra · ICEfaces ACE Gallery</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+
+    <h:outputStylesheet library="css" name="gallery.css"/>
+</h:head>
+<h:body>
+<div class="gallery-shell">
+
+    <header class="gallery-header">
+        <div class="gallery-heading">
+            <p class="eyebrow">Orchestra · Reduced-scope module</p>
+            <h1>ICEfaces ACE 4.3.0 component gallery</h1>
+            <p class="lede">
+                Native ICEfaces ACE components on JSF 2.3 (Mojarra via JoinFaces
+                4.7.12) and Spring Boot 2.7.18. This module intentionally demonstrates
+                the UI library instead of the full Orchestra application.
+            </p>
+        </div>
+        <div class="gallery-meta">
+            <span class="pill">JSF 2.3 · javax</span>
+            <span class="pill">Mojarra</span>
+            <span class="pill">Spring DI</span>
+            <span class="pill">Port 9194</span>
+        </div>
+    </header>
+
+    <h:form id="galleryForm" prependId="false">
+
+        <ace:messages showSummary="true" showDetail="true" styleClass="gallery-messages"/>
+        <ace:growlMessages autoHide="true" displayDuration="5000"/>
+
+        <ace:tabSet selectedIndex="#{galleryBean.activeTab}" styleClass="gallery-tabs">
+
+            <ace:tabPane label="Task board">
+                <div class="gallery-grid">
+                    <section class="gallery-card">
+                        <h2>Create a task</h2>
+                        <p class="muted">
+                            <code>ace:textEntry</code>, <code>ace:textAreaEntry</code>,
+                            <code>ace:simpleSelectOneMenu</code>,
+                            <code>ace:checkboxButton</code>, <code>ace:dateTimeEntry</code>,
+                            <code>ace:pushButton</code>
+                        </p>
+
+                        <ace:panel header="Form controls" styleClass="ace-panel">
+                            <div class="field">
+                                <ace:textEntry value="#{galleryBean.newTitle}" label="Title"
+                                               placeholder="e.g. Draft the weekly review"
+                                               required="true"
+                                               requiredMessage="A title is required."/>
+                            </div>
+
+                            <div class="field">
+                                <ace:simpleSelectOneMenu value="#{galleryBean.newPriority}"
+                                                         label="Priority">
+                                    <f:selectItems value="#{galleryBean.priorityOptions}"/>
+                                </ace:simpleSelectOneMenu>
+                            </div>
+
+                            <div class="field">
+                                <ace:dateTimeEntry value="#{galleryBean.newDueDate}"
+                                                   label="Due date" renderAsPopup="true"/>
+                            </div>
+
+                            <div class="field">
+                                <ace:textEntry value="#{galleryBean.newEstimate}" type="number"
+                                               min="1" max="8" label="Estimate (points)"/>
+                            </div>
+
+                            <div class="field">
+                                <ace:checkboxButton value="#{galleryBean.newImportant}"
+                                                    label="Mark as important"/>
+                            </div>
+
+                            <div class="field">
+                                <ace:textAreaEntry value="#{galleryBean.newNotes}" label="Notes"
+                                                   rows="2"
+                                                   placeholder="Optional context for the task"/>
+                            </div>
+
+                            <ace:pushButton value="Add task" action="#{galleryBean.addTask}"
+                                            styleClass="btn btn-primary">
+                                <ace:ajax execute="@form" render="@form"/>
+                            </ace:pushButton>
+                        </ace:panel>
+                    </section>
+
+                    <section class="gallery-card">
+                        <h2>At a glance</h2>
+                        <p class="muted">
+                            <code>ace:progressBar</code>, <code>ace:sliderEntry</code>
+                        </p>
+
+                        <ace:progressBar value="#{galleryBean.completionPercent}"
+                                         styleClass="gallery-progress"/>
+
+                        <div class="stat-row">
+                            <div class="stat">
+                                <span class="stat-value">#{galleryBean.openCount}</span>
+                                <span class="stat-label">open</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">#{galleryBean.completedCount}</span>
+                                <span class="stat-label">done</span>
+                            </div>
+                        </div>
+
+                        <div class="field spacer">
+                            <ace:sliderEntry value="#{galleryBean.newEstimate}" min="1" max="8"
+                                             label="Estimate (slider)" showLabels="true"/>
+                        </div>
+                    </section>
+                </div>
+
+                <section class="gallery-card">
+                    <div class="card-heading">
+                        <div>
+                            <h2>Task queue</h2>
+                            <p class="muted">
+                                <code>ace:dataTable</code>, <code>ace:column</code>,
+                                sorting, pagination and <code>ace:linkButton</code> row actions
+                            </p>
+                        </div>
+                        <div class="filter-row">
+                            <ace:textEntry value="#{galleryBean.search}"
+                                           placeholder="Filter tasks…" label="Filter"
+                                           labelPosition="left"/>
+                            <ace:pushButton value="Filter" action="#{galleryBean.refresh}"
+                                            styleClass="btn btn-secondary">
+                                <ace:ajax execute="@form" render="@form"/>
+                            </ace:pushButton>
+                        </div>
+                    </div>
+
+                    <ace:dataTable value="#{galleryBean.visibleTasks}" var="task"
+                                   paginator="true" rows="5" styleClass="gallery-table">
+                        <ace:column headerText="Task" sortBy="#{task.title}">
+                            <span class="task-title">#{task.title}</span>
+                            <span class="task-sub">#{task.notes}</span>
+                        </ace:column>
+                        <ace:column headerText="Priority" sortBy="#{task.priority}">
+                            <span class="priority priority-#{task.priorityKey}">#{task.priority}</span>
+                        </ace:column>
+                        <ace:column headerText="Status" sortBy="#{task.status}">
+                            #{task.status}
+                        </ace:column>
+                        <ace:column headerText="Due" sortBy="#{task.dueDate}">
+                            <h:outputText value="#{task.dueDate}">
+                                <f:convertDateTime pattern="yyyy-MM-dd"/>
+                            </h:outputText>
+                        </ace:column>
+                        <ace:column headerText="Actions">
+                            <ace:linkButton value="Done" action="#{galleryBean.toggleDone(task)}"
+                                            styleClass="btn btn-xs btn-success">
+                                <ace:ajax execute="@this" render="@form"/>
+                            </ace:linkButton>
+                            <ace:linkButton value="Delete" action="#{galleryBean.deleteTask(task)}"
+                                            styleClass="btn btn-xs btn-danger">
+                                <ace:ajax execute="@this" render="@form"/>
+                            </ace:linkButton>
+                        </ace:column>
+                    </ace:dataTable>
+                </section>
+            </ace:tabPane>
+
+            <ace:tabPane label="Layout &amp; overlays">
+                <section class="gallery-card">
+                    <h2>Panels and dialogs</h2>
+                    <p class="muted">
+                        <code>ace:panel</code>, <code>ace:pushButton</code>, <code>ace:dialog</code>
+                    </p>
+
+                    <ace:panel header="ace:panel" toggleable="true" collapsed="false"
+                               styleClass="ace-panel">
+                        <p>
+                            ICEfaces panels are toggleable, themable containers. The
+                            component model is noticeably different from PrimeFaces and
+                            BootsFaces, which is why the full-app conversion is deferred.
+                        </p>
+                    </ace:panel>
+
+                    <p class="spacer">
+                        <ace:pushButton value="Open ace:dialog" action="#{galleryBean.openDetails}"
+                                        styleClass="btn btn-primary">
+                            <ace:ajax execute="@this" render="@form"/>
+                        </ace:pushButton>
+                    </p>
+                </section>
+            </ace:tabPane>
+
+            <ace:tabPane label="Component notes">
+                <section class="gallery-card">
+                    <h2>What this gallery deliberately leaves out</h2>
+                    <p>
+                        The full Orchestra application needs a fast task editor, smart
+                        filters, drag-and-drop Kanban, and BuJo daily/monthly logs. Those
+                        views are not copied here because ICEfaces uses a different
+                        component model and several PrimeFaces components have no direct
+                        equivalent.
+                    </p>
+                    <p class="muted">
+                        Notable differences: <code>p:commandLink</code> maps to
+                        <code>ace:linkButton</code>, <code>p:selectBooleanCheckbox</code> to
+                        <code>ace:checkboxButton</code>, and there is no
+                        <code>ace:dataList</code> or <code>ace:remoteCommand</code>.
+                    </p>
+                </section>
+            </ace:tabPane>
+
+        </ace:tabSet>
+
+        <ace:dialog header="ace:dialog" visible="#{galleryBean.detailsVisible}"
+                    modal="true" width="480">
+            <h:panelGroup rendered="#{not empty galleryBean.selectedTask}">
+                <p class="task-title">#{galleryBean.selectedTask.title}</p>
+                <p>#{galleryBean.selectedTask.notes}</p>
+                <p>
+                    Priority:
+                    <span class="priority priority-#{galleryBean.selectedTask.priorityKey}">#{galleryBean.selectedTask.priority}</span>
+                    · Status: #{galleryBean.selectedTask.status}
+                    · Estimate: #{galleryBean.selectedTask.estimate} pts
+                </p>
+            </h:panelGroup>
+            <h:panelGroup rendered="#{empty galleryBean.selectedTask}">
+                <p>This dialog is controlled by the <code>visible</code> attribute.</p>
+                <p class="muted">
+                    In the full application it would host the task editor or the
+                    list/tag management forms.
+                </p>
+            </h:panelGroup>
+
+            <p class="spacer">
+                <ace:pushButton value="Close" action="#{galleryBean.closeDetails}"
+                                styleClass="btn btn-secondary">
+                    <ace:ajax execute="@this" render="@form"/>
+                </ace:pushButton>
+            </p>
+        </ace:dialog>
+
+    </h:form>
+
+    <footer class="gallery-footer">
+        Reduced-scope gallery · see <code>docs/adr/0006-reduced-scope-gallery-modules.md</code>
+        for scope and rationale.
+    </footer>
+</div>
+</h:body>
+</html>

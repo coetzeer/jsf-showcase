@@ -151,6 +151,9 @@
         <module>jsf-bootsfaces</module>
         <module>jsf-butterfaces</module>
         <module>jsf-icefaces</module>
+        <module>jsf-bootsfaces-reduced-scope</module>
+        <module>jsf-butterfaces-reduced-scope</module>
+        <module>jsf-icefaces-reduced-scope</module>
     </modules>
 
     <profiles>
@@ -185,6 +188,32 @@
             </modules>
         </profile>
         <profile>
+            <id>jsf-bootsfaces-reduced-scope</id>
+            <modules>
+                <module>jsf-bootsfaces-reduced-scope</module>
+            </modules>
+        </profile>
+        <profile>
+            <id>jsf-butterfaces-reduced-scope</id>
+            <modules>
+                <module>jsf-butterfaces-reduced-scope</module>
+            </modules>
+        </profile>
+        <profile>
+            <id>jsf-icefaces-reduced-scope</id>
+            <modules>
+                <module>jsf-icefaces-reduced-scope</module>
+            </modules>
+        </profile>
+        <profile>
+            <id>reduced-scope</id>
+            <modules>
+                <module>jsf-bootsfaces-reduced-scope</module>
+                <module>jsf-butterfaces-reduced-scope</module>
+                <module>jsf-icefaces-reduced-scope</module>
+            </modules>
+        </profile>
+        <profile>
             <id>all-modules</id>
             <modules>
                 <module>jsf-mojarra</module>
@@ -192,6 +221,9 @@
                 <module>jsf-bootsfaces</module>
                 <module>jsf-butterfaces</module>
                 <module>jsf-icefaces</module>
+                <module>jsf-bootsfaces-reduced-scope</module>
+                <module>jsf-butterfaces-reduced-scope</module>
+                <module>jsf-icefaces-reduced-scope</module>
             </modules>
         </profile>
     </profiles>

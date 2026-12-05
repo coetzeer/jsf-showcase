@@ -10,13 +10,42 @@ A multi-module Maven project demonstrating various JSF implementations and UI co
 
 ```
 jsf-showcase/
-├── pom.xml                          # Parent POM with dependency management
-├── jsf-mojarra/                     # Spring Boot 4.0.0 + Mojarra 4.1.1 + PrimeFaces 14 + Weld 5.1.2 (port 9090)
-├── jsf-myfaces/                     # Spring Boot 3.4.3 + MyFaces (JoinFaces 5.4.2) + PrimeFaces 14 + Spring DI (port 9091)
-├── jsf-bootsfaces/                  # Spring Boot 2.7.18 + Mojarra 2.3.x (JoinFaces 4.7.12) + BootsFaces + Weld 3.1.9 (port 9092)
-├── jsf-butterfaces/                 # Spring Boot 2.7.18 + MyFaces (JoinFaces 4.7.12) + ButterFaces + Spring DI (port 9093)
-└── jsf-icefaces/                    # Spring Boot 2.7.18 + Mojarra 2.3.19 + ICEfaces ACE 4.3.0 + Weld 3.1.9 (port 9094)
+├── pom.xml                                  # Parent POM with dependency management
+├── jsf-mojarra/                             # Spring Boot 4.0.0 + Mojarra 4.1.1 + PrimeFaces 14 + Weld 5.1.2 (port 9090)
+├── jsf-myfaces/                             # Spring Boot 3.4.3 + MyFaces (JoinFaces 5.4.2) + PrimeFaces 14 + Spring DI (port 9091)
+├── jsf-bootsfaces/                          # Spring Boot 2.7.18 + Mojarra (JoinFaces 4.7.12) + BootsFaces + Weld 3.1.9 (port 9092) — full app pending
+├── jsf-butterfaces/                         # Spring Boot 2.7.18 + MyFaces (JoinFaces 4.7.12) + ButterFaces + Spring DI (port 9093) — full app pending
+├── jsf-icefaces/                            # Spring Boot 2.7.18 + Mojarra 2.3.19 + ICEfaces ACE 4.3.0 + Weld 3.1.9 (port 9094) — full app pending
+├── jsf-bootsfaces-reduced-scope/            # Native BootsFaces gallery + Spring DI (port 9192)
+├── jsf-butterfaces-reduced-scope/           # Native ButterFaces gallery + Spring DI (port 9193)
+└── jsf-icefaces-reduced-scope/              # Native ICEfaces ACE gallery + Spring DI (port 9194)
 ```
+
+### Full Application vs. Reduced-Scope Galleries
+
+The two PrimeFaces modules (`jsf-mojarra`, `jsf-myfaces`) implement the complete
+"Orchestra" application described in this document. The three vendor modules
+(`jsf-bootsfaces`, `jsf-butterfaces`, `jsf-icefaces`) still contain copied
+PrimeFaces views and are **not** complete Orchestra implementations; they are
+kept untouched for a later, deliberate conversion.
+
+Because those vendor libraries do not provide many of the components the full
+application needs, each vendor also has a **reduced-scope gallery** module. A
+gallery is a single `gallery.xhtml` page that exercises the library's native
+components against an in-memory task list. It is meant to prove that the stack
+boots and that the components render; it is not a replacement for Orchestra.
+
+| Gallery module | Vendor components demonstrated |
+|----------------|-------------------------------|
+| `jsf-bootsfaces-reduced-scope` | `b:dataTable`/`b:dataTableColumn`, `b:commandButton`/`b:commandLink`, `b:selectOneMenu`, `b:datepicker`, `b:progressBar`, `b:tabView`/`b:tab`, `b:modal`, `b:messages` |
+| `jsf-butterfaces-reduced-scope` | `b:table`/`b:column`, `b:text`, `b:textArea`, `b:number`, `b:checkBox`, `b:calendar`, `b:labeledContainer`, `b:section`, `b:modalPanel`, `b:tooltip`, `b:commandLink` |
+| `jsf-icefaces-reduced-scope` | `ace:dataTable`/`ace:column`, `ace:textEntry`, `ace:textAreaEntry`, `ace:simpleSelectOneMenu`, `ace:dateTimeEntry`, `ace:checkboxButton`, `ace:sliderEntry`, `ace:pushButton`, `ace:linkButton`, `ace:tabSet`/`ace:tabPane`, `ace:panel`, `ace:dialog`, `ace:progressBar` |
+
+The galleries use Spring DI (`@Component` + `@SessionScope`), no JPA/H2, and no
+`web.xml`; JoinFaces auto-configuration supplies the Faces servlet. Because
+Spring Boot 2.7 cannot read Java 27 bytecode, the galleries compile to Java 21
+bytecode while still running on the Java 27 JDK. See
+[ADR 0006](adr/0006-reduced-scope-gallery-modules.md) for the full rationale.
 
 ### Technology Stack Summary
 
@@ -27,6 +56,9 @@ jsf-showcase/
 | jsf-bootsfaces | 2.7.18 | Mojarra 2.3.x via JoinFaces 4.7.12 | BootsFaces 1.5.0 | Weld 3.1.9 | 9092 |
 | jsf-butterfaces | 2.7.18 | MyFaces via JoinFaces 4.7.12 | ButterFaces 3.5.0 | Spring DI | 9093 |
 | jsf-icefaces | 2.7.18 | Mojarra 2.3.19 | ICEfaces ACE 4.3.0 | Weld 3.1.9 | 9094 |
+| jsf-bootsfaces-reduced-scope | 2.7.18 | Mojarra 2.3.x via JoinFaces 4.7.12 | BootsFaces 1.5.0 | Spring DI | 9192 |
+| jsf-butterfaces-reduced-scope | 2.7.18 | MyFaces via JoinFaces 4.7.12 | ButterFaces 3.5.0 | Spring DI | 9193 |
+| jsf-icefaces-reduced-scope | 2.7.18 | Mojarra 2.3.x via JoinFaces 4.7.12 | ICEfaces ACE 4.3.0 | Spring DI | 9194 |
 
 ## Domain Model
 
@@ -88,6 +120,7 @@ jsf-showcase/
 - CDI integration varies by module:
   - Weld CDI for Mojarra, BootsFaces, ICEfaces modules
   - Spring DI for MyFaces, ButterFaces modules
+- Reduced-scope galleries use Spring DI (`@Component` + `@SessionScope`) uniformly, with an in-memory `GalleryBean` and no persistence layer.
 
 ### View Layer
 - **JSF Facelets** (.xhtml) for all modules
@@ -106,9 +139,13 @@ jsf-showcase/
 
 ### UI Libraries Per Module
 - **PrimeFaces 14**: Comprehensive component suite (Mojarra, MyFaces modules)
-- **BootsFaces**: Bootstrap-based JSF components (BootsFaces module)
-- **ButterFaces**: Bootstrap 5 based components (ButterFaces module)
-- **ICEfaces ACE**: Advanced AJAX components (ICEfaces module)
+- **BootsFaces**: Bootstrap-based JSF components (BootsFaces module; reduced-scope gallery is the runnable demonstration)
+- **ButterFaces**: Bootstrap 5 based components (ButterFaces module; reduced-scope gallery is the runnable demonstration)
+- **ICEfaces ACE**: Advanced AJAX components (ICEfaces module; reduced-scope gallery is the runnable demonstration)
+
+The reduced-scope galleries intentionally demonstrate the native component API
+rather than the full Orchestra feature set. The original vendor modules remain
+in place but are not yet runnable full applications.
 
 ## Configuration
 
