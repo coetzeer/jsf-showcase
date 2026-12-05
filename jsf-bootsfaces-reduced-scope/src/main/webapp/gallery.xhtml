@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:b="http://bootsfaces.net/ui">
+<h:head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Orchestra · BootsFaces Gallery</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+
+    <h:outputStylesheet library="css" name="gallery.css"/>
+</h:head>
+<h:body>
+<div class="gallery-shell">
+
+    <header class="gallery-header">
+        <div class="gallery-heading">
+            <p class="eyebrow">Orchestra · Reduced-scope module</p>
+            <h1>BootsFaces 1.5.0 component gallery</h1>
+            <p class="lede">
+                Native Bootstrap 3 components on JSF 2.3 (Mojarra via JoinFaces 4.7.12)
+                and Spring Boot 2.7.18. This module intentionally demonstrates the UI
+                library instead of the full Orchestra application.
+            </p>
+        </div>
+        <div class="gallery-meta">
+            <span class="pill">JSF 2.3 · javax</span>
+            <span class="pill">Mojarra</span>
+            <span class="pill">Spring DI</span>
+            <span class="pill">Port 9192</span>
+        </div>
+    </header>
+
+    <h:form id="galleryForm" prependId="false">
+
+        <b:messages showSummary="true" showDetail="true" styleClass="gallery-messages"/>
+
+        <div class="gallery-grid">
+            <section class="gallery-card">
+                <h2>Create a task</h2>
+                <p class="muted">
+                    <code>b:inputText</code>, <code>b:inputTextarea</code>,
+                    <code>b:selectOneMenu</code>, <code>b:selectBooleanCheckbox</code>,
+                    <code>b:datepicker</code>, <code>b:commandButton</code>
+                </p>
+
+                <div class="field">
+                    <b:inputText value="#{galleryBean.newTitle}" label="Title"
+                                 placeholder="e.g. Draft the weekly review"
+                                 required="true" requiredMessage="A title is required."/>
+                </div>
+
+                <div class="field">
+                    <b:selectOneMenu value="#{galleryBean.newPriority}" label="Priority">
+                        <f:selectItems value="#{galleryBean.priorityOptions}"/>
+                    </b:selectOneMenu>
+                </div>
+
+                <div class="field">
+                    <b:datepicker value="#{galleryBean.newDueDate}" label="Due date"
+                                  placeholder="Choose a date"/>
+                </div>
+
+                <div class="field">
+                    <b:inputText value="#{galleryBean.newEstimate}" type="number"
+                                 label="Estimate (points)"/>
+                </div>
+
+                <div class="field">
+                    <b:selectBooleanCheckbox value="#{galleryBean.newImportant}"
+                                             label="Mark as important"/>
+                </div>
+
+                <div class="field">
+                    <b:inputTextarea value="#{galleryBean.newNotes}" label="Notes"
+                                     rows="2" placeholder="Optional context for the task"/>
+                </div>
+
+                <b:commandButton value="Add task" action="#{galleryBean.addTask}"
+                                 update="@form" look="primary" icon="plus"/>
+            </section>
+
+            <section class="gallery-card">
+                <h2>At a glance</h2>
+                <p class="muted">
+                    <code>b:progressBar</code>, <code>b:badge</code>, <code>b:alert</code>
+                </p>
+
+                <b:progressBar value="#{galleryBean.completionPercentText}" caption="Completion"
+                               striped="true" animated="true" look="success"/>
+
+                <div class="stat-row">
+                    <div class="stat">
+                        <span class="stat-value">#{galleryBean.openCount}</span>
+                        <span class="stat-label">open</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">#{galleryBean.completedCount}</span>
+                        <span class="stat-label">done</span>
+                    </div>
+                    <div class="stat">
+                        <b:badge value="#{galleryBean.completionPercentText}"/>
+                        <span class="stat-label">percent complete</span>
+                    </div>
+                </div>
+
+                <b:alert severity="info" closable="true"
+                         value="b:alert renders dismissible Bootstrap 3 alerts. Use it for inline guidance."/>
+            </section>
+        </div>
+
+        <section class="gallery-card">
+            <div class="card-heading">
+                <div>
+                    <h2>Task queue</h2>
+                    <p class="muted">
+                        <code>b:dataTable</code>, <code>b:dataTableColumn</code>,
+                        <code>b:commandLink</code>, sorting, pagination and row actions
+                    </p>
+                </div>
+                <div class="filter-row">
+                    <b:inputText value="#{galleryBean.search}" placeholder="Filter tasks…"/>
+                    <b:commandButton value="Filter" action="#{galleryBean.refresh}" update="@form"/>
+                </div>
+            </div>
+
+            <b:dataTable value="#{galleryBean.visibleTasks}" var="task"
+                         paginated="true" pageLength="5" striped="true" responsive="true"
+                         styleClass="gallery-table">
+                <b:dataTableColumn value="Task" orderBy="#{task.title}">
+                    <span class="task-title">#{task.title}</span>
+                    <span class="task-sub">#{task.notes}</span>
+                </b:dataTableColumn>
+                <b:dataTableColumn value="Priority" orderBy="#{task.priority}">
+                    <span class="priority priority-#{task.priorityKey}">#{task.priority}</span>
+                </b:dataTableColumn>
+                <b:dataTableColumn value="Status" orderBy="#{task.status}">
+                    #{task.status}
+                </b:dataTableColumn>
+                <b:dataTableColumn value="Due" orderBy="#{task.dueDate}">
+                    <h:outputText value="#{task.dueDate}">
+                        <f:convertDateTime pattern="yyyy-MM-dd"/>
+                    </h:outputText>
+                </b:dataTableColumn>
+                <b:dataTableColumn value="Actions">
+                    <b:commandLink value="Done" action="#{galleryBean.toggleDone(task)}"
+                                   update="@form" styleClass="btn btn-xs btn-success"/>
+                    <b:commandLink value="Details" action="#{galleryBean.selectTask(task)}"
+                                   update="@form" oncomplete="$('#detailsModal').modal('show')"
+                                   styleClass="btn btn-xs btn-default"/>
+                    <b:commandLink value="Delete" action="#{galleryBean.deleteTask(task)}"
+                                   update="@form" styleClass="btn btn-xs btn-danger"/>
+                </b:dataTableColumn>
+            </b:dataTable>
+        </section>
+
+        <section class="gallery-card">
+            <h2>Layout, tabs and overlays</h2>
+            <p class="muted">
+                <code>b:tabView</code>, <code>b:tab</code>, <code>b:panel</code>, <code>b:modal</code>
+            </p>
+
+            <b:tabView activeIndex="0">
+                <b:tab title="Overview">
+                    <b:panel title="b:panel" collapsible="true">
+                        <p>
+                            BootsFaces panels are collapsible, Bootstrap-styled containers.
+                            They are useful for secondary form groups or documentation.
+                        </p>
+                    </b:panel>
+                </b:tab>
+                <b:tab title="Component notes">
+                    <p>
+                        This gallery only uses components that exist in BootsFaces 1.5.0.
+                        The full Orchestra views in <code>jsf-bootsfaces</code> still use
+                        PrimeFaces tags and are intentionally left untouched for now.
+                    </p>
+                    <p class="muted">
+                        Notable gaps: BootsFaces has no <code>dataList</code>, no
+                        <code>fileUpload</code>, and no <code>inputNumber</code>. Use
+                        <code>b:dataTable</code>, a standard JSF upload component, and
+                        <code>b:inputText type="number"</code> instead.
+                    </p>
+                </b:tab>
+            </b:tabView>
+
+            <p class="spacer">
+                <button type="button" class="btn btn-default"
+                        onclick="$('#detailsModal').modal('show')">
+                    Open b:modal (static)
+                </button>
+            </p>
+
+            <b:modal id="detailsModal" title="b:modal" closable="true">
+                <h:panelGroup rendered="#{not empty galleryBean.selectedTask}">
+                    <p class="task-title">#{galleryBean.selectedTask.title}</p>
+                    <p>#{galleryBean.selectedTask.notes}</p>
+                    <p>
+                        Priority: <span class="priority priority-#{galleryBean.selectedTask.priorityKey}">#{galleryBean.selectedTask.priority}</span>
+                        · Status: #{galleryBean.selectedTask.status}
+                        · Estimate: #{galleryBean.selectedTask.estimate} pts
+                    </p>
+                </h:panelGroup>
+                <h:panelGroup rendered="#{empty galleryBean.selectedTask}">
+                    <p>Select a task and choose <strong>Details</strong> to populate this modal.</p>
+                </h:panelGroup>
+            </b:modal>
+        </section>
+
+    </h:form>
+
+    <footer class="gallery-footer">
+        Reduced-scope gallery · see <code>docs/adr/0006-reduced-scope-gallery-modules.md</code>
+        for scope and rationale.
+    </footer>
+</div>
+</h:body>
+</html>

@@ -6,7 +6,8 @@ help:
 	@echo ""
 	@echo "Usage: make <target>"
 	@echo ""
-	@echo "Module targets (replace MODULE with: mojarra, myfaces, bootsfaces, butterfaces, icefaces):"
+	@echo "Module targets (replace MODULE with: mojarra, myfaces, bootsfaces, butterfaces, icefaces,"
+	@echo "                 bootsfaces-reduced-scope, butterfaces-reduced-scope, icefaces-reduced-scope):"
 	@echo "  start-MODULE    Start a specific module (runs in background)"
 	@echo "  stop-MODULE     Stop a specific module"
 	@echo "  test-MODULE     Run tests for a specific module"
@@ -20,21 +21,28 @@ help:
 	@echo "  clean           Clean all modules"
 	@echo ""
 	@echo "Ports:"
-	@echo "  mojarra     -> 9090"
-	@echo "  myfaces     -> 9091"
-	@echo "  bootsfaces  -> 9092"
-	@echo "  butterfaces -> 9093"
-	@echo "  icefaces    -> 9094"
+	@echo "  mojarra                     -> 9090"
+	@echo "  myfaces                     -> 9091"
+	@echo "  bootsfaces                  -> 9092"
+	@echo "  butterfaces                 -> 9093"
+	@echo "  icefaces                    -> 9094"
+	@echo "  bootsfaces-reduced-scope    -> 9192"
+	@echo "  butterfaces-reduced-scope   -> 9193"
+	@echo "  icefaces-reduced-scope      -> 9194"
 
 # Module list
-MODULES := mojarra myfaces bootsfaces butterfaces icefaces
+MODULES := mojarra myfaces bootsfaces butterfaces icefaces \
+           bootsfaces-reduced-scope butterfaces-reduced-scope icefaces-reduced-scope
 
 # Module to port mapping
-mojarra_PORT     := 9090
-myfaces_PORT     := 9091
-bootsfaces_PORT  := 9092
-butterfaces_PORT := 9093
-icefaces_PORT    := 9094
+mojarra_PORT                     := 9090
+myfaces_PORT                     := 9091
+bootsfaces_PORT                  := 9092
+butterfaces_PORT                 := 9093
+icefaces_PORT                    := 9094
+bootsfaces-reduced-scope_PORT    := 9192
+butterfaces-reduced-scope_PORT   := 9193
+icefaces-reduced-scope_PORT      := 9194
 
 # PID file directory (absolute path)
 PID_DIR := $(CURDIR)/.pids

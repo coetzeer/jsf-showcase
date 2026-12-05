@@ -1,6 +1,6 @@
 # JSF Showcase - Orchestra Todo Application
 
-A multi-module Maven project demonstrating 5 different JSF/Spring Boot stack combinations, each implementing the same "Orchestra" todo application - a hybrid task management and Bullet Journal (BuJo) productivity app.
+A multi-module Maven project demonstrating different JSF/Spring Boot stack combinations. The two PrimeFaces modules (`jsf-mojarra`, `jsf-myfaces`) implement the full "Orchestra" todo application - a hybrid task management and Bullet Journal (BuJo) productivity app. The BootsFaces, ButterFaces and ICEfaces modules add reduced-scope native component galleries for those vendor libraries.
 
 ## Quick Start
 
@@ -20,6 +20,11 @@ A multi-module Maven project demonstrating 5 different JSF/Spring Boot stack com
 ./mvnw clean install -pl jsf-bootsfaces -am
 ./mvnw clean install -pl jsf-butterfaces -am
 ./mvnw clean install -pl jsf-icefaces -am
+
+# Reduced-scope native component galleries
+./mvnw clean install -pl jsf-bootsfaces-reduced-scope -am
+./mvnw clean install -pl jsf-butterfaces-reduced-scope -am
+./mvnw clean install -pl jsf-icefaces-reduced-scope -am
 ```
 
 ### Run a Module
@@ -38,9 +43,21 @@ A multi-module Maven project demonstrating 5 different JSF/Spring Boot stack com
 
 # ICEfaces (port 9094)
 ./mvnw spring-boot:run -pl jsf-icefaces
+
+# Reduced-scope native component galleries (ports 9192-9194)
+./mvnw spring-boot:run -pl jsf-bootsfaces-reduced-scope
+./mvnw spring-boot:run -pl jsf-butterfaces-reduced-scope
+./mvnw spring-boot:run -pl jsf-icefaces-reduced-scope
 ```
 
 Then open `http://localhost:<port>/<context-path>/` in your browser.
+
+> **Scope note:** `jsf-mojarra` and `jsf-myfaces` implement the full Orchestra
+> application. The `*-reduced-scope` modules are native component galleries, not
+> full applications. The original `jsf-bootsfaces`, `jsf-butterfaces` and
+> `jsf-icefaces` modules still contain copied PrimeFaces views and are not yet
+> runnable full applications; see
+> [ADR 0006](docs/adr/0006-reduced-scope-gallery-modules.md).
 
 ## Module Overview
 
@@ -51,6 +68,9 @@ Then open `http://localhost:<port>/<context-path>/` in your browser.
 | jsf-bootsfaces | 2.7.18 | Mojarra (JF 4.7.12) | BootsFaces | Weld 3.1.9 | 9092 | /jsf-bootsfaces |
 | jsf-butterfaces | 2.7.18 | MyFaces (JF 4.7.12) | ButterFaces | Spring DI | 9093 | /jsf-butterfaces |
 | jsf-icefaces | 2.7.18 | Mojarra 2.3.19 | ICEfaces ACE | Weld 3.1.9 | 9094 | /jsf-icefaces |
+| jsf-bootsfaces-reduced-scope | 2.7.18 | Mojarra (JF 4.7.12) | BootsFaces | Spring DI | 9192 | /jsf-bootsfaces-reduced-scope |
+| jsf-butterfaces-reduced-scope | 2.7.18 | MyFaces (JF 4.7.12) | ButterFaces | Spring DI | 9193 | /jsf-butterfaces-reduced-scope |
+| jsf-icefaces-reduced-scope | 2.7.18 | Mojarra (JF 4.7.12) | ICEfaces ACE | Spring DI | 9194 | /jsf-icefaces-reduced-scope |
 
 ## Application Features
 
@@ -80,12 +100,16 @@ jsf-showcase/
 │       ├── 0002-java-27-baseline.md
 │       ├── 0003-cdi-provider-selection.md
 │       ├── 0004-h2-in-memory-database.md
-│       └── 0005-full-test-pyramid.md
+│       ├── 0005-full-test-pyramid.md
+│       └── 0006-reduced-scope-gallery-modules.md
 ├── jsf-mojarra/
 ├── jsf-myfaces/
 ├── jsf-bootsfaces/
 ├── jsf-butterfaces/
-└── jsf-icefaces/
+├── jsf-icefaces/
+├── jsf-bootsfaces-reduced-scope/
+├── jsf-butterfaces-reduced-scope/
+└── jsf-icefaces-reduced-scope/
 ```
 
 Each module contains:
@@ -116,6 +140,10 @@ Each module contains:
 - **BootsFaces 1.5** - Bootstrap-based components
 - **ButterFaces 3.5** - Bootstrap 5 components
 - **ICEfaces ACE 4.3** - AJAX push components
+
+The three vendor libraries are demonstrated by the `*-reduced-scope` gallery
+modules. Those galleries compile to Java 21 bytecode because Spring Boot 2.7
+cannot read Java 27 class files at runtime; they still run on the Java 27 JDK.
 
 ### CDI Providers
 - **Weld 5.1.2** - Jakarta CDI reference (Mojarra, ICEfaces)

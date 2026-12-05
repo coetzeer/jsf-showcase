@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:b="http://butterfaces.org/components">
+<h:head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Orchestra · ButterFaces Gallery</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+
+    <b:activateLibraries/>
+    <h:outputStylesheet library="css" name="gallery.css"/>
+</h:head>
+<h:body>
+<div class="gallery-shell">
+
+    <header class="gallery-header">
+        <div class="gallery-heading">
+            <p class="eyebrow">Orchestra · Reduced-scope module</p>
+            <h1>ButterFaces 3.5.0 component gallery</h1>
+            <p class="lede">
+                Native Bootstrap 5 components on JSF 2.3 (MyFaces via JoinFaces 4.7.12)
+                and Spring Boot 2.7.18. This module intentionally demonstrates the UI
+                library instead of the full Orchestra application.
+            </p>
+        </div>
+        <div class="gallery-meta">
+            <span class="pill">JSF 2.3 · javax</span>
+            <span class="pill">MyFaces</span>
+            <span class="pill">Spring DI</span>
+            <span class="pill">Port 9193</span>
+        </div>
+    </header>
+
+    <h:form id="galleryForm" prependId="false">
+
+        <b:messages showDetail="true" styleClass="gallery-messages"/>
+
+        <div class="gallery-grid">
+            <section class="gallery-card">
+                <h2>Create a task</h2>
+                <p class="muted">
+                    <code>b:text</code>, <code>b:textArea</code>, <code>b:number</code>,
+                    <code>b:checkBox</code>, <code>b:calendar</code>,
+                    <code>b:labeledContainer</code>, <code>h:commandButton</code>
+                </p>
+
+                <div class="field">
+                    <b:text value="#{galleryBean.newTitle}" label="Title"
+                            placeholder="e.g. Draft the weekly review" required="true"/>
+                </div>
+
+                <div class="field">
+                    <b:labeledContainer label="Priority">
+                        <h:selectOneMenu value="#{galleryBean.newPriority}" styleClass="form-select">
+                            <f:selectItems value="#{galleryBean.priorityOptions}"/>
+                        </h:selectOneMenu>
+                    </b:labeledContainer>
+                </div>
+
+                <div class="field">
+                    <b:calendar value="#{galleryBean.newDueDate}" label="Due date"
+                                pickDate="true" pickTime="false" placeholder="Choose a date"/>
+                </div>
+
+                <div class="field">
+                    <b:number value="#{galleryBean.newEstimate}" label="Estimate (points)"
+                              min="1" max="8" step="1"/>
+                </div>
+
+                <div class="field">
+                    <b:checkBox value="#{galleryBean.newImportant}" label="Mark as important"/>
+                </div>
+
+                <div class="field">
+                    <b:textArea value="#{galleryBean.newNotes}" label="Notes"
+                                placeholder="Optional context for the task"/>
+                </div>
+
+                <h:commandButton id="addButton" value="Add task" action="#{galleryBean.addTask}"
+                                 styleClass="btn btn-primary">
+                    <f:ajax execute="@form" render="@form"/>
+                </h:commandButton>
+                <b:tooltip for="addButton" title="Adds the task to the in-memory gallery list"/>
+            </section>
+
+            <section class="gallery-card">
+                <h2>At a glance</h2>
+                <p class="muted">
+                    ButterFaces has no progress bar, so this card uses the Bootstrap
+                    markup bundled by the library.
+                </p>
+
+                <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+                     aria-valuenow="#{galleryBean.completionPercent}">
+                    <div class="progress-bar" style="width: #{galleryBean.completionPercent}%">
+                        #{galleryBean.completionPercent}%
+                    </div>
+                </div>
+
+                <div class="stat-row">
+                    <div class="stat">
+                        <span class="stat-value">#{galleryBean.openCount}</span>
+                        <span class="stat-label">open</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">#{galleryBean.completedCount}</span>
+                        <span class="stat-label">done</span>
+                    </div>
+                </div>
+
+                <b:section label="Why a gallery?" badgeText="Scope">
+                    The full Orchestra views need features that ButterFaces does not
+                    provide (for example a tab view and a select-one menu). This page
+                    keeps only what the library does well.
+                </b:section>
+            </section>
+        </div>
+
+        <section class="gallery-card">
+            <div class="card-heading">
+                <div>
+                    <h2>Task queue</h2>
+                    <p class="muted">
+                        <code>b:table</code>, <code>b:column</code>, sortable columns,
+                        <code>b:commandLink</code> row actions
+                    </p>
+                </div>
+                <div class="filter-row">
+                    <b:text value="#{galleryBean.search}" label="Filter" hideLabel="true"
+                            placeholder="Filter tasks…"/>
+                    <h:commandButton value="Filter" action="#{galleryBean.refresh}"
+                                     styleClass="btn btn-secondary">
+                        <f:ajax execute="@form" render="@form"/>
+                    </h:commandButton>
+                </div>
+            </div>
+
+            <b:table value="#{galleryBean.visibleTasks}" var="task" tableStriped="true"
+                     styleClass="gallery-table">
+                <b:column label="Task" sortBy="#{task.title}">
+                    <span class="task-title">#{task.title}</span>
+                    <span class="task-sub">#{task.notes}</span>
+                </b:column>
+                <b:column label="Priority" sortBy="#{task.priority}">
+                    <span class="priority priority-#{task.priorityKey}">#{task.priority}</span>
+                </b:column>
+                <b:column label="Status" sortBy="#{task.status}">
+                    #{task.status}
+                </b:column>
+                <b:column label="Due" sortBy="#{task.dueDate}">
+                    <h:outputText value="#{task.dueDate}">
+                        <f:convertDateTime pattern="yyyy-MM-dd"/>
+                    </h:outputText>
+                </b:column>
+                <b:column label="Actions">
+                    <b:commandLink value="Done" action="#{galleryBean.toggleDone(task)}"
+                                   styleClass="btn btn-xs btn-success"/>
+                    <b:commandLink value="Delete" action="#{galleryBean.deleteTask(task)}"
+                                   styleClass="btn btn-xs btn-danger"/>
+                </b:column>
+            </b:table>
+        </section>
+
+        <section class="gallery-card">
+            <h2>Layout, sections and overlays</h2>
+            <p class="muted">
+                <code>b:section</code>, <code>b:labeledContainer</code>, <code>b:modalPanel</code>
+            </p>
+
+            <b:section label="b:section" badgeText="Layout">
+                Sections group related controls and add a Bootstrap-styled heading.
+                <b:labeledContainer label="Nested labeled container">
+                    <p class="muted">
+                        <code>b:labeledContainer</code> is useful for standard JSF inputs
+                        that ButterFaces does not wrap.
+                    </p>
+                </b:labeledContainer>
+            </b:section>
+
+            <p class="spacer">
+                <button type="button" class="btn btn-primary"
+                        onclick="butter.modal.open('detailsModal')">
+                    Open b:modalPanel
+                </button>
+            </p>
+
+            <b:modalPanel id="detailsModal" title="b:modalPanel">
+                <p>
+                    This modal is rendered by ButterFaces and opened with
+                    <code>butter.modal.open('detailsModal')</code>. It is a native
+                    Bootstrap 5 modal, so it is keyboard-dismissible and backdrop-aware.
+                </p>
+                <p class="muted">
+                    The full application needs dialogs for list, tag and import management.
+                    That is exactly the kind of behaviour this gallery isolates and proves.
+                </p>
+            </b:modalPanel>
+        </section>
+
+    </h:form>
+
+    <footer class="gallery-footer">
+        Reduced-scope gallery · see <code>docs/adr/0006-reduced-scope-gallery-modules.md</code>
+        for scope and rationale.
+    </footer>
+</div>
+</h:body>
+</html>
