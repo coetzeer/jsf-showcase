@@ -9,12 +9,12 @@
 <ui:composition>
     <div class="task-row flex items-center gap-3 group" data-task-id="#{task.id}">
         <!-- Checkbox for completion -->
-        <p:selectBooleanCheckbox value="#{task.status eq 'DONE'}" 
+        <b:selectBooleanCheckbox value="#{task.status eq 'DONE'}" 
                                  itemLabel="" 
                                  onchange="taskBean.toggleComplete(#{task.id})"
                                  styleClass="w-5 h-5 text-[var(--color-primary)] border-[var(--color-on-surface-variant)]/30 rounded focus:ring-[var(--color-primary)] focus:ring-2">
-            <p:ajax event="change" listener="#{taskBean.toggleComplete(task)}" update="@form"/>
-        </p:selectBooleanCheckbox>
+            <f:ajax event="change" listener="#{taskBean.toggleComplete(task)}" render="@form"/>
+        </b:selectBooleanCheckbox>
 
         <!-- Task Info -->
         <div class="flex-1 min-w-0">
@@ -86,15 +86,15 @@
 
         <!-- Actions -->
         <div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-            <p:commandLink action="#{taskBean.viewTask(task.id)}" styleClass="p-2 rounded-md hover:bg-[var(--color-surface-container-high)] transition-colors" title="View Details">
+            <b:commandLink action="#{taskBean.viewTask(task.id)}" styleClass="p-2 rounded-md hover:bg-[var(--color-surface-container-high)] transition-colors" title="View Details">
                 <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]">visibility</span>
-            </p:commandLink>
-            <p:commandLink action="#{taskBean.editTask(task.id)}" styleClass="p-2 rounded-md hover:bg-[var(--color-surface-container-high)] transition-colors" title="Edit">
+            </b:commandLink>
+            <b:commandLink action="#{taskBean.editTask(task.id)}" styleClass="p-2 rounded-md hover:bg-[var(--color-surface-container-high)] transition-colors" title="Edit">
                 <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]">edit</span>
-            </p:commandLink>
-            <p:commandLink action="#{taskBean.deleteTask(task.id)}" styleClass="p-2 rounded-md hover:bg-[var(--color-error-container)] hover:text-[var(--color-error)] transition-colors" title="Delete" onclick="return confirm('Delete this task?')">
+            </b:commandLink>
+            <b:commandLink action="#{taskBean.deleteTask(task.id)}" styleClass="p-2 rounded-md hover:bg-[var(--color-error-container)] hover:text-[var(--color-error)] transition-colors" title="Delete" onclick="return confirm('Delete this task?')">
                 <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]">delete</span>
-            </p:commandLink>
+            </b:commandLink>
         </div>
     </div>
 </ui:composition>

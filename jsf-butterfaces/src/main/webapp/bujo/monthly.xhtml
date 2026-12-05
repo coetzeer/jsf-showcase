@@ -89,25 +89,26 @@
                     </button>
                 </header>
                 
-                <p:dataTable value="#{bujoBean.monthlyTasks}" var="task" 
-                            paginator="true" rows="25" reflow="true"
+                <b:dataTable value="#{bujoBean.monthlyTasks}" var="task" 
+                            paginated="true" rows="25"
                             emptyMessage="No tasks for this month"
-                            styleClass="w-full">
-                    <p:column headerText="Date" style="width: 12%;" sortBy="#{task.targetDate}">
+                            styleClass="w-full"
+                            sortable="true">
+                    <b:column headerText="Date" style="width: 12%;" sortable="true" sortProperty="targetDate">
                         <span rendered="#{task.targetDate != null}">#{task.targetDate}</span>
                         <span class="text-[var(--color-on-surface-variant)] italic" rendered="#{task.targetDate == null}">No date</span>
-                    </p:column>
-                    <p:column headerText="Task" style="width: 40%;" sortBy="#{task.title}">
+                    </b:column>
+                    <b:column headerText="Task" style="width: 40%;" sortable="true" sortProperty="title">
                         <h3 class="body-md">#{task.title}</h3>
-                    </p:column>
-                    <p:column headerText="Priority" style="width: 12%;" sortBy="#{task.priority}">
+                    </b:column>
+                    <b:column headerText="Priority" style="width: 12%;" sortable="true" sortProperty="priority">
                         <c:choose>
                             <c:when test="#{task.priority == 'P1_HIGH'}"><span class="badge-priority-high">High</span></c:when>
                             <c:when test="#{task.priority == 'P2_MEDIUM'}"><span class="badge-priority-medium">Medium</span></c:when>
                             <c:otherwise><span class="badge-priority-low">Low</span></c:otherwise>
                         </c:choose>
-                    </p:column>
-                    <p:column headerText="Status" style="width: 12%;" sortBy="#{task.status}">
+                    </b:column>
+                    <b:column headerText="Status" style="width: 12%;" sortable="true" sortProperty="status">
                         <c:choose>
                             <c:when test="#{task.status == 'OPEN'}"><span class="badge-status-open">Open</span></c:when>
                             <c:when test="#{task.status == 'IN_PROGRESS'}"><span class="badge-status-in-progress">In Progress</span></c:when>
@@ -115,22 +116,22 @@
                             <c:when test="#{task.status == 'DONE'}"><span class="badge-status-done">Done</span></c:when>
                             <c:otherwise><span class="badge-status-migrated">Migrated</span></c:otherwise>
                         </c:choose>
-                    </p:column>
-                    <p:column headerText="List" style="width: 12%;">
+                    </b:column>
+                    <b:column headerText="List" style="width: 12%;">
                         <span rendered="#{task.taskList != null}">#{task.taskList.name}</span>
                         <span class="text-[var(--color-on-surface-variant)] italic" rendered="#{task.taskList == null}">—</span>
-                    </p:column>
-                    <p:column headerText="Actions" style="width: 12%;">
+                    </b:column>
+                    <b:column headerText="Actions" style="width: 12%;">
                         <div class="flex items-center justify-center gap-1">
-                            <p:commandLink action="#{bujoBean.viewTask(task.id)}" styleClass="p-1 rounded hover:bg-[var(--color-surface-container-high)]" title="View">
+                            <b:commandLink action="#{bujoBean.viewTask(task.id)}" styleClass="p-1 rounded hover:bg-[var(--color-surface-container-high)]" title="View">
                                 <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]">visibility</span>
-                            </p:commandLink>
-                            <p:commandLink action="#{bujoBean.editTask(task.id)}" styleClass="p-1 rounded hover:bg-[var(--color-surface-container-high)]" title="Edit">
+                            </b:commandLink>
+                            <b:commandLink action="#{bujoBean.editTask(task.id)}" styleClass="p-1 rounded hover:bg-[var(--color-surface-container-high)]" title="Edit">
                                 <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]">edit</span>
-                            </p:commandLink>
+                            </b:commandLink>
                         </div>
-                    </p:column>
-                </p:dataTable>
+                    </b:column>
+                </b:dataTable>
             </section>
 
             <!-- Future Log Section -->
@@ -143,7 +144,7 @@
                     </h2>
                 </header>
                 <div class="space-y-2">
-                    <p:dataList value="#{bujoBean.futureTasks}" var="task" itemType="none">
+                    <b:dataList value="#{bujoBean.futureTasks}" var="task" itemType="none">
                         <f:facet name="item">
                             <div class="card p-4 flex flex-col sm:flex-row sm:items-center gap-4">
                                 <div class="flex-1 min-w-0">
@@ -151,52 +152,52 @@
                                     <p class="label-md text-[var(--color-on-surface-variant)]">Scheduled for #{task.targetDate}</p>
                                 </div>
                                 <div class="flex flex-wrap gap-2">
-                                    <p:commandButton value="Move to Monthly" action="#{bujoBean.moveToMonthly(task)}" 
+                                    <b:commandButton value="Move to Monthly" action="#{bujoBean.moveToMonthly(task)}" 
                                                     update="@form" styleClass="btn-secondary text-sm" icon="calendar_month"/>
-                                    <p:commandButton value="View" action="#{bujoBean.viewTask(task.id)}" 
+                                    <b:commandButton value="View" action="#{bujoBean.viewTask(task.id)}" 
                                                     styleClass="btn-tertiary text-sm" icon="visibility"/>
                                 </div>
                             </div>
                         </f:facet>
-                    </p:dataList>
+                    </b:dataList>
                 </div>
             </section>
         </div>
 
         <!-- Monthly Task Dialog -->
-        <p:dialog widgetVar="monthlyTaskDialog" header="Add Monthly Task" modal="true" 
+        <b:modalPanel widgetVar="monthlyTaskDialog" header="Add Monthly Task" modal="true" 
                   draggable="false" resizable="false" width="500" styleClass="glass-card">
             <h:form id="monthlyTaskForm">
                 <div class="space-y-4 p-2">
                     <div>
                         <label for="monthlyTaskTitle" class="label-md block mb-1">Title <span class="text-[var(--color-error)]">*</span></label>
-                        <p:inputText id="monthlyTaskTitle" value="#{bujoBean.newMonthlyTask.title}" required="true" styleClass="input-field"/>
+                        <b:inputText id="monthlyTaskTitle" value="#{bujoBean.newMonthlyTask.title}" required="true" styleClass="input-field"/>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label for="monthlyTaskDate" class="label-md block mb-1">Target Date <span class="text-[var(--color-error)]">*</span></label>
-                            <p:calendar id="monthlyTaskDate" value="#{bujoBean.newMonthlyTask.targetDate}" pattern="yyyy-MM-dd" 
+                            <b:calendar id="monthlyTaskDate" value="#{bujoBean.newMonthlyTask.targetDate}" pattern="yyyy-MM-dd" 
                                        required="true" styleClass="input-field" showIcon="true"/>
                         </div>
                         <div>
                             <label for="monthlyTaskPriority" class="label-md block mb-1">Priority</label>
-                            <p:selectOneMenu id="monthlyTaskPriority" value="#{bujoBean.newMonthlyTask.priority}" styleClass="input-field">
+                            <b:selectOneMenu id="monthlyTaskPriority" value="#{bujoBean.newMonthlyTask.priority}" styleClass="input-field">
                                 <f:selectItem itemLabel="High" itemValue="P1_HIGH"/>
                                 <f:selectItem itemLabel="Medium" itemValue="P2_MEDIUM"/>
                                 <f:selectItem itemLabel="Low" itemValue="P3_LOW"/>
-                            </p:selectOneMenu>
+                            </b:selectOneMenu>
                         </div>
                     </div>
                     <div>
                         <label for="monthlyTaskList" class="label-md block mb-1">List</label>
-                        <p:selectOneMenu id="monthlyTaskList" value="#{bujoBean.newMonthlyTask.taskListId}" styleClass="input-field">
+                        <b:selectOneMenu id="monthlyTaskList" value="#{bujoBean.newMonthlyTask.taskListId}" styleClass="input-field">
                             <f:selectItem itemLabel="— None —" itemValue=""/>
                             <f:selectItems value="#{bujoBean.allLists}" var="list" itemLabel="#{list.name}" itemValue="#{list.id}"/>
-                        </p:selectOneMenu>
+                        </b:selectOneMenu>
                     </div>
                     <div>
                         <label for="monthlyTaskTags" class="label-md block mb-1">Tags</label>
-                        <p:autoComplete id="monthlyTaskTags" value="#{bujoBean.newMonthlyTask.tagIds}" multiple="true" 
+                        <b:autoComplete id="monthlyTaskTags" value="#{bujoBean.newMonthlyTask.tagIds}" multiple="true" 
                                        completeMethod="#{bujoBean.completeTags}" var="tag" itemLabel="#{tag.name}" itemValue="#{tag.id}"
                                        styleClass="input-field" dropdown="true">
                             <f:facet name="itemtip">
@@ -205,18 +206,18 @@
                                     <span>#{tag.name}</span>
                                 </div>
                             </f:facet>
-                        </p:autoComplete>
+                        </b:autoComplete>
                     </div>
                 </div>
                 <f:facet name="footer">
                     <div class="flex justify-end gap-3">
                         <button type="button" class="btn-secondary" onclick="PF('monthlyTaskDialog').hide()">Cancel</button>
-                        <p:commandButton value="Add Task" action="#{bujoBean.saveMonthlyTask}" 
+                        <b:commandButton value="Add Task" action="#{bujoBean.saveMonthlyTask}" 
                                         update="@form" oncomplete="if (!args.validationFailed) PF('monthlyTaskDialog').hide()"
                                         styleClass="btn-primary"/>
                     </div>
                 </f:facet>
             </h:form>
-        </p:dialog>
+        </b:modalPanel>
 </ui:define>
 </html>

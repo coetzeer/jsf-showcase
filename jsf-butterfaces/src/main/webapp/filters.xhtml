@@ -93,31 +93,28 @@
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
                         <h2 class="headline-sm">#{filtersBean.activeFilterLabel}</h2>
                         <div class="flex items-center gap-2">
-                            <p:selectOneMenu value="#{filtersBean.sortOrder}" styleClass="input-field w-auto" onchange="submit()">
+                            <b:selectOneMenu value="#{filtersBean.sortOrder}" styleClass="input-field w-auto" onchange="submit()">
                                 <f:selectItem itemLabel="Priority (High to Low)" itemValue="priority-desc"/>
                                 <f:selectItem itemLabel="Due Date (Soonest First)" itemValue="due-date-asc"/>
                                 <f:selectItem itemLabel="Due Date (Latest First)" itemValue="due-date-desc"/>
                                 <f:selectItem itemLabel="Created (Newest First)" itemValue="created-desc"/>
                                 <f:selectItem itemLabel="Alphabetical" itemValue="title-asc"/>
-                            </p:selectOneMenu>
+                            </b:selectOneMenu>
                             <span class="label-md text-[var(--color-on-surface-variant)]">#{filtersBean.filteredTaskCount} tasks</span>
                         </div>
                     </div>
 
-                    <p:dataTable value="#{filtersBean.filteredTasks}" var="task" 
-                                paginator="true" rows="20" 
-                                paginatorTemplate="{RowsPerPageDropdown} {FirstPageLink} {PreviousPageLink} {CurrentPageReport} {NextPageLink} {LastPageLink}"
-                                rowsPerPageTemplate="10,20,50" 
-                                styleClass="w-full"
-                                emptyMessage="No tasks match the current filter"
-                                sortMode="multiple"
-                                reflow="true">
-                        <p:column headerText="Task" style="width: 40%;" sortBy="#{task.title}">
+<b:dataTable value="#{filtersBean.filteredTasks}" var="task" 
+                            paginated="true" rows="20" 
+                            styleClass="w-full"
+                            emptyMessage="No tasks match the current filter"
+                            sortable="true">
+                        <b:column headerText="Task" style="width: 40%;" sortable="true" sortProperty="title">
                             <div class="font-medium">#{task.title}</div>
                             <div class="text-sm text-[var(--color-on-surface-variant)] truncate">#{task.description}</div>
-                        </p:column>
+                        </b:column>
                         
-                        <p:column headerText="Priority" style="width: 15%;" sortBy="#{task.priority}">
+                        <b:column headerText="Priority" style="width: 15%;" sortable="true" sortProperty="priority">
                             <c:choose>
                                 <c:when test="#{task.priority == 'P1_HIGH'}">
                                     <span class="badge-priority-high">High</span>
@@ -129,9 +126,9 @@
                                     <span class="badge-priority-low">Low</span>
                                 </c:otherwise>
                             </c:choose>
-                        </p:column>
+                        </b:column>
                         
-                        <p:column headerText="Status" style="width: 15%;" sortBy="#{task.status}">
+                        <b:column headerText="Status" style="width: 15%;" sortable="true" sortProperty="status">
                             <c:choose>
                                 <c:when test="#{task.status == 'OPEN'}">
                                     <span class="badge-status-open">Open</span>
@@ -149,41 +146,41 @@
                                     <span class="badge-status-migrated">Migrated</span>
                                 </c:otherwise>
                             </c:choose>
-                        </p:column>
+                        </b:column>
                         
-                        <p:column headerText="Due Date" style="width: 15%;" sortBy="#{task.targetDate}">
+                        <b:column headerText="Due Date" style="width: 15%;" sortable="true" sortProperty="targetDate">
                             <span rendered="#{task.targetDate != null}">#{task.targetDate}</span>
                             <span class="text-[var(--color-on-surface-variant)] italic" rendered="#{task.targetDate == null}">No date</span>
-                        </p:column>
+                        </b:column>
                         
-                        <p:column headerText="List" style="width: 15%;">
+                        <b:column headerText="List" style="width: 15%;">
                             <span rendered="#{task.taskList != null}">#{task.taskList.name}</span>
                             <span class="text-[var(--color-on-surface-variant)] italic" rendered="#{task.taskList == null}">—</span>
-                        </p:column>
+                        </b:column>
                         
-                        <p:column headerText="Actions" style="width: 10%;">
+                        <b:column headerText="Actions" style="width: 10%;">
                             <div class="flex items-center gap-1 justify-center">
-                                <p:commandLink action="#{taskBean.viewTask(task.id)}" title="View" styleClass="p-1 rounded hover:bg-[var(--color-surface-container-high)]">
+                                <b:commandLink action="#{taskBean.viewTask(task.id)}" title="View" styleClass="p-1 rounded hover:bg-[var(--color-surface-container-high)]">
                                     <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]">visibility</span>
-                                </p:commandLink>
-                                <p:commandLink action="#{taskBean.editTask(task.id)}" title="Edit" styleClass="p-1 rounded hover:bg-[var(--color-surface-container-high)]">
+                                </b:commandLink>
+                                <b:commandLink action="#{taskBean.editTask(task.id)}" title="Edit" styleClass="p-1 rounded hover:bg-[var(--color-surface-container-high)]">
                                     <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]">edit</span>
-                                </p:commandLink>
+                                </b:commandLink>
                             </div>
-                        </p:column>
-                    </p:dataTable>
+                        </b:column>
+                    </b:dataTable>
                 </main>
             </div>
         </div>
 
         <!-- Tag Dialog -->
-        <p:dialog widgetVar="tagDialog" header="Create Tag" modal="true" 
+        <b:modalPanel widgetVar="tagDialog" header="Create Tag" modal="true" 
                   draggable="false" resizable="false" width="400" styleClass="glass-card">
             <h:form id="tagForm">
                 <div class="space-y-4 p-2">
                     <div>
                         <label for="tagName" class="label-md block mb-1">Name</label>
-                        <p:inputText id="tagName" value="#{filtersBean.newTag.name}" required="true" styleClass="input-field"/>
+                        <b:inputText id="tagName" value="#{filtersBean.newTag.name}" required="true" styleClass="input-field"/>
                     </div>
                     <div>
                         <label class="label-md block mb-1">Color</label>
@@ -200,12 +197,12 @@
                 <f:facet name="footer">
                     <div class="flex justify-end gap-3">
                         <button type="button" class="btn-secondary" onclick="PF('tagDialog').hide()">Cancel</button>
-                        <p:commandButton value="Create" action="#{filtersBean.createTag}" 
+                        <b:commandButton value="Create" action="#{filtersBean.createTag}" 
                                         update="@form" oncomplete="if (!args.validationFailed) PF('tagDialog').hide()"
                                         styleClass="btn-primary"/>
                     </div>
                 </f:facet>
             </h:form>
-        </p:dialog>
+        </b:modalPanel>
 </ui:define>
 </html>
