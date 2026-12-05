@@ -11,9 +11,9 @@
 
 <ui:define name="content>
         <div class="animate-slide-up max-w-4xl mx-auto">
-            <p:tabView styleClass="settings-tabs" activeIndex="#{settingsBean.activeTabIndex}">
+            <ace:tabSet styleClass="settings-tabs" selectedIndex="#{settingsBean.activeTabIndex}">
                 <!-- General Settings -->
-                <p:tab title="General" titleStyleClass="settings-tab-title">
+                <ace:tabPane label="General" styleClass="settings-tab-title">
                     <div class="space-y-6 p-4">
                         <section class="card p-6">
                             <header class="mb-6">
@@ -23,27 +23,29 @@
                             <div class="space-y-4">
                                 <div>
                                     <label class="label-md block mb-2">Theme</label>
-                                    <p:selectOneMenu value="#{settingsBean.userPreferences.theme}" styleClass="input-field" onchange="settingsBean.savePreferences()">
-                                        <f:selectItem itemLabel="System Default" itemValue="system"/>
+<ace:comboBox value="#{settingsBean.userPreferences.theme}" styleClass="input-field">
+    <ace:ajax event="change" listener="#{settingsBean.savePreferences()}" render="@form"/>
+    <f:selectItem itemLabel="System Default" itemValue="system"/>
                                         <f:selectItem itemLabel="Light" itemValue="light"/>
                                         <f:selectItem itemLabel="Dark" itemValue="dark"/>
-                                    </p:selectOneMenu>
+                                    </ace:comboBox>
                                 </div>
                                 <div>
                                     <label class="label-md block mb-2">Density</label>
-                                    <p:selectOneMenu value="#{settingsBean.userPreferences.density}" styleClass="input-field" onchange="settingsBean.savePreferences()">
-                                        <f:selectItem itemLabel="Comfortable" itemValue="comfortable"/>
+<ace:comboBox value="#{settingsBean.userPreferences.density}" styleClass="input-field">
+    <ace:ajax event="change" listener="#{settingsBean.savePreferences()}" render="@form"/>
+    <f:selectItem itemLabel="Comfortable" itemValue="comfortable"/>
                                         <f:selectItem itemLabel="Compact" itemValue="compact"/>
                                         <f:selectItem itemLabel="Spacious" itemValue="spacious"/>
-                                    </p:selectOneMenu>
+                                    </ace:comboBox>
                                 </div>
                                 <div class="flex items-center justify-between">
                                     <div>
                                         <p class="label-md">Animations</p>
                                         <p class="body-md text-[var(--color-on-surface-variant)]">Enable motion and transitions</p>
                                     </div>
-                                    <p:selectBooleanCheckbox value="#{settingsBean.userPreferences.animationsEnabled}" 
-                                                             onchange="settingsBean.savePreferences()"/>
+                                    <ace:checkBox value="#{settingsBean.userPreferences.animationsEnabled}" 
+                                                            />
                                 </div>
                             </div>
                         </section>
@@ -56,27 +58,29 @@
                             <div class="space-y-4">
                                 <div>
                                     <label class="label-md block mb-2">Startup View</label>
-                                    <p:selectOneMenu value="#{settingsBean.userPreferences.startupView}" styleClass="input-field" onchange="settingsBean.savePreferences()">
-                                        <f:selectItem itemLabel="Dashboard" itemValue="dashboard"/>
+<ace:comboBox value="#{settingsBean.userPreferences.startupView}" styleClass="input-field">
+    <ace:ajax event="change" listener="#{settingsBean.savePreferences()}" render="@form"/>
+    <f:selectItem itemLabel="Dashboard" itemValue="dashboard"/>
                                         <f:selectItem itemLabel="Daily Log" itemValue="daily"/>
                                         <f:selectItem itemLabel="Kanban Board" itemValue="kanban"/>
                                         <f:selectItem itemLabel="My Tasks" itemValue="filters:assigned-to-me"/>
-                                    </p:selectOneMenu>
+                                    </ace:comboBox>
                                 </div>
                                 <div>
                                     <label class="label-md block mb-2">Default Task List</label>
-                                    <p:selectOneMenu value="#{settingsBean.userPreferences.defaultTaskListId}" styleClass="input-field" onchange="settingsBean.savePreferences()">
+                                    <ace:comboBox value="#{settingsBean.userPreferences.defaultTaskListId}" styleClass="input-field">
                                         <f:selectItem itemLabel="— Inbox (Default) —" itemValue=""/>
                                         <f:selectItems value="#{settingsBean.allLists}" var="list" itemLabel="#{list.name}" itemValue="#{list.id}"/>
-                                    </p:selectOneMenu>
+                                    </ace:comboBox>
                                 </div>
                                 <div>
                                     <label class="label-md block mb-2">Default Priority</label>
-                                    <p:selectOneMenu value="#{settingsBean.userPreferences.defaultPriority}" styleClass="input-field" onchange="settingsBean.savePreferences()">
-                                        <f:selectItem itemLabel="Low" itemValue="P3_LOW"/>
+<ace:comboBox value="#{settingsBean.userPreferences.defaultPriority}" styleClass="input-field">
+    <ace:ajax event="change" listener="#{settingsBean.savePreferences()}" render="@form"/>
+    <f:selectItem itemLabel="Low" itemValue="P3_LOW"/>
                                         <f:selectItem itemLabel="Medium" itemValue="P2_MEDIUM"/>
                                         <f:selectItem itemLabel="High" itemValue="P1_HIGH"/>
-                                    </p:selectOneMenu>
+                                    </ace:comboBox>
                                 </div>
                             </div>
                         </section>
@@ -92,43 +96,44 @@
                                         <p class="label-md">Auto-save Drafts</p>
                                         <p class="body-md text-[var(--color-on-surface-variant)]">Automatically save task drafts as you type</p>
                                     </div>
-                                    <p:selectBooleanCheckbox value="#{settingsBean.userPreferences.autoSaveDrafts}" 
-                                                             onchange="settingsBean.savePreferences()"/>
+                                    <ace:checkBox value="#{settingsBean.userPreferences.autoSaveDrafts}" 
+                                                            />
                                 </div>
                                 <div class="flex items-center justify-between">
                                     <div>
                                         <p class="label-md">Confirm Before Delete</p>
                                         <p class="body-md text-[var(--color-on-surface-variant)]">Show confirmation dialog when deleting tasks</p>
                                     </div>
-                                    <p:selectBooleanCheckbox value="#{settingsBean.userPreferences.confirmDelete}" 
-                                                             onchange="settingsBean.savePreferences()"/>
+                                    <ace:checkBox value="#{settingsBean.userPreferences.confirmDelete}" 
+                                                            />
                                 </div>
                                 <div class="flex items-center justify-between">
                                     <div>
                                         <p class="label-md">Show Completed Tasks</p>
                                         <p class="body-md text-[var(--color-on-surface-variant)]">Display completed tasks in lists by default</p>
                                     </div>
-                                    <p:selectBooleanCheckbox value="#{settingsBean.userPreferences.showCompleted}" 
-                                                             onchange="settingsBean.savePreferences()"/>
+                                    <ace:checkBox value="#{settingsBean.userPreferences.showCompleted}" 
+                                                            />
                                 </div>
                                 <div class="flex items-center justify-between">
                                     <div>
                                         <p class="label-md">Week Starts On</p>
                                         <p class="body-md text-[var(--color-on-surface-variant)]">First day of the week for calendars</p>
                                     </div>
-                                    <p:selectOneMenu value="#{settingsBean.userPreferences.weekStartDay}" styleClass="input-field w-auto" onchange="settingsBean.savePreferences()">
-                                        <f:selectItem itemLabel="Monday" itemValue="MONDAY"/>
+<ace:comboBox value="#{settingsBean.userPreferences.weekStartDay}" styleClass="input-field w-auto">
+    <ace:ajax event="change" listener="#{settingsBean.savePreferences()}" render="@form"/>
+    <f:selectItem itemLabel="Monday" itemValue="MONDAY"/>
                                         <f:selectItem itemLabel="Sunday" itemValue="SUNDAY"/>
                                         <f:selectItem itemLabel="Saturday" itemValue="SATURDAY"/>
-                                    </p:selectOneMenu>
+                                    </ace:comboBox>
                                 </div>
                             </div>
                         </section>
                     </div>
-                </p:tab>
+                </ace:tabPane>
 
                 <!-- Notifications -->
-                <p:tab title="Notifications" titleStyleClass="settings-tab-title">
+                <ace:tabPane label="Notifications" styleClass="settings-tab-title">
                     <div class="space-y-6 p-4">
                         <section class="card p-6">
                             <header class="mb-6">
@@ -142,8 +147,9 @@
                                             <p class="label-md">#{notif.label}</p>
                                             <p class="body-md text-[var(--color-on-surface-variant)]">#{notif.description}</p>
                                         </div>
-                                        <p:selectBooleanCheckbox value="#{notif.enabled}" 
-                                                                 onchange="settingsBean.updateNotification(notif)"/>
+<ace:checkBox value="#{notif.enabled}">
+    <ace:ajax event="change" listener="#{settingsBean.updateNotification(notif)}" render="@form"/>
+</ace:checkBox>
                                     </div>
                                 </ui:repeat>
                             </div>
@@ -160,28 +166,28 @@
                                         <p class="label-md">Enable In-App Notifications</p>
                                         <p class="body-md text-[var(--color-on-surface-variant)]">Show toast notifications for task updates</p>
                                     </div>
-                                    <p:selectBooleanCheckbox value="#{settingsBean.userPreferences.inAppNotificationsEnabled}" 
-                                                             onchange="settingsBean.savePreferences()"/>
+                                    <ace:checkBox value="#{settingsBean.userPreferences.inAppNotificationsEnabled}" 
+                                                            />
                                 </div>
                                 <div class="flex items-center justify-between">
                                     <div>
                                         <p class="label-md">Notification Sound</p>
                                         <p class="body-md text-[var(--color-on-surface-variant)]">Play sound for new notifications</p>
                                     </div>
-                                    <p:selectBooleanCheckbox value="#{settingsBean.userPreferences.notificationSound}" 
-                                                             onchange="settingsBean.savePreferences()"/>
+                                    <ace:checkBox value="#{settingsBean.userPreferences.notificationSound}" 
+                                                            />
                                 </div>
                                 <div>
                                     <label class="label-md block mb-2">Notification Duration (seconds)</label>
-                                    <p:inputNumber value="#{settingsBean.userPreferences.notificationDuration}" min="3" max="30" styleClass="input-field w-auto" onchange="settingsBean.savePreferences()"/>
+                                    <ace:textEntry value="#{settingsBean.userPreferences.notificationDuration}" type="number" min="3" max="30" styleClass="input-field w-auto"/>
                                 </div>
                             </div>
                         </section>
                     </div>
-                </p:tab>
+                </ace:tabPane>
 
                 <!-- Lists & Tags -->
-                <p:tab title="Lists &amp; Tags" titleStyleClass="settings-tab-title">
+                <ace:tabPane label="Lists &amp; Tags" styleClass="settings-tab-title">
                     <div class="space-y-6 p-4">
                         <section class="card p-6">
                             <header class="flex items-center justify-between mb-6">
@@ -189,7 +195,7 @@
                                     <h2 class="headline-sm">Task Lists</h2>
                                     <p class="body-md text-[var(--color-on-surface-variant)] mt-1">Organize your tasks into lists</p>
                                 </div>
-                                <button type="button" class="btn-primary" onclick="PF('listDialog').show()">
+                                <button type="button" class="btn-primary" onclick="ice.ace.instance('listDialog').show()">
                                     <span class="material-symbols-outlined">add</span>
                                     New List
                                 </button>
@@ -208,10 +214,10 @@
                                             </div>
                                         </div>
                                         <div class="flex items-center gap-2">
-                                            <p:commandButton icon="edit" styleClass="btn-tertiary p-2" 
-                                                            onclick="settingsBean.editList(#{list.id}); PF('listDialog').show(); return false;" title="Edit"/>
-                                            <p:commandButton icon="delete" styleClass="btn-danger p-2" 
-                                                            action="#{settingsBean.deleteList(list)}" update="@form"
+                                            <ace:pushButton styleClass="btn-tertiary p-2" 
+                                                            onclick="settingsBean.editList(#{list.id}); ice.ace.instance('listDialog').show(); return false;" title="Edit"/>
+                                            <ace:pushButton styleClass="btn-danger p-2" 
+                                                            actionListener="#{settingsBean.deleteList(list)}" render="@form"
                                                             onclick="return confirm('Delete this list? Tasks will move to Inbox.')" 
                                                             disabled="#{list.isDefault}" title="#{list.isDefault ? 'Cannot delete default list' : 'Delete'}"/>
                                         </div>
@@ -230,7 +236,7 @@
                                     <h2 class="headline-sm">Tags</h2>
                                     <p class="body-md text-[var(--color-on-surface-variant)] mt-1">Categorize tasks with tags</p>
                                 </div>
-                                <button type="button" class="btn-primary" onclick="PF('tagDialog').show()">
+                                <button type="button" class="btn-primary" onclick="ice.ace.instance('tagDialog').show()">
                                     <span class="material-symbols-outlined">add</span>
                                     New Tag
                                 </button>
@@ -242,10 +248,10 @@
                                          style="border-color: #{tag.color}">
                                         <span class="font-medium" style="color: #{tag.color}">#{tag.name}</span>
                                         <span class="label-md text-[var(--color-on-surface-variant)]">#{tag.taskCount}</span>
-                                        <p:commandButton icon="edit" styleClass="btn-tertiary p-1" 
-                                                        onclick="settingsBean.editTag(#{tag.id}); PF('tagDialog').show(); return false;" title="Edit"/>
-                                        <p:commandButton icon="delete" styleClass="btn-danger p-1" 
-                                                        action="#{settingsBean.deleteTag(tag)}" update="@form"
+                                        <ace:pushButton styleClass="btn-tertiary p-1" 
+                                                        onclick="settingsBean.editTag(#{tag.id}); ice.ace.instance('tagDialog').show(); return false;" title="Edit"/>
+                                        <ace:pushButton styleClass="btn-danger p-1" 
+                                                        actionListener="#{settingsBean.deleteTag(tag)}" render="@form"
                                                         onclick="return confirm('Delete this tag?')" title="Delete"/>
                                     </div>
                                 </ui:repeat>
@@ -256,10 +262,10 @@
                             </div>
                         </section>
                     </div>
-                </p:tab>
+                </ace:tabPane>
 
                 <!-- Data & Sync -->
-                <p:tab title="Data &amp; Sync" titleStyleClass="settings-tab-title">
+                <ace:tabPane label="Data &amp; Sync" styleClass="settings-tab-title">
                     <div class="space-y-6 p-4">
                         <section class="card p-6">
                             <header class="mb-6">
@@ -300,11 +306,7 @@
                             <div class="space-y-4">
                                 <div>
                                     <label class="label-md block mb-2">Import JSON Backup</label>
-                                    <p:fileUpload mode="advanced" accept=".json" 
-                                                  fileUploadListener="#{settingsBean.handleFileUpload}" 
-                                                  update="@form" auto="true" 
-                                                  oncomplete="PF('importDialog').show()"
-                                                  styleClass="input-field"/>
+<ace:fileEntry accept=".json" fileEntryListener="#{settingsBean.handleFileUpload}" render="@form" autoUpload="true" oncomplete="ice.ace.instance('importDialog').show()" styleClass="input-field"/>
                                 </div>
                                 <div class="pt-4 border-t border-[var(--color-outline-variant)]">
                                     <p class="body-md text-[var(--color-on-surface-variant)] mb-4">Coming soon: Import from Todoist, Notion, Trello, GitHub Issues</p>
@@ -326,8 +328,8 @@
                                         <p class="label-md text-[var(--color-error)]">Delete All Completed Tasks</p>
                                         <p class="body-md text-[var(--color-on-surface-variant)]">Permanently remove all tasks marked as Done</p>
                                     </div>
-                                    <p:commandButton value="Delete" action="#{settingsBean.deleteAllCompleted}" 
-                                                    update="@form" styleClass="btn-danger" 
+                                    <ace:pushButton value="Delete" actionListener="#{settingsBean.deleteAllCompleted}" 
+                                                    render="@form" styleClass="btn-danger" 
                                                     onclick="return confirm('This will permanently delete ALL completed tasks. This cannot be undone. Are you sure?')"/>
                                 </div>
                                 <div class="flex items-center justify-between p-3 rounded-lg bg-[var(--color-surface)]">
@@ -335,8 +337,8 @@
                                         <p class="label-md text-[var(--color-error)]">Reset to Defaults</p>
                                         <p class="body-md text-[var(--color-on-surface-variant)]">Restore all settings to factory defaults</p>
                                     </div>
-                                    <p:commandButton value="Reset" action="#{settingsBean.resetToDefaults}" 
-                                                    update="@form" styleClass="btn-danger" 
+                                    <ace:pushButton value="Reset" actionListener="#{settingsBean.resetToDefaults}" 
+                                                    render="@form" styleClass="btn-danger" 
                                                     onclick="return confirm('Reset all settings to defaults? This cannot be undone.')"/>
                                 </div>
                                 <div class="flex items-center justify-between p-3 rounded-lg bg-[var(--color-surface)]">
@@ -344,17 +346,17 @@
                                         <p class="label-md text-[var(--color-error)]">Delete Account & All Data</p>
                                         <p class="body-md text-[var(--color-on-surface-variant)]">Permanently delete your account and all associated data</p>
                                     </div>
-                                    <p:commandButton value="Delete Account" action="#{settingsBean.deleteAccount}" 
+                                    <ace:pushButton value="Delete Account" actionListener="#{settingsBean.deleteAccount}" 
                                                     styleClass="btn-danger" 
                                                     onclick="return confirm('WARNING: This will PERMANENTLY delete your account and ALL data. Type \"DELETE\" to confirm.')"/>
                                 </div>
                             </div>
                         </section>
                     </div>
-                </p:tab>
+                </ace:tabPane>
 
                 <!-- About -->
-                <p:tab title="About" titleStyleClass="settings-tab-title">
+                <ace:tabPane label="About" styleClass="settings-tab-title">
                     <div class="space-y-6 p-4 text-center">
                         <div class="card p-8">
                             <div class="w-24 h-24 rounded-2xl mx-auto mb-4 flex items-center justify-center"
@@ -410,18 +412,18 @@
                             Made with care for productive humans. © 2026 Orchestra Team
                         </p>
                     </div>
-                </p:tab>
-            </p:tabView>
+                </ace:tabPane>
+            </ace:tabSet>
         </div>
 
         <!-- List Dialog -->
-        <p:dialog widgetVar="listDialog" header="#{settingsBean.editingList ? 'Edit List' : 'Create List'}" 
+        <ace:dialog widgetVar="listDialog" title="#{settingsBean.editingList ? 'Edit List' : 'Create List'}" 
                   modal="true" draggable="false" resizable="false" width="500" styleClass="glass-card">
             <h:form id="listForm">
                 <div class="space-y-4 p-2">
                     <div>
                         <label for="listName" class="label-md block mb-1">Name <span class="text-[var(--color-error)]">*</span></label>
-                        <p:inputText id="listName" value="#{settingsBean.currentList.name}" required="true" styleClass="input-field"/>
+                        <ace:textEntry id="listName" value="#{settingsBean.currentList.name}" required="true" styleClass="input-field"/>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
@@ -437,7 +439,7 @@
                         </div>
                         <div>
                             <label for="listIcon" class="label-md block mb-1">Icon</label>
-                            <p:selectOneMenu id="listIcon" value="#{settingsBean.currentList.icon}" styleClass="input-field">
+                            <ace:comboBox id="listIcon" value="#{settingsBean.currentList.icon}" styleClass="input-field">
                                 <f:selectItem itemLabel="Folder" itemValue="folder"/>
                                 <f:selectItem itemLabel="Inbox" itemValue="inbox"/>
                                 <f:selectItem itemLabel="Project" itemValue="folder_special"/>
@@ -446,12 +448,12 @@
                                 <f:selectItem itemLabel="Work" itemValue="work"/>
                                 <f:selectItem itemLabel="Shopping" itemValue="shopping_cart"/>
                                 <f:selectItem itemLabel="Ideas" itemValue="lightbulb"/>
-                            </p:selectOneMenu>
+                            </ace:comboBox>
                         </div>
                     </div>
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2">
-                            <p:selectBooleanCheckbox value="#{settingsBean.currentList.defaultList}" 
+                            <ace:checkBox value="#{settingsBean.currentList.defaultList}" 
                                                      disabled="#{settingsBean.currentList.defaultList}"/>
                             <label class="label-md">Set as default list</label>
                         </div>
@@ -459,24 +461,24 @@
                 </div>
                 <f:facet name="footer">
                     <div class="flex justify-end gap-3">
-                        <button type="button" class="btn-secondary" onclick="PF('listDialog').hide()">Cancel</button>
-                        <p:commandButton value="#{settingsBean.editingList ? 'Save' : 'Create'}" 
-                                        action="#{settingsBean.saveList}" update="@form" 
-                                        oncomplete="if (!args.validationFailed) PF('listDialog').hide()"
+                        <button type="button" class="btn-secondary" onclick="ice.ace.instance('listDialog').hide()">Cancel</button>
+                        <ace:pushButton value="#{settingsBean.editingList ? 'Save' : 'Create'}" 
+                                        actionListener="#{settingsBean.saveList}" render="@form" 
+                                        oncomplete="if (!args.validationFailed) ice.ace.instance('listDialog').hide()"
                                         styleClass="btn-primary"/>
                     </div>
                 </f:facet>
             </h:form>
-        </p:dialog>
+        </ace:dialog>
 
         <!-- Tag Dialog (reuse from filters) -->
-        <p:dialog widgetVar="tagDialog" header="#{settingsBean.editingTag ? 'Edit Tag' : 'Create Tag'}" 
+        <ace:dialog widgetVar="tagDialog" title="#{settingsBean.editingTag ? 'Edit Tag' : 'Create Tag'}" 
                   modal="true" draggable="false" resizable="false" width="400" styleClass="glass-card">
             <h:form id="tagForm">
                 <div class="space-y-4 p-2">
                     <div>
                         <label for="tagName" class="label-md block mb-1">Name <span class="text-[var(--color-error)]">*</span></label>
-                        <p:inputText id="tagName" value="#{settingsBean.currentTag.name}" required="true" styleClass="input-field"/>
+                        <ace:textEntry id="tagName" value="#{settingsBean.currentTag.name}" required="true" styleClass="input-field"/>
                     </div>
                     <div>
                         <label class="label-md block mb-1">Color</label>
@@ -492,18 +494,18 @@
                 </div>
                 <f:facet name="footer">
                     <div class="flex justify-end gap-3">
-                        <button type="button" class="btn-secondary" onclick="PF('tagDialog').hide()">Cancel</button>
-                        <p:commandButton value="#{settingsBean.editingTag ? 'Save' : 'Create'}" 
-                                        action="#{settingsBean.saveTag}" update="@form" 
-                                        oncomplete="if (!args.validationFailed) PF('tagDialog').hide()"
+                        <button type="button" class="btn-secondary" onclick="ice.ace.instance('tagDialog').hide()">Cancel</button>
+                        <ace:pushButton value="#{settingsBean.editingTag ? 'Save' : 'Create'}" 
+                                        actionListener="#{settingsBean.saveTag}" render="@form" 
+                                        oncomplete="if (!args.validationFailed) ice.ace.instance('tagDialog').hide()"
                                         styleClass="btn-primary"/>
                     </div>
                 </f:facet>
             </h:form>
-        </p:dialog>
+        </ace:dialog>
 
         <!-- Import Dialog -->
-        <p:dialog widgetVar="importDialog" header="Import Results" modal="true" 
+        <ace:dialog widgetVar="importDialog" title="Import Results" modal="true" 
                   draggable="false" resizable="false" width="500" styleClass="glass-card">
             <div class="p-6">
                 <div class="flex items-center gap-3 mb-4">
@@ -526,10 +528,10 @@
                 </div>
                 <f:facet name="footer">
                     <div class="flex justify-end">
-                        <p:commandButton value="OK" onclick="PF('importDialog').hide()" styleClass="btn-primary"/>
+                        <ace:pushButton value="OK" onclick="ice.ace.instance('importDialog').hide()" styleClass="btn-primary"/>
                     </div>
                 </f:facet>
             </div>
-        </p:dialog>
+        </ace:dialog>
 </ui:define>
 </html>

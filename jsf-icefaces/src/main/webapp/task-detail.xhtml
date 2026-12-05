@@ -49,8 +49,8 @@
                     <h1 class="display-sm font-display">#{taskBean.task.title}</h1>
                 </div>
                 <div class="flex items-center gap-2">
-                    <p:commandButton value="Back" action="#{taskBean.goBack}" styleClass="btn-secondary" icon="arrow_back"/>
-                    <p:commandButton value="Edit" action="#{taskBean.editTask(taskBean.task.id)}" styleClass="btn-primary" icon="edit"/>
+                    <ace:pushButton value="Back" actionListener="#{taskBean.goBack}" styleClass="btn-secondary"/>
+                    <ace:pushButton value="Edit" actionListener="#{taskBean.editTask(taskBean.task.id)}" styleClass="btn-primary"/>
                 </div>
             </header>
 
@@ -76,9 +76,9 @@
                         <div class="space-y-2">
                             <ui:repeat value="#{taskBean.task.checklistItems}" var="item">
                                 <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-[var(--color-surface-container-high)]">
-                                    <p:selectBooleanCheckbox value="#{item.completed}" disabled="true" 
+                                    <ace:checkBox value="#{item.completed}" disabled="true" 
                                                              styleClass="w-5 h-5 text-[var(--color-primary)] border-[var(--color-on-surface-variant)]/30 rounded">
-                                    </p:selectBooleanCheckbox>
+                                    </ace:checkBox>
                                     <span class="body-md #{item.completed ? 'line-through text-[var(--color-on-surface-variant)]' : ''}">#{item.content}</span>
                                 </div>
                             </ui:repeat>
@@ -107,11 +107,11 @@
                             <span class="material-symbols-outlined">folder</span>
                             List
                         </h2>
-                        <p:commandLink action="#{listBean.viewList(taskBean.task.taskList.id)}" styleClass="body-md text-[var(--color-primary)] hover:underline flex items-center gap-2">
+                        <ace:link actionListener="#{listBean.viewList(taskBean.task.taskList.id)}" styleClass="body-md text-[var(--color-primary)] hover:underline flex items-center gap-2">
                             <span class="material-symbols-outlined">folder</span>
                             #{taskBean.task.taskList.name}
                             <span class="label-md text-[var(--color-on-surface-variant)]">(#{taskBean.task.taskList.taskCount} tasks)</span>
-                        </p:commandLink>
+                        </ace:link>
                     </section>
 
                     <!-- Dates & Metadata -->
@@ -184,19 +184,19 @@
                     <!-- Quick Actions -->
                     <section class="card p-4 space-y-2">
                         <h3 class="label-md font-semibold mb-3">Quick Actions</h3>
-                        <p:commandButton value="#{taskBean.task.status == 'DONE' ? 'Mark Incomplete' : 'Complete Task'}" 
-                                        action="#{taskBean.toggleComplete}" update="@form" 
-                                        styleClass="btn-primary w-full" icon="#{taskBean.task.status == 'DONE' ? 'undo' : 'check_circle'}"/>
-                        <p:commandButton value="Start Progress" action="#{taskBean.startProgress}" update="@form" 
-                                        styleClass="btn-secondary w-full" icon="play_arrow" disabled="#{taskBean.task.status == 'IN_PROGRESS' or taskBean.task.status == 'DONE'}"/>
-                        <p:commandButton value="Mark Blocked" action="#{taskBean.markBlocked}" update="@form" 
-                                        styleClass="btn-tertiary w-full" icon="block" disabled="#{taskBean.task.status == 'BLOCKED'}"/>
-                        <p:commandButton value="Migrate" action="#{taskBean.migrateTask}" update="@form" 
-                                        styleClass="btn-tertiary w-full" icon="arrow_forward" disabled="#{taskBean.task.status == 'DONE'}"/>
-                        <p:commandButton value="Duplicate" action="#{taskBean.duplicateTask}" update="@form" 
-                                        styleClass="btn-tertiary w-full" icon="content_copy"/>
-                        <p:commandButton value="Delete" action="#{taskBean.deleteTask}" update="@form" 
-                                        styleClass="btn-danger w-full" icon="delete" onclick="return confirm('Delete this task permanently?')"/>
+                        <ace:pushButton value="#{taskBean.task.status == 'DONE' ? 'Mark Incomplete' : 'Complete Task'}" 
+                                        actionListener="#{taskBean.toggleComplete}" render="@form" 
+                                        styleClass="btn-primary w-full"/>
+                        <ace:pushButton value="Start Progress" actionListener="#{taskBean.startProgress}" render="@form" 
+                                        styleClass="btn-secondary w-full" disabled="#{taskBean.task.status == 'IN_PROGRESS' or taskBean.task.status == 'DONE'}"/>
+                        <ace:pushButton value="Mark Blocked" actionListener="#{taskBean.markBlocked}" render="@form" 
+                                        styleClass="btn-tertiary w-full" disabled="#{taskBean.task.status == 'BLOCKED'}"/>
+                        <ace:pushButton value="Migrate" actionListener="#{taskBean.migrateTask}" render="@form" 
+                                        styleClass="btn-tertiary w-full" disabled="#{taskBean.task.status == 'DONE'}"/>
+                        <ace:pushButton value="Duplicate" actionListener="#{taskBean.duplicateTask}" render="@form" 
+                                        styleClass="btn-tertiary w-full"/>
+                        <ace:pushButton value="Delete" actionListener="#{taskBean.deleteTask}" render="@form" 
+                                        styleClass="btn-danger w-full" onclick="return confirm('Delete this task permanently?')"/>
                     </section>
 
                     <!-- Related Tasks -->
@@ -207,7 +207,7 @@
                         </h3>
                         <div class="space-y-2">
                             <ui:repeat value="#{taskBean.relatedTasks}" var="related">
-                                <p:commandLink action="#{taskBean.viewTask(related.id)}" styleClass="flex items-center gap-2 p-2 rounded hover:bg-[var(--color-surface-container-high)]">
+                                <ace:link actionListener="#{taskBean.viewTask(related.id)}" styleClass="flex items-center gap-2 p-2 rounded hover:bg-[var(--color-surface-container-high)]">
                                     <c:choose>
                                         <c:when test="#{related.type == 'EVENT'}">
                                             <span class="material-symbols-outlined text-[var(--color-tertiary)]">event</span>
@@ -223,7 +223,7 @@
                                         <p class="body-sm truncate">#{related.title}</p>
                                         <p class="label-md text-[var(--color-on-surface-variant)] truncate">#{related.taskList?.name}</p>
                                     </div>
-                                </p:commandLink>
+                                </ace:link>
                             </ui:repeat>
                         </div>
                     </section>
@@ -235,10 +235,10 @@
                             <h4 class="label-md text-[var(--color-error)] flex items-center gap-1">Blocking This Task</h4>
                             <div class="space-y-2 ml-4">
                                 <ui:repeat value="#{taskBean.blockedByTasks}" var="blocker">
-                                    <p:commandLink action="#{taskBean.viewTask(blocker.id)}" styleClass="flex items-center gap-2 p-2 rounded hover:bg-[var(--color-surface-container-high)]">
+                                    <ace:link actionListener="#{taskBean.viewTask(blocker.id)}" styleClass="flex items-center gap-2 p-2 rounded hover:bg-[var(--color-surface-container-high)]">
                                         <span class="material-symbols-outlined text-[var(--color-error)]">block</span>
                                         <p class="body-sm truncate">#{blocker.title}</p>
-                                    </p:commandLink>
+                                    </ace:link>
                                 </ui:repeat>
                             </div>
                         </div>
@@ -246,10 +246,10 @@
                             <h4 class="label-md text-[var(--color-secondary)] flex items-center gap-1">This Task Blocks</h4>
                             <div class="space-y-2 ml-4">
                                 <ui:repeat value="#{taskBean.blockingTasks}" var="blocked">
-                                    <p:commandLink action="#{taskBean.viewTask(blocked.id)}" styleClass="flex items-center gap-2 p-2 rounded hover:bg-[var(--color-surface-container-high)]">
+                                    <ace:link actionListener="#{taskBean.viewTask(blocked.id)}" styleClass="flex items-center gap-2 p-2 rounded hover:bg-[var(--color-surface-container-high)]">
                                         <span class="material-symbols-outlined text-[var(--color-secondary)]">arrow_forward</span>
                                         <p class="body-sm truncate">#{blocked.title}</p>
-                                    </p:commandLink>
+                                    </ace:link>
                                 </ui:repeat>
                             </div>
                         </div>
@@ -263,7 +263,7 @@
             <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]/30 text-6xl mb-4">search_off</span>
             <h2 class="headline-md mb-2">Task Not Found</h2>
             <p class="body-md text-[var(--color-on-surface-variant)] mb-6">The task you're looking for doesn't exist or has been removed.</p>
-            <p:commandButton value="Back to Dashboard" action="#{navigationBean.goToDashboard}" styleClass="btn-primary" icon="dashboard"/>
+            <ace:pushButton value="Back to Dashboard" actionListener="#{navigationBean.goToDashboard}" styleClass="btn-primary"/>
         </div>
 </ui:define>
 </html>
