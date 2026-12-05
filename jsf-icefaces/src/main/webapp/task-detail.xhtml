@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:ace="http://www.icefaces.org/icefaces/components"
+      template="/template.xhtml">
+
+<ui:define name="title">#{taskBean.task?.title ?: 'Task Detail'} - Orchestra</ui:define>
+<ui:define name="pageTitle">Task Detail</ui:define>
+
+<ui:define name="content>
+        <div class="animate-slide-up max-w-4xl mx-auto" rendered="#{not empty taskBean.task}">
+            <!-- Header -->
+            <header class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-2">
+                        <c:choose>
+                            <c:when test="#{taskBean.task.priority == 'P1_HIGH'}">
+                                <span class="badge-priority-high">High Priority</span>
+                            </c:when>
+                            <c:when test="#{taskBean.task.priority == 'P2_MEDIUM'}">
+                                <span class="badge-priority-medium">Medium Priority</span>
+                            </c:when>
+                            <c:otherwise>
+                                <span class="badge-priority-low">Low Priority</span>
+                            </c:otherwise>
+                        </c:choose>
+                        <c:choose>
+                            <c:when test="#{taskBean.task.status == 'OPEN'}">
+                                <span class="badge-status-open">Open</span>
+                            </c:when>
+                            <c:when test="#{taskBean.task.status == 'IN_PROGRESS'}">
+                                <span class="badge-status-in-progress">In Progress</span>
+                            </c:when>
+                            <c:when test="#{taskBean.task.status == 'BLOCKED'}">
+                                <span class="badge-status-blocked">Blocked</span>
+                            </c:when>
+                            <c:when test="#{taskBean.task.status == 'DONE'}">
+                                <span class="badge-status-done">Done</span>
+                            </c:when>
+                            <c:otherwise>
+                                <span class="badge-status-migrated">Migrated</span>
+                            </c:otherwise>
+                        </c:choose>
+                        <span class="badge-priority-medium" rendered="#{taskBean.task.type == 'EVENT'}">Event</span>
+                        <span class="badge-priority-low" rendered="#{taskBean.task.type == 'NOTE'}">Note</span>
+                    </div>
+                    <h1 class="display-sm font-display">#{taskBean.task.title}</h1>
+                </div>
+                <div class="flex items-center gap-2">
+                    <p:commandButton value="Back" action="#{taskBean.goBack}" styleClass="btn-secondary" icon="arrow_back"/>
+                    <p:commandButton value="Edit" action="#{taskBean.editTask(taskBean.task.id)}" styleClass="btn-primary" icon="edit"/>
+                </div>
+            </header>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Main Content -->
+                <main class="lg:col-span-2 space-y-6">
+                    <!-- Description -->
+                    <section class="card p-6" rendered="#{taskBean.task.description != null and taskBean.task.description != ''}">
+                        <h2 class="label-md font-semibold mb-3 flex items-center gap-2">
+                            <span class="material-symbols-outlined">description</span>
+                            Description
+                        </h2>
+                        <div class="body-md whitespace-pre-wrap text-[var(--color-on-surface)]">#{taskBean.task.description}</div>
+                    </section>
+
+                    <!-- Checklist -->
+                    <section class="card p-6" rendered="#{not empty taskBean.task.checklistItems}">
+                        <h2 class="label-md font-semibold mb-3 flex items-center gap-2">
+                            <span class="material-symbols-outlined">checklist</span>
+                            Checklist
+                            <span class="badge-priority-low">#{taskBean.task.completedChecklistCount}/#{taskBean.task.checklistItems.size()}</span>
+                        </h2>
+                        <div class="space-y-2">
+                            <ui:repeat value="#{taskBean.task.checklistItems}" var="item">
+                                <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-[var(--color-surface-container-high)]">
+                                    <p:selectBooleanCheckbox value="#{item.completed}" disabled="true" 
+                                                             styleClass="w-5 h-5 text-[var(--color-primary)] border-[var(--color-on-surface-variant)]/30 rounded">
+                                    </p:selectBooleanCheckbox>
+                                    <span class="body-md #{item.completed ? 'line-through text-[var(--color-on-surface-variant)]' : ''}">#{item.content}</span>
+                                </div>
+                            </ui:repeat>
+                        </div>
+                    </section>
+
+                    <!-- Tags -->
+                    <section class="card p-6" rendered="#{not empty taskBean.task.tags}">
+                        <h2 class="label-md font-semibold mb-3 flex items-center gap-2">
+                            <span class="material-symbols-outlined">label</span>
+                            Tags
+                        </h2>
+                        <div class="flex flex-wrap gap-2">
+                            <ui:repeat value="#{taskBean.task.tags}" var="tag">
+                                <span class="px-3 py-1 rounded-full text-sm font-medium"
+                                      style="background-color: #{tag.color}; color: #{tag.textColor}">
+                                    #{tag.name}
+                                </span>
+                            </ui:repeat>
+                        </div>
+                    </section>
+
+                    <!-- Related List -->
+                    <section class="card p-6" rendered="#{taskBean.task.taskList != null}">
+                        <h2 class="label-md font-semibold mb-3 flex items-center gap-2">
+                            <span class="material-symbols-outlined">folder</span>
+                            List
+                        </h2>
+                        <p:commandLink action="#{listBean.viewList(taskBean.task.taskList.id)}" styleClass="body-md text-[var(--color-primary)] hover:underline flex items-center gap-2">
+                            <span class="material-symbols-outlined">folder</span>
+                            #{taskBean.task.taskList.name}
+                            <span class="label-md text-[var(--color-on-surface-variant)]">(#{taskBean.task.taskList.taskCount} tasks)</span>
+                        </p:commandLink>
+                    </section>
+
+                    <!-- Dates & Metadata -->
+                    <section class="card p-6 space-y-4">
+                        <h2 class="label-md font-semibold flex items-center gap-2">
+                            <span class="material-symbols-outlined">info</span>
+                            Details
+                        </h2>
+                        <dl class="space-y-3 divide-y divide-[var(--color-outline-variant)]">
+                            <div class="grid grid-cols-2 gap-2 py-2" rendered="#{taskBean.task.targetDate != null}">
+                                <dt class="label-md text-[var(--color-on-surface-variant)]">Due Date</dt>
+                                <dd class="body-md font-medium">#{taskBean.task.targetDate}</dd>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 py-2" rendered="#{taskBean.task.startDate != null}">
+                                <dt class="label-md text-[var(--color-on-surface-variant)]">Start Date</dt>
+                                <dd class="body-md">#{taskBean.task.startDate}</dd>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 py-2" rendered="#{taskBean.task.endDate != null}">
+                                <dt class="label-md text-[var(--color-on-surface-variant)]">End Date</dt>
+                                <dd class="body-md">#{taskBean.task.endDate}</dd>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 py-2" rendered="#{taskBean.task.assignee != null}">
+                                <dt class="label-md text-[var(--color-on-surface-variant)]">Assignee</dt>
+                                <dd class="body-md">#{taskBean.task.assignee}</dd>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 py-2">
+                                <dt class="label-md text-[var(--color-on-surface-variant)]">Created</dt>
+                                <dd class="body-md">#{taskBean.task.createdAt}</dd>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 py-2">
+                                <dt class="label-md text-[var(--color-on-surface-variant)]">Updated</dt>
+                                <dd class="body-md">#{taskBean.task.updatedAt}</dd>
+                            </div>
+                        </dl>
+                    </section>
+
+                    <!-- Activity Log -->
+                    <section class="card p-6" rendered="#{not empty taskBean.task.activityLogs}">
+                        <h2 class="label-md font-semibold mb-3 flex items-center gap-2">
+                            <span class="material-symbols-outlined">history</span>
+                            Activity Log
+                        </h2>
+                        <div class="space-y-3">
+                            <ui:repeat value="#{taskBean.task.activityLogs}" var="log">
+                                <div class="flex gap-3 p-3 rounded-lg hover:bg-[var(--color-surface-container-high)]">
+                                    <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0
+                                        #{log.action == 'CREATED' ? 'bg-[var(--color-secondary-container)] text-[var(--color-secondary)]' :
+                                           log.action == 'UPDATED' ? 'bg-[var(--color-primary-container)] text-[var(--color-primary)]' :
+                                           log.action == 'STATUS_CHANGED' ? 'bg-[var(--color-tertiary-container)] text-[var(--color-tertiary)]' :
+                                           log.action == 'COMPLETED' ? 'bg-[var(--color-success-container)] text-[var(--color-success)]' :
+                                           'bg-[var(--color-surface-container-high)] text-[var(--color-on-surface-variant)]'}">
+                                        <span class="material-symbols-outlined text-sm">
+                                            #{log.action == 'CREATED' ? 'add_circle' :
+                                              log.action == 'COMPLETED' ? 'check_circle' :
+                                              log.action == 'STATUS_CHANGED' ? 'swap_horiz' : 'edit'}
+                                        </span>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <p class="body-md">#{log.description}</p>
+                                        <p class="label-md text-[var(--color-on-surface-variant)]">#{log.timestamp} by #{log.user}</p>
+                                    </div>
+                                </div>
+                            </ui:repeat>
+                        </div>
+                    </section>
+                </main>
+
+                <!-- Sidebar -->
+                <aside class="lg:col-span-1 space-y-6">
+                    <!-- Quick Actions -->
+                    <section class="card p-4 space-y-2">
+                        <h3 class="label-md font-semibold mb-3">Quick Actions</h3>
+                        <p:commandButton value="#{taskBean.task.status == 'DONE' ? 'Mark Incomplete' : 'Complete Task'}" 
+                                        action="#{taskBean.toggleComplete}" update="@form" 
+                                        styleClass="btn-primary w-full" icon="#{taskBean.task.status == 'DONE' ? 'undo' : 'check_circle'}"/>
+                        <p:commandButton value="Start Progress" action="#{taskBean.startProgress}" update="@form" 
+                                        styleClass="btn-secondary w-full" icon="play_arrow" disabled="#{taskBean.task.status == 'IN_PROGRESS' or taskBean.task.status == 'DONE'}"/>
+                        <p:commandButton value="Mark Blocked" action="#{taskBean.markBlocked}" update="@form" 
+                                        styleClass="btn-tertiary w-full" icon="block" disabled="#{taskBean.task.status == 'BLOCKED'}"/>
+                        <p:commandButton value="Migrate" action="#{taskBean.migrateTask}" update="@form" 
+                                        styleClass="btn-tertiary w-full" icon="arrow_forward" disabled="#{taskBean.task.status == 'DONE'}"/>
+                        <p:commandButton value="Duplicate" action="#{taskBean.duplicateTask}" update="@form" 
+                                        styleClass="btn-tertiary w-full" icon="content_copy"/>
+                        <p:commandButton value="Delete" action="#{taskBean.deleteTask}" update="@form" 
+                                        styleClass="btn-danger w-full" icon="delete" onclick="return confirm('Delete this task permanently?')"/>
+                    </section>
+
+                    <!-- Related Tasks -->
+                    <section class="card p-4" rendered="#{not empty taskBean.relatedTasks}">
+                        <h3 class="label-md font-semibold mb-3 flex items-center gap-2">
+                            <span class="material-symbols-outlined">link</span>
+                            Related Tasks
+                        </h3>
+                        <div class="space-y-2">
+                            <ui:repeat value="#{taskBean.relatedTasks}" var="related">
+                                <p:commandLink action="#{taskBean.viewTask(related.id)}" styleClass="flex items-center gap-2 p-2 rounded hover:bg-[var(--color-surface-container-high)]">
+                                    <c:choose>
+                                        <c:when test="#{related.type == 'EVENT'}">
+                                            <span class="material-symbols-outlined text-[var(--color-tertiary)]">event</span>
+                                        </c:when>
+                                        <c:when test="#{related.type == 'NOTE'}">
+                                            <span class="material-symbols-outlined text-[var(--color-secondary)]">note</span>
+                                        </c:when>
+                                        <c:otherwise>
+                                            <span class="material-symbols-outlined text-[var(--color-primary)]">radio_button_unchecked</span>
+                                        </c:otherwise>
+                                    </c:choose>
+                                    <div class="flex-1 min-w-0">
+                                        <p class="body-sm truncate">#{related.title}</p>
+                                        <p class="label-md text-[var(--color-on-surface-variant)] truncate">#{related.taskList?.name}</p>
+                                    </div>
+                                </p:commandLink>
+                            </ui:repeat>
+                        </div>
+                    </section>
+
+                    <!-- Blocking/Blocked Tasks -->
+                    <section class="card p-4" rendered="#{not empty taskBean.blockingTasks or not empty taskBean.blockedByTasks}">
+                        <h3 class="label-md font-semibold mb-3">Dependencies</h3>
+                        <div class="space-y-4" rendered="#{not empty taskBean.blockedByTasks}">
+                            <h4 class="label-md text-[var(--color-error)] flex items-center gap-1">Blocking This Task</h4>
+                            <div class="space-y-2 ml-4">
+                                <ui:repeat value="#{taskBean.blockedByTasks}" var="blocker">
+                                    <p:commandLink action="#{taskBean.viewTask(blocker.id)}" styleClass="flex items-center gap-2 p-2 rounded hover:bg-[var(--color-surface-container-high)]">
+                                        <span class="material-symbols-outlined text-[var(--color-error)]">block</span>
+                                        <p class="body-sm truncate">#{blocker.title}</p>
+                                    </p:commandLink>
+                                </ui:repeat>
+                            </div>
+                        </div>
+                        <div class="space-y-4 mt-4" rendered="#{not empty taskBean.blockingTasks}">
+                            <h4 class="label-md text-[var(--color-secondary)] flex items-center gap-1">This Task Blocks</h4>
+                            <div class="space-y-2 ml-4">
+                                <ui:repeat value="#{taskBean.blockingTasks}" var="blocked">
+                                    <p:commandLink action="#{taskBean.viewTask(blocked.id)}" styleClass="flex items-center gap-2 p-2 rounded hover:bg-[var(--color-surface-container-high)]">
+                                        <span class="material-symbols-outlined text-[var(--color-secondary)]">arrow_forward</span>
+                                        <p class="body-sm truncate">#{blocked.title}</p>
+                                    </p:commandLink>
+                                </ui:repeat>
+                            </div>
+                        </div>
+                    </section>
+                </aside>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div class="animate-slide-up max-w-xl mx-auto text-center py-16" rendered="#{empty taskBean.task}">
+            <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]/30 text-6xl mb-4">search_off</span>
+            <h2 class="headline-md mb-2">Task Not Found</h2>
+            <p class="body-md text-[var(--color-on-surface-variant)] mb-6">The task you're looking for doesn't exist or has been removed.</p>
+            <p:commandButton value="Back to Dashboard" action="#{navigationBean.goToDashboard}" styleClass="btn-primary" icon="dashboard"/>
+        </div>
+</ui:define>
+</html>

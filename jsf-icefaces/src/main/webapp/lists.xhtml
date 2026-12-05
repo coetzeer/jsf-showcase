@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:ace="http://www.icefaces.org/icefaces/components"
+      template="/template.xhtml">
+
+<ui:define name="title">Lists - Orchestra</ui:define>
+<ui:define name="pageTitle">Lists &amp; Collections</ui:define>
+
+<ui:define name="content">
+    <div class="animate-slide-up">
+        <!-- Page Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+            <div>
+                <h1 class="headline-sm">Lists &amp; Collections</h1>
+                <p class="body-md text-[var(--color-on-surface-variant)] mt-1">Manage your task collections</p>
+            </div>
+            <button type="button" class="btn-primary" onclick="PF('listDialog').show()">
+                <span class="material-symbols-outlined">add</span>
+                New List
+            </button>
+        </div>
+
+        <!-- Lists Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" 
+             rendered="#{not empty listBean.lists}">
+            <p:dataGrid value="#{listBean.lists}" var="list" columns="1" 
+                       layout="grid" gridIcon="none" styleClass="contents">
+                <div class="card-hover h-full flex flex-col">
+                    <div class="p-4 flex-1 flex flex-col">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg flex items-center justify-center" 
+                                     style="background-color: #{list.themeColor}">
+                                    <span class="material-symbols-outlined text-white text-xl">#{list.icon}</span>
+                                </div>
+                                <div>
+                                    <h3 class="headline-sm truncate max-w-[200px]">#{list.name}</h3>
+                                    <p class="label-md text-[var(--color-on-surface-variant)] truncate max-w-[200px]">#{list.description}</p>
+                                </div>
+                            </div>
+                            <span class="badge-status-open">#{list.taskCount} tasks</span>
+                        </div>
+                        
+                        <div class="flex-1"></div>
+                        
+                        <div class="flex items-center gap-2 pt-3 border-t border-[var(--color-surface-container-high)]">
+                            <p:commandLink action="#{listBean.viewList(list.id)}" styleClass="btn-tertiary flex-1 text-center">
+                                Open
+                            </p:commandLink>
+                            <p:commandLink action="#{listBean.editList(list.id)}" styleClass="btn-secondary flex-1 text-center" onclick="PF('listDialog').show(); return false;">
+                                Edit
+                            </p:commandLink>
+                            <p:commandLink action="#{listBean.toggleArchive(list)}" styleClass="btn-secondary flex-1 text-center">
+                                #{list.archived ? 'Restore' : 'Archive'}
+                            </p:commandLink>
+                        </div>
+                    </div>
+                </div>
+            </p:dataGrid>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" rendered="#{empty listBean.lists}">
+            <span class="material-symbols-outlined empty-state-icon">view_list</span>
+            <h2 class="empty-state-title">No Lists Yet</h2>
+            <p class="empty-state-description">Create your first list to start organizing tasks into collections.</p>
+            <button type="button" class="btn-primary" onclick="PF('listDialog').show()">
+                <span class="material-symbols-outlined">add</span>
+                Create List
+            </button>
+        </div>
+
+        <!-- List Dialog -->
+        <p:dialog widgetVar="listDialog" header="Create New List" modal="true" 
+                  draggable="false" resizable="false" width="500" styleClass="glass-card">
+            <h:form id="listForm">
+                <div class="space-y-4">
+                    <div>
+                        <label for="listName" class="label-md block mb-1">Name</label>
+                        <p:inputText id="listName" value="#{listBean.newList.name}" 
+                                    required="true" requiredMessage="Name is required"
+                                    styleClass="input-field" placeholder="e.g., Work, Personal, Project Alpha"/>
+                        <p:message for="listName" styleClass="text-[var(--color-error)] text-sm mt-1"/>
+                    </div>
+                    
+                    <div>
+                        <label for="listDescription" class="label-md block mb-1">Description</label>
+                        <p:inputTextarea id="listDescription" value="#{listBean.newList.description}" 
+                                        rows="3" styleClass="input-field" placeholder="Optional description"/>
+                    </div>
+                    
+                    <div>
+                        <label class="label-md block mb-1">Icon</label>
+                        <div class="grid grid-cols-6 gap-2">
+                            <ui:repeat value="#{listBean.availableIcons}" var="icon">
+                                <button type="button" class="p-3 rounded-lg border-2 transition-all 
+                                    #{listBean.newList.icon == icon ? 'border-[var(--color-primary)] bg-[var(--color-primary-container)]' : 'border-[var(--color-surface-container-high)] hover:border-[var(--color-primary)]'}"
+                                        onclick="listBean.selectIcon('#{icon}')">
+                                    <span class="material-symbols-outlined text-xl block text-center 
+                                        #{listBean.newList.icon == icon ? 'text-[var(--color-primary)]' : 'text-[var(--color-on-surface-variant)]'}">#{icon}</span>
+                                </button>
+                            </ui:repeat>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="label-md block mb-1">Theme Color</label>
+                        <div class="flex flex-wrap gap-2">
+                            <ui:repeat value="#{listBean.availableColors}" var="color">
+                                <button type="button" class="w-8 h-8 rounded-full border-2 transition-all
+                                    #{listBean.newList.themeColor == color ? 'border-[var(--color-primary)] ring-2 ring-[var(--color-primary)] ring-offset-2' : 'hover:scale-110'}"
+                                        style="background-color: #{color}"
+                                        onclick="listBean.selectColor('#{color}')"
+                                        aria-label="Color #{color}"></button>
+                            </ui:repeat>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-2">
+                        <p:selectBooleanCheckbox value="#{listBean.newList.shared}" itemLabel="Share with team" styleClass="mr-2"/>
+                        <p:selectBooleanCheckbox value="#{listBean.newList.archived}" itemLabel="Archive" styleClass="ml-4"/>
+                    </div>
+                </div>
+                
+                <f:facet name="footer">
+                    <div class="flex justify-end gap-3">
+                        <button type="button" class="btn-secondary" onclick="PF('listDialog').hide()">Cancel</button>
+                        <p:commandButton value="Create" action="#{listBean.createList}" 
+                                        update="@form :listsContainer" oncomplete="if (!args.validationFailed) PF('listDialog').hide()"
+                                        styleClass="btn-primary"/>
+                    </div>
+                </f:facet>
+            </h:form>
+        </p:dialog>
+    </div>
+</ui:define>
+</html>

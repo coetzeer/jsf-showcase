@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:b="http://bootsfaces.net/ui"
+      template="/template.xhtml">
+
+<ui:define name="title">Filters &amp; Tags - Orchestra</ui:define>
+<ui:define name="pageTitle">Filters &amp; Tags</ui:define>
+
+<ui:define name="content>
+        <div class="animate-slide-up">
+            <div class="flex flex-col lg:flex-row gap-6">
+                <!-- Sidebar: Saved Filters & Tags -->
+                <aside class="lg:w-64 flex-shrink-0 space-y-6">
+                    <!-- Saved Filters -->
+                    <section class="card p-4">
+                        <h2 class="label-md font-semibold mb-3 flex items-center gap-2">
+                            <span class="material-symbols-outlined">filter_list</span>
+                            Smart Filters
+                        </h2>
+                        <div class="space-y-2">
+                            <button type="button" class="sidebar-nav-item w-full text-left #{filtersBean.activeFilter == 'high-priority' ? 'sidebar-nav-item-active' : ''}" 
+                                    onclick="filtersBean.applyFilter('high-priority')">
+                                <span class="material-symbols-outlined">priority_high</span>
+                                High Priority Bugs
+                                <span class="badge-priority-high ml-auto">#{filtersBean.highPriorityCount}</span>
+                            </button>
+                            <button type="button" class="sidebar-nav-item w-full text-left #{filtersBean.activeFilter == 'due-this-week' ? 'sidebar-nav-item-active' : ''}" 
+                                    onclick="filtersBean.applyFilter('due-this-week')">
+                                <span class="material-symbols-outlined">date_range</span>
+                                Due This Week
+                                <span class="badge-status-in-progress ml-auto">#{filtersBean.dueThisWeekCount}</span>
+                            </button>
+                            <button type="button" class="sidebar-nav-item w-full text-left #{filtersBean.activeFilter == 'assigned-to-me' ? 'sidebar-nav-item-active' : ''}" 
+                                    onclick="filtersBean.applyFilter('assigned-to-me')">
+                                <span class="material-symbols-outlined">person</span>
+                                Assigned to Me
+                                <span class="badge-status-open ml-auto">#{filtersBean.assignedToMeCount}</span>
+                            </button>
+                            <button type="button" class="sidebar-nav-item w-full text-left #{filtersBean.activeFilter == 'blocked' ? 'sidebar-nav-item-active' : ''}" 
+                                    onclick="filtersBean.applyFilter('blocked')">
+                                <span class="material-symbols-outlined">block</span>
+                                Blocked Tasks
+                                <span class="badge-status-blocked ml-auto">#{filtersBean.blockedCount}</span>
+                            </button>
+                            <button type="button" class="sidebar-nav-item w-full text-left #{filtersBean.activeFilter == 'no-due-date' ? 'sidebar-nav-item-active' : ''}" 
+                                    onclick="filtersBean.applyFilter('no-due-date')">
+                                <span class="material-symbols-outlined">event_busy</span>
+                                No Due Date
+                                <span class="badge-priority-low ml-auto">#{filtersBean.noDueDateCount}</span>
+                            </button>
+                            <button type="button" class="sidebar-nav-item w-full text-left #{filtersBean.activeFilter == 'completed' ? 'sidebar-nav-item-active' : ''}" 
+                                    onclick="filtersBean.applyFilter('completed')">
+                                <span class="material-symbols-outlined">check_circle</span>
+                                Completed
+                                <span class="badge-status-done ml-auto">#{filtersBean.completedCount}</span>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Tags -->
+                    <section class="card p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <h2 class="label-md font-semibold flex items-center gap-2">
+                                <span class="material-symbols-outlined">label</span>
+                                Tags
+                            </h2>
+                            <button type="button" class="btn-tertiary text-sm" onclick="PF('tagDialog').show()">
+                                <span class="material-symbols-outlined">add</span>
+                            </button>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5" rendered="#{not empty filtersBean.allTags}">
+                            <ui:repeat value="#{filtersBean.allTags}" var="tag">
+                                <button type="button" class="px-2 py-1 rounded-full text-xs font-medium transition-all
+                                    #{filtersBean.selectedTags.contains(tag.id) ? 'bg-[var(--color-primary-container)] text-[var(--color-primary)]' : 'bg-[var(--color-surface-container-high)] text-[var(--color-on-surface-variant)] hover:bg-[var(--color-primary-container)] hover:text-[var(--color-primary)]'}"
+                                        onclick="filtersBean.toggleTag('#{tag.id}')"
+                                        style="background-color: #{tag.color}; color: #{tag.textColor}">
+                                    #{tag.name}
+                                    <span class="ml-1 opacity-70">#{tag.taskCount}</span>
+                                </button>
+                            </ui:repeat>
+                        </div>
+                        <div class="empty-state py-2 text-center" rendered="#{empty filtersBean.allTags}">
+                            <p class="body-md text-[var(--color-on-surface-variant)]">No tags yet</p>
+                        </div>
+                    </section>
+                </aside>
+
+                <!-- Main Content: Filtered Tasks -->
+                <main class="flex-1 min-w-0">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+                        <h2 class="headline-sm">#{filtersBean.activeFilterLabel}</h2>
+                        <div class="flex items-center gap-2">
+                            <p:selectOneMenu value="#{filtersBean.sortOrder}" styleClass="input-field w-auto" onchange="submit()">
+                                <f:selectItem itemLabel="Priority (High to Low)" itemValue="priority-desc"/>
+                                <f:selectItem itemLabel="Due Date (Soonest First)" itemValue="due-date-asc"/>
+                                <f:selectItem itemLabel="Due Date (Latest First)" itemValue="due-date-desc"/>
+                                <f:selectItem itemLabel="Created (Newest First)" itemValue="created-desc"/>
+                                <f:selectItem itemLabel="Alphabetical" itemValue="title-asc"/>
+                            </p:selectOneMenu>
+                            <span class="label-md text-[var(--color-on-surface-variant)]">#{filtersBean.filteredTaskCount} tasks</span>
+                        </div>
+                    </div>
+
+                    <p:dataTable value="#{filtersBean.filteredTasks}" var="task" 
+                                paginator="true" rows="20" 
+                                paginatorTemplate="{RowsPerPageDropdown} {FirstPageLink} {PreviousPageLink} {CurrentPageReport} {NextPageLink} {LastPageLink}"
+                                rowsPerPageTemplate="10,20,50" 
+                                styleClass="w-full"
+                                emptyMessage="No tasks match the current filter"
+                                sortMode="multiple"
+                                reflow="true">
+                        <p:column headerText="Task" style="width: 40%;" sortBy="#{task.title}">
+                            <div class="font-medium">#{task.title}</div>
+                            <div class="text-sm text-[var(--color-on-surface-variant)] truncate">#{task.description}</div>
+                        </p:column>
+                        
+                        <p:column headerText="Priority" style="width: 15%;" sortBy="#{task.priority}">
+                            <c:choose>
+                                <c:when test="#{task.priority == 'P1_HIGH'}">
+                                    <span class="badge-priority-high">High</span>
+                                </c:when>
+                                <c:when test="#{task.priority == 'P2_MEDIUM'}">
+                                    <span class="badge-priority-medium">Medium</span>
+                                </c:when>
+                                <c:otherwise>
+                                    <span class="badge-priority-low">Low</span>
+                                </c:otherwise>
+                            </c:choose>
+                        </p:column>
+                        
+                        <p:column headerText="Status" style="width: 15%;" sortBy="#{task.status}">
+                            <c:choose>
+                                <c:when test="#{task.status == 'OPEN'}">
+                                    <span class="badge-status-open">Open</span>
+                                </c:when>
+                                <c:when test="#{task.status == 'IN_PROGRESS'}">
+                                    <span class="badge-status-in-progress">In Progress</span>
+                                </c:when>
+                                <c:when test="#{task.status == 'BLOCKED'}">
+                                    <span class="badge-status-blocked">Blocked</span>
+                                </c:when>
+                                <c:when test="#{task.status == 'DONE'}">
+                                    <span class="badge-status-done">Done</span>
+                                </c:when>
+                                <c:otherwise>
+                                    <span class="badge-status-migrated">Migrated</span>
+                                </c:otherwise>
+                            </c:choose>
+                        </p:column>
+                        
+                        <p:column headerText="Due Date" style="width: 15%;" sortBy="#{task.targetDate}">
+                            <span rendered="#{task.targetDate != null}">#{task.targetDate}</span>
+                            <span class="text-[var(--color-on-surface-variant)] italic" rendered="#{task.targetDate == null}">No date</span>
+                        </p:column>
+                        
+                        <p:column headerText="List" style="width: 15%;">
+                            <span rendered="#{task.taskList != null}">#{task.taskList.name}</span>
+                            <span class="text-[var(--color-on-surface-variant)] italic" rendered="#{task.taskList == null}">—</span>
+                        </p:column>
+                        
+                        <p:column headerText="Actions" style="width: 10%;">
+                            <div class="flex items-center gap-1 justify-center">
+                                <p:commandLink action="#{taskBean.viewTask(task.id)}" title="View" styleClass="p-1 rounded hover:bg-[var(--color-surface-container-high)]">
+                                    <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]">visibility</span>
+                                </p:commandLink>
+                                <p:commandLink action="#{taskBean.editTask(task.id)}" title="Edit" styleClass="p-1 rounded hover:bg-[var(--color-surface-container-high)]">
+                                    <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]">edit</span>
+                                </p:commandLink>
+                            </div>
+                        </p:column>
+                    </p:dataTable>
+                </main>
+            </div>
+        </div>
+
+        <!-- Tag Dialog -->
+        <p:dialog widgetVar="tagDialog" header="Create Tag" modal="true" 
+                  draggable="false" resizable="false" width="400" styleClass="glass-card">
+            <h:form id="tagForm">
+                <div class="space-y-4 p-2">
+                    <div>
+                        <label for="tagName" class="label-md block mb-1">Name</label>
+                        <p:inputText id="tagName" value="#{filtersBean.newTag.name}" required="true" styleClass="input-field"/>
+                    </div>
+                    <div>
+                        <label class="label-md block mb-1">Color</label>
+                        <div class="flex flex-wrap gap-2">
+                            <ui:repeat value="#{filtersBean.tagColors}" var="color">
+                                <button type="button" class="w-8 h-8 rounded-full border-2 transition-all
+                                    #{filtersBean.newTag.color == color ? 'border-[var(--color-primary)] ring-2 ring-[var(--color-primary)] ring-offset-2' : 'hover:scale-110'}"
+                                        style="background-color: #{color}"
+                                        onclick="filtersBean.selectTagColor('#{color}')"></button>
+                            </ui:repeat>
+                        </div>
+                    </div>
+                </div>
+                <f:facet name="footer">
+                    <div class="flex justify-end gap-3">
+                        <button type="button" class="btn-secondary" onclick="PF('tagDialog').hide()">Cancel</button>
+                        <p:commandButton value="Create" action="#{filtersBean.createTag}" 
+                                        update="@form" oncomplete="if (!args.validationFailed) PF('tagDialog').hide()"
+                                        styleClass="btn-primary"/>
+                    </div>
+                </f:facet>
+            </h:form>
+        </p:dialog>
+</ui:define>
+</html>

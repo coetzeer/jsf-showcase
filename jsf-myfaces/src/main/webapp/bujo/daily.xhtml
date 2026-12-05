@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="http://primefaces.org/ui"
+      template="/template.xhtml">
+
+<ui:define name="title">Daily Log - Orchestra</ui:define>
+<ui:define name="pageTitle">Daily Log</ui:define>
+
+<ui:define name="content>
+        <div class="animate-slide-up max-w-3xl mx-auto">
+            <!-- Date Header -->
+            <header class="mb-8 text-center">
+                <p class="label-md text-[var(--color-primary)] font-medium mb-1">#{bujoBean.todayDayOfWeek}</p>
+                <h1 class="display-md font-display">#{bujoBean.todayDate}</h1>
+                <p class="body-md text-[var(--color-on-surface-variant)] mt-2">#{bujoBean.todayTaskCount} tasks • #{bujoBean.todayEventCount} events • #{bujoBean.todayNoteCount} notes</p>
+            </header>
+
+            <!-- Rapid Logging Sections -->
+            <div class="space-y-8">
+                <!-- Tasks Section -->
+                <section aria-labelledby="tasks-heading" class="animate-slide-up">
+                    <header class="flex items-center justify-between mb-4">
+                        <h2 id="tasks-heading" class="label-md text-[var(--color-primary)] flex items-center gap-2">
+                            <span class="material-symbols-outlined">radio_button_unchecked</span>
+                            Tasks
+                            <span class="badge-priority-high">#{bujoBean.todayTaskCount}</span>
+                        </h2>
+                        <button type="button" class="btn-tertiary text-sm" onclick="bujoBean.addTask()">
+                            <span class="material-symbols-outlined">add</span>
+                            Add Task
+                        </button>
+                    </header>
+                    <div class="space-y-2" id="tasks-list">
+                        <p:dataList value="#{bujoBean.todayTasks}" var="task" itemType="none"
+                                   rendered="#{not empty bujoBean.todayTasks}">
+                            <f:facet name="item">
+                                <div class="bujo-task task-row flex items-start gap-3 p-3 rounded-lg hover:bg-[var(--color-surface-container-high)] transition-colors group"
+                                     data-task-id="#{task.id}">
+                                    <!-- BuJo bullet -->
+                                    <span class="material-symbols-outlined text-[var(--color-primary)] text-lg mt-0.5 shrink-0">radio_button_unchecked</span>
+                                    
+                                    <div class="flex-1 min-w-0">
+                                        <p:commandLink action="#{bujoBean.toggleTaskComplete(task)}" styleClass="flex items-center gap-2 w-full">
+                                            <p:selectBooleanCheckbox value="#{task.status == 'DONE'}" 
+                                                                     itemLabel="" 
+                                                                     styleClass="w-5 h-5 text-[var(--color-primary)] border-[var(--color-on-surface-variant)]/30 rounded focus:ring-[var(--color-primary)] focus:ring-2">
+                                                <p:ajax event="change" listener="#{bujoBean.toggleTaskComplete(task)}" update="@form"/>
+                                            </p:selectBooleanCheckbox>
+                                            <h3 class="body-md #{task.status == 'DONE' ? 'line-through text-[var(--color-on-surface-variant)]' : ''} truncate">#{task.title}</h3>
+                                        </p:commandLink>
+                                        
+                                        <div class="flex flex-wrap items-center gap-2 mt-1 text-[var(--color-on-surface-variant)] label-md">
+                                            <span class="flex items-center gap-1" rendered="#{task.targetDate != null}">
+                                                <span class="material-symbols-outlined text-xs">event</span>
+                                                #{task.targetDate}
+                                            </span>
+                                            <span class="flex items-center gap-1" rendered="#{task.taskList != null}">
+                                                <span class="material-symbols-outlined text-xs">folder</span>
+                                                #{task.taskList.name}
+                                            </span>
+                                            <ui:repeat value="#{task.tags}" var="tag">
+                                                <span class="px-1.5 py-0.5 text-xs rounded bg-[var(--color-surface-container-high)]">#{tag.name}</span>
+                                            </ui:repeat>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                        <p:commandLink action="#{bujoBean.editTask(task.id)}" styleClass="p-2 rounded hover:bg-[var(--color-surface-container-high)]" title="Edit">
+                                            <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]">edit</span>
+                                        </p:commandLink>
+                                        <p:commandLink action="#{bujoBean.migrateTask(task.id)}" styleClass="p-2 rounded hover:bg-[var(--color-primary-container)] hover:text-[var(--color-primary)]" title="Migrate" onclick="return confirm('Migrate this task?')">
+                                            <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]">arrow_forward</span>
+                                        </p:commandLink>
+                                    </div>
+                                </div>
+                            </f:facet>
+                        </p:dataList>
+                        <div class="empty-state py-6 text-center" rendered="#{empty bujoBean.todayTasks}">
+                            <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]/30 text-4xl">radio_button_unchecked</span>
+                            <p class="body-md text-[var(--color-on-surface-variant)] mt-2">No tasks for today. Add one above!</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Events Section -->
+                <section aria-labelledby="events-heading" class="animate-slide-up" style="animation-delay: 50ms;">
+                    <header class="flex items-center justify-between mb-4">
+                        <h2 id="events-heading" class="label-md text-[var(--color-tertiary)] flex items-center gap-2">
+                            <span class="material-symbols-outlined">schedule</span>
+                            Events
+                            <span class="badge-priority-medium">#{bujoBean.todayEventCount}</span>
+                        </h2>
+                        <button type="button" class="btn-tertiary text-sm" onclick="bujoBean.addEvent()">
+                            <span class="material-symbols-outlined">add</span>
+                            Add Event
+                        </button>
+                    </header>
+                    <div class="space-y-2" id="events-list">
+                        <p:dataList value="#{bujoBean.todayEvents}" var="event" itemType="none"
+                                   rendered="#{not empty bujoBean.todayEvents}">
+                            <f:facet name="item">
+                                <div class="bujo-event task-row flex items-start gap-3 p-3 rounded-lg hover:bg-[var(--color-surface-container-high)] transition-colors group"
+                                     data-event-id="#{event.id}">
+                                    <span class="material-symbols-outlined text-[var(--color-tertiary)] text-lg mt-0.5 shrink-0">schedule</span>
+                                    
+                                    <div class="flex-1 min-w-0">
+                                        <h3 class="body-md">#{event.title}</h3>
+                                        <div class="flex flex-wrap items-center gap-2 mt-1 text-[var(--color-on-surface-variant)] label-md">
+                                            <span class="flex items-center gap-1">
+                                                <span class="material-symbols-outlined text-xs">access_time</span>
+                                                #{event.startTime} - #{event.endTime}
+                                            </span>
+                                            <span class="flex items-center gap-1" rendered="#{event.taskList != null}">
+                                                <span class="material-symbols-outlined text-xs">folder</span>
+                                                #{event.taskList.name}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                        <p:commandLink action="#{bujoBean.editEvent(event.id)}" styleClass="p-2 rounded hover:bg-[var(--color-surface-container-high)]" title="Edit">
+                                            <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]">edit</span>
+                                        </p:commandLink>
+                                    </div>
+                                </div>
+                            </f:facet>
+                        </p:dataList>
+                        <div class="empty-state py-6 text-center" rendered="#{empty bujoBean.todayEvents}">
+                            <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]/30 text-4xl">schedule</span>
+                            <p class="body-md text-[var(--color-on-surface-variant)] mt-2">No events scheduled</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Notes Section -->
+                <section aria-labelledby="notes-heading" class="animate-slide-up" style="animation-delay: 100ms;">
+                    <header class="flex items-center justify-between mb-4">
+                        <h2 id="notes-heading" class="label-md text-[var(--color-secondary)] flex items-center gap-2">
+                            <span class="material-symbols-outlined">note</span>
+                            Notes
+                            <span class="badge-priority-low">#{bujoBean.todayNoteCount}</span>
+                        </h2>
+                        <button type="button" class="btn-tertiary text-sm" onclick="bujoBean.addNote()">
+                            <span class="material-symbols-outlined">add</span>
+                            Add Note
+                        </button>
+                    </header>
+                    <div class="space-y-2" id="notes-list">
+                        <p:dataList value="#{bujoBean.todayNotes}" var="note" itemType="none"
+                                   rendered="#{not empty bujoBean.todayNotes}">
+                            <f:facet name="item">
+                                <div class="bujo-note task-row flex items-start gap-3 p-3 rounded-lg hover:bg-[var(--color-surface-container-high)] transition-colors group"
+                                     data-note-id="#{note.id}">
+                                    <span class="material-symbols-outlined text-[var(--color-secondary)] text-lg mt-0.5 shrink-0">edit_note</span>
+                                    
+                                    <div class="flex-1 min-w-0">
+                                        <p class="body-md whitespace-pre-wrap">#{note.content}</p>
+                                        <div class="flex items-center gap-2 mt-1 text-[var(--color-on-surface-variant)] label-md">
+                                            <span class="flex items-center gap-1" rendered="#{note.taskList != null}">
+                                                <span class="material-symbols-outlined text-xs">folder</span>
+                                                #{note.taskList.name}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                        <p:commandLink action="#{bujoBean.editNote(note.id)}" styleClass="p-2 rounded hover:bg-[var(--color-surface-container-high)]" title="Edit">
+                                            <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]">edit</span>
+                                        </p:commandLink>
+                                    </div>
+                                </div>
+                            </f:facet>
+                        </p:dataList>
+                        <div class="empty-state py-6 text-center" rendered="#{empty bujoBean.todayNotes}">
+                            <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]/30 text-4xl">edit_note</span>
+                            <p class="body-md text-[var(--color-on-surface-variant)] mt-2">No notes for today</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Migrated Tasks Section -->
+                <section aria-labelledby="migrated-heading" class="animate-slide-up" style="animation-delay: 150ms;" rendered="#{not empty bujoBean.migratedTasks}">
+                    <header class="flex items-center justify-between mb-4">
+                        <h2 id="migrated-heading" class="label-md text-[var(--color-primary)] flex items-center gap-2">
+                            <span class="material-symbols-outlined">arrow_forward</span>
+                            Migrated
+                            <span class="badge-status-migrated">#{bujoBean.migratedTasks.size()}</span>
+                        </h2>
+                    </header>
+                    <div class="space-y-2">
+                        <p:dataList value="#{bujoBean.migratedTasks}" var="task" itemType="none">
+                            <f:facet name="item">
+                                <div class="bujo-migrated task-row flex items-start gap-3 p-3 rounded-lg bg-[var(--color-primary-container)]/10 hover:bg-[var(--color-primary-container)]/20 transition-colors">
+                                    <span class="material-symbols-outlined text-[var(--color-primary)] text-lg mt-0.5 shrink-0">arrow_forward</span>
+                                    
+                                    <div class="flex-1 min-w-0">
+                                        <h3 class="body-md">#{task.title}</h3>
+                                        <p class="label-md text-[var(--color-primary)] mt-1">Migrated to #{task.targetDate}</p>
+                                    </div>
+                                    
+                                    <p:commandLink action="#{bujoBean.viewTask(task.id)}" styleClass="p-2 rounded hover:bg-[var(--color-primary-container)] text-[var(--color-primary)]" title="View">
+                                        <span class="material-symbols-outlined">visibility</span>
+                                    </p:commandLink>
+                                </div>
+                            </f:facet>
+                        </p:dataList>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Close Day Button -->
+            <div class="fixed bottom-6 right-6 z-50 lg:static lg:hidden">
+                <button type="button" class="btn-fab" onclick="PF('closeDayDialog').show()" aria-label="Close Day">
+                    <span class="material-symbols-outlined">nightlight_round</span>
+                </button>
+            </div>
+            
+            <div class="lg:flex lg:justify-end lg:mt-8 lg:mb-6">
+                <button type="button" class="btn-primary" onclick="PF('closeDayDialog').show()" hidden lg:hidden>
+                    <span class="material-symbols-outlined">nightlight_round</span>
+                    Close Day
+                </button>
+            </div>
+        </div>
+
+        <!-- Close Day Dialog -->
+        <p:dialog widgetVar="closeDayDialog" header="Close Day Review" modal="true" 
+                  draggable="false" resizable="false" width="700" styleClass="glass-card" 
+                  dynamic="true" fitViewport="true">
+            <div class="p-6">
+                <p class="body-md text-[var(--color-on-surface-variant)] mb-6">
+                    Review your incomplete tasks from today. For each task, choose to migrate it to tomorrow, 
+                    promote it to the Monthly Log, or discard it if it's no longer relevant.
+                </p>
+                
+                <div class="space-y-3 max-h-96 overflow-y-auto" rendered="#{not empty bujoBean.incompleteTasks}">
+                    <p:dataList value="#{bujoBean.incompleteTasks}" var="task" itemType="none">
+                        <f:facet name="item">
+                            <div class="card p-4 flex flex-col sm:flex-row sm:items-center gap-4">
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="body-md">#{task.title}</h4>
+                                    <p class="label-md text-[var(--color-on-surface-variant)] truncate">#{task.taskList?.name}</p>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <p:commandButton value="Migrate to Tomorrow" action="#{bujoBean.migrateToTomorrow(task)}" 
+                                                    update="@form" styleClass="btn-secondary text-sm" icon="arrow_forward"/>
+                                    <p:commandButton value="Promote to Monthly" action="#{bujoBean.promoteToMonthly(task)}" 
+                                                    update="@form" styleClass="btn-secondary text-sm" icon="arrow_upward"/>
+                                    <p:commandButton value="Discard" action="#{bujoBean.discardTask(task)}" 
+                                                    update="@form" styleClass="btn-danger text-sm" icon="delete" 
+                                                    onclick="return confirm('Discard this task permanently?')"/>
+                                </div>
+                            </div>
+                        </f:facet>
+                    </p:dataList>
+                </div>
+                
+                <div class="empty-state py-8 text-center" rendered="#{empty bujoBean.incompleteTasks}">
+                    <span class="material-symbols-outlined text-[var(--color-tertiary)] text-4xl mb-3">check_circle</span>
+                    <h3 class="headline-sm mb-2">All caught up!</h3>
+                    <p class="body-md text-[var(--color-on-surface-variant)]">No incomplete tasks to review. Great job today!</p>
+                </div>
+                
+                <f:facet name="footer">
+                    <div class="flex justify-end gap-3">
+                        <button type="button" class="btn-secondary" onclick="PF('closeDayDialog').hide()">Cancel</button>
+                        <p:commandButton value="Complete Close Day" action="#{bujoBean.completeCloseDay}" 
+                                        update="@form" oncomplete="PF('closeDayDialog').hide()" 
+                                        styleClass="btn-primary" icon="check"/>
+                    </div>
+                </f:facet>
+            </div>
+        </p:dialog>
+</ui:define>
+</html>

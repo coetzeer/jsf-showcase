@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="http://primefaces.org/ui"
+      template="/template.xhtml">
+
+<ui:define name="title">Kanban Board - Orchestra</ui:define>
+<ui:define name="pageTitle">Kanban Board</ui:define>
+
+<ui:define name="content">
+    <div class="animate-slide-up">
+        <!-- Page Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+            <div>
+                <h1 class="headline-sm">Kanban Board</h1>
+                <p class="body-md text-[var(--color-on-surface-variant)] mt-1">Visual workflow management</p>
+            </div>
+            <button type="button" class="btn-primary" onclick="PF('taskDialog').show()">
+                <span class="material-symbols-outlined">add</span>
+                New Task
+            </button>
+        </div>
+
+        <!-- Kanban Columns -->
+        <div class="flex gap-4 overflow-x-auto pb-4 kanban-board" role="region" aria-label="Kanban Board">
+            <!-- TO DO Column -->
+            <section class="kanban-column" aria-labelledby="todo-heading">
+                <header class="kanban-column-header">
+                    <h2 id="todo-heading" class="kanban-column-title flex items-center gap-2">
+                        <span class="material-symbols-outlined">radio_button_unchecked</span>
+                        To Do
+                    </h2>
+                    <span class="kanban-column-count">#{kanbanBean.todoCount}</span>
+                </header>
+                <div class="kanban-column-content" id="todo-column" 
+                     ondragover="kanbanBean.allowDrop(event)" 
+                     ondrop="kanbanBean.drop(event, 'OPEN')"
+                     ondragleave="kanbanBean.dragLeave(event)">
+                    <p:dataList value="#{kanbanBean.todoTasks}" var="task" itemType="none"
+                               rendered="#{not empty kanbanBean.todoTasks}">
+                        <f:facet name="item">
+                            <ui:include src="/views/kanbanTaskCard.xhtml">
+                                <ui:param name="task" value="#{task}"/>
+                                <ui:param name="sourceColumn" value="'OPEN'"/>
+                            </ui:include>
+                        </f:facet>
+                    </p:dataList>
+                    <div class="drop-zone py-8 text-center border-2 border-dashed border-[var(--color-on-surface-variant)]/20 rounded-lg" 
+                         rendered="#{empty kanbanBean.todoTasks}"
+                         ondragover="kanbanBean.allowDrop(event)" 
+                         ondrop="kanbanBean.drop(event, 'OPEN')">
+                        <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]/30 text-3xl">inbox</span>
+                        <p class="label-md text-[var(--color-on-surface-variant)] mt-2">Drop tasks here</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- IN PROGRESS Column -->
+            <section class="kanban-column" aria-labelledby="progress-heading">
+                <header class="kanban-column-header">
+                    <h2 id="progress-heading" class="kanban-column-title flex items-center gap-2">
+                        <span class="material-symbols-outlined">play_circle</span>
+                        In Progress
+                    </h2>
+                    <span class="kanban-column-count">#{kanbanBean.inProgressCount}</span>
+                </header>
+                <div class="kanban-column-content" id="progress-column"
+                     ondragover="kanbanBean.allowDrop(event)" 
+                     ondrop="kanbanBean.drop(event, 'IN_PROGRESS')"
+                     ondragleave="kanbanBean.dragLeave(event)">
+                    <p:dataList value="#{kanbanBean.inProgressTasks}" var="task" itemType="none"
+                               rendered="#{not empty kanbanBean.inProgressTasks}">
+                        <f:facet name="item">
+                            <ui:include src="/views/kanbanTaskCard.xhtml">
+                                <ui:param name="task" value="#{task}"/>
+                                <ui:param name="sourceColumn" value="'IN_PROGRESS'"/>
+                            </ui:include>
+                        </f:facet>
+                    </p:dataList>
+                    <div class="drop-zone py-8 text-center border-2 border-dashed border-[var(--color-on-surface-variant)]/20 rounded-lg" 
+                         rendered="#{empty kanbanBean.inProgressTasks}"
+                         ondragover="kanbanBean.allowDrop(event)" 
+                         ondrop="kanbanBean.drop(event, 'IN_PROGRESS')">
+                        <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]/30 text-3xl">play_circle</span>
+                        <p class="label-md text-[var(--color-on-surface-variant)] mt-2">Drop tasks here</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BLOCKED Column -->
+            <section class="kanban-column" aria-labelledby="blocked-heading">
+                <header class="kanban-column-header">
+                    <h2 id="blocked-heading" class="kanban-column-title flex items-center gap-2">
+                        <span class="material-symbols-outlined">block</span>
+                        Blocked
+                    </h2>
+                    <span class="kanban-column-count">#{kanbanBean.blockedCount}</span>
+                </header>
+                <div class="kanban-column-content" id="blocked-column"
+                     ondragover="kanbanBean.allowDrop(event)" 
+                     ondrop="kanbanBean.drop(event, 'BLOCKED')"
+                     ondragleave="kanbanBean.dragLeave(event)">
+                    <p:dataList value="#{kanbanBean.blockedTasks}" var="task" itemType="none"
+                               rendered="#{not empty kanbanBean.blockedTasks}">
+                        <f:facet name="item">
+                            <ui:include src="/views/kanbanTaskCard.xhtml">
+                                <ui:param name="task" value="#{task}"/>
+                                <ui:param name="sourceColumn" value="'BLOCKED'"/>
+                            </ui:include>
+                        </f:facet>
+                    </p:dataList>
+                    <div class="drop-zone py-8 text-center border-2 border-dashed border-[var(--color-on-surface-variant)]/20 rounded-lg" 
+                         rendered="#{empty kanbanBean.blockedTasks}"
+                         ondragover="kanbanBean.allowDrop(event)" 
+                         ondrop="kanbanBean.drop(event, 'BLOCKED')">
+                        <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]/30 text-3xl">block</span>
+                        <p class="label-md text-[var(--color-on-surface-variant)] mt-2">Drop tasks here</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DONE Column -->
+            <section class="kanban-column" aria-labelledby="done-heading">
+                <header class="kanban-column-header">
+                    <h2 id="done-heading" class="kanban-column-title flex items-center gap-2">
+                        <span class="material-symbols-outlined">check_circle</span>
+                        Done
+                    </h2>
+                    <span class="kanban-column-count">#{kanbanBean.doneCount}</span>
+                </header>
+                <div class="kanban-column-content" id="done-column"
+                     ondragover="kanbanBean.allowDrop(event)" 
+                     ondrop="kanbanBean.drop(event, 'DONE')"
+                     ondragleave="kanbanBean.dragLeave(event)">
+                    <p:dataList value="#{kanbanBean.doneTasks}" var="task" itemType="none"
+                               rendered="#{not empty kanbanBean.doneTasks}">
+                        <f:facet name="item">
+                            <ui:include src="/views/kanbanTaskCard.xhtml">
+                                <ui:param name="task" value="#{task}"/>
+                                <ui:param name="sourceColumn" value="'DONE'"/>
+                            </ui:include>
+                        </f:facet>
+                    </p:dataList>
+                    <div class="drop-zone py-8 text-center border-2 border-dashed border-[var(--color-on-surface-variant)]/20 rounded-lg" 
+                         rendered="#{empty kanbanBean.doneTasks}"
+                         ondragover="kanbanBean.allowDrop(event)" 
+                         ondrop="kanbanBean.drop(event, 'DONE')">
+                        <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]/30 text-3xl">check_circle</span>
+                        <p class="label-md text-[var(--color-on-surface-variant)] mt-2">Drop tasks here</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Task Detail Dialog -->
+    <p:dialog widgetVar="taskDialog" header="Task Details" modal="true" 
+              draggable="false" resizable="false" width="700" styleClass="glass-card"
+              dynamic="true" fitViewport="true">
+        <div class="p-6">
+            <div id="taskDetailContent">
+                <ui:fragment rendered="#{not empty kanbanBean.selectedTask}">
+                    <h2 class="headline-sm mb-4">#{kanbanBean.selectedTask.title}</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label class="label-md text-[var(--color-on-surface-variant)] block mb-1">Priority</label>
+                            <div class="flex gap-2">
+                                <c:forEach items="#{kanbanBean.priorityOptions}" var="opt">
+                                    <button type="button" class="btn-tertiary #{kanbanBean.selectedTask.priority == opt.value ? 'btn-primary' : ''}"
+                                            onclick="kanbanBean.updatePriority('#{opt.value}')">#{opt.label}</button>
+                                </c:forEach>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="label-md text-[var(--color-on-surface-variant)] block mb-1">Status</label>
+                            <p:selectOneMenu value="#{kanbanBean.selectedTask.status}" styleClass="input-field w-full">
+                                <f:selectItem itemLabel="Open" itemValue="OPEN"/>
+                                <f:selectItem itemLabel="In Progress" itemValue="IN_PROGRESS"/>
+                                <f:selectItem itemLabel="Blocked" itemValue="BLOCKED"/>
+                                <f:selectItem itemLabel="Done" itemValue="DONE"/>
+                                <f:selectItem itemLabel="Migrated" itemValue="MIGRATED"/>
+                                <p:ajax event="change" listener="#{kanbanBean.updateStatus}" update="@form"/>
+                            </p:selectOneMenu>
+                        </div>
+                        
+                        <div>
+                            <label for="dueDate" class="label-md text-[var(--color-on-surface-variant)] block mb-1">Due Date</label>
+                            <p:calendar id="dueDate" value="#{kanbanBean.selectedTask.targetDate}" 
+                                       pattern="yyyy-MM-dd" styleClass="input-field w-full"
+                                       showButtonBar="true" readonlyInput="true">
+                                <p:ajax event="dateSelect" listener="#{kanbanBean.updateDueDate}" update="@form"/>
+                            </p:calendar>
+                        </div>
+                        
+                        <div>
+                            <label for="assignee" class="label-md text-[var(--color-on-surface-variant)] block mb-1">Assignee</label>
+                            <p:autoComplete id="assignee" value="#{kanbanBean.selectedTask.assignee}" 
+                                           completeMethod="#{kanbanBean.completeAssignee}" 
+                                           styleClass="input-field w-full" dropdown="true"/>
+                        </div>
+                        
+                        <div>
+                            <label class="label-md text-[var(--color-on-surface-variant)] block mb-1">Horizon</label>
+                            <p:selectOneMenu value="#{kanbanBean.selectedTask.horizon}" styleClass="input-field w-full">
+                                <f:selectItem itemLabel="Daily" itemValue="DAILY"/>
+                                <f:selectItem itemLabel="Weekly" itemValue="WEEKLY"/>
+                                <f:selectItem itemLabel="Monthly" itemValue="MONTHLY"/>
+                                <f:selectItem itemLabel="Future" itemValue="FUTURE"/>
+                            </p:selectOneMenu>
+                        </div>
+                        
+                        <div>
+                            <label class="label-md text-[var(--color-on-surface-variant)] block mb-1">List</label>
+                            <p:selectOneMenu value="#{kanbanBean.selectedTask.taskList.id}" styleClass="input-field w-full"
+                                           converter="#{listConverter}">
+                                <f:selectItems value="#{listBean.lists}" var="l" itemLabel="#{l.name}" itemValue="#{l.id}"/>
+                            </p:selectOneMenu>
+                        </div>
+                        
+                        <div class="md:col-span-2">
+                            <label class="label-md text-[var(--color-on-surface-variant)] block mb-1">Tags</label>
+                            <p:autoComplete value="#{kanbanBean.selectedTask.tagIds}" multiple="true"
+                                           completeMethod="#{kanbanBean.completeTags}" 
+                                           styleClass="input-field w-full" dropdown="true">
+                                <p:ajax event="itemSelect itemUnselect" listener="#{kanbanBean.updateTags}" update="@form"/>
+                            </p:autoComplete>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="label-md text-[var(--color-on-surface-variant)] block mb-1">Description</label>
+                        <p:inputTextarea value="#{kanbanBean.selectedTask.description}" rows="4" 
+                                        styleClass="input-field w-full" placeholder="Add details...">
+                            <p:ajax event="blur" listener="#{kanbanBean.updateDescription}" update="@form"/>
+                        </p:inputTextarea>
+                    </div>
+                    
+                    <!-- Activity Log -->
+                    <div class="border-t border-[var(--color-surface-container-high)] pt-4">
+                        <h3 class="label-md mb-3">Activity Log</h3>
+                        <div class="space-y-2 max-h-64 overflow-y-auto">
+                            <ui:repeat value="#{kanbanBean.selectedTask.activityLogs}" var="log">
+                                <div class="flex gap-3 text-sm">
+                                    <span class="text-[var(--color-on-surface-variant)] whitespace-nowrap">#{log.createdAt}</span>
+                                    <span class="font-medium text-[var(--color-primary)]">#{log.action}</span>
+                                    <span class="text-[var(--color-on-surface)]">#{log.details}</span>
+                                </div>
+                            </ui:repeat>
+                        </div>
+                    </div>
+                </ui:fragment>
+            </div>
+        </p:dialog>
+    </div>
+</ui:define>
+
+<ui:define name="scripts>
+        <script>
+            // Kanban drag and drop
+            function allowDrop(ev) {
+                ev.preventDefault();
+                ev.currentTarget.classList.add('drop-zone-active');
+            }
+            
+            function dragLeave(ev) {
+                ev.currentTarget.classList.remove('drop-zone-active');
+            }
+            
+            function drag(ev) {
+                ev.dataTransfer.setData('taskId', ev.target.dataset.taskId);
+                ev.dataTransfer.setData('sourceColumn', ev.target.dataset.sourceColumn);
+                ev.target.classList.add('drag-overlay');
+            }
+            
+            function drop(ev, targetColumn) {
+                ev.preventDefault();
+                ev.currentTarget.classList.remove('drop-zone-active');
+                
+                const taskId = ev.dataTransfer.getData('taskId');
+                const sourceColumn = ev.dataTransfer.getData('sourceColumn');
+                
+                if (taskId && sourceColumn !== targetColumn) {
+                    kanbanBean.moveTask([{name: 'taskId', value: taskId}, {name: 'targetColumn', value: targetColumn}]);
+                }
+            }
+            
+            // Make task cards draggable
+            document.addEventListener('DOMContentLoaded', () => {
+                document.querySelectorAll('.kanban-task-card').forEach(card => {
+                    card.setAttribute('draggable', 'true');
+                    card.addEventListener('dragstart', drag);
+                    card.addEventListener('dragend', () => card.classList.remove('drag-overlay'));
+                });
+            });
+        </script>
+        
+        <p:remoteCommand name="kanbanBean.moveTask" action="#{kanbanBean.moveTask}" 
+                         update="@form" process="@this"/>
+</ui:define>
+</html>

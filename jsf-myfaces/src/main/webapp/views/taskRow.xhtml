@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="jakarta.faces.core">
+
+<ui:composition>
+    <div class="task-row flex items-center gap-3 group" data-task-id="#{task.id}">
+        <!-- Checkbox for completion -->
+        <p:selectBooleanCheckbox value="#{task.status eq 'DONE'}" 
+                                 itemLabel="" 
+                                 onchange="taskBean.toggleComplete(#{task.id})"
+                                 styleClass="w-5 h-5 text-[var(--color-primary)] border-[var(--color-on-surface-variant)]/30 rounded focus:ring-[var(--color-primary)] focus:ring-2">
+            <p:ajax event="change" listener="#{taskBean.toggleComplete(task)}" update="@form"/>
+        </p:selectBooleanCheckbox>
+
+        <!-- Task Info -->
+        <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="body-md truncate flex-1">#{task.title}</h3>
+                
+                <!-- Priority Badge -->
+                <c:choose>
+                    <c:when test="#{task.priority == 'P1_HIGH'}">
+                        <span class="badge-priority-high">P1</span>
+                    </c:when>
+                    <c:when test="#{task.priority == 'P2_MEDIUM'}">
+                        <span class="badge-priority-medium">P2</span>
+                    </c:when>
+                    <c:otherwise>
+                        <span class="badge-priority-low">P3</span>
+                    </c:otherwise>
+                </c:choose>
+
+                <!-- Status Badge -->
+                <c:choose>
+                    <c:when test="#{task.status == 'OPEN'}">
+                        <span class="badge-status-open">Open</span>
+                    </c:when>
+                    <c:when test="#{task.status == 'IN_PROGRESS'}">
+                        <span class="badge-status-in-progress">In Progress</span>
+                    </c:when>
+                    <c:when test="#{task.status == 'BLOCKED'}">
+                        <span class="badge-status-blocked">Blocked</span>
+                    </c:when>
+                    <c:when test="#{task.status == 'DONE'}">
+                        <span class="badge-status-done">Done</span>
+                    </c:when>
+                    <c:otherwise>
+                        <span class="badge-status-migrated">Migrated</span>
+                    </c:otherwise>
+                </c:choose>
+
+                <!-- Tags -->
+                <span class="flex flex-wrap gap-1" rendered="#{not empty task.tags}">
+                    <ui:repeat value="#{task.tags}" var="tag">
+                        <span class="px-2 py-0.5 text-xs rounded-md bg-[var(--color-surface-container-high)] text-[var(--color-on-surface-variant)]">
+                            #{tag.name}
+                        </span>
+                    </ui:repeat>
+                </span>
+            </div>
+
+            <!-- Metadata -->
+            <div class="flex flex-wrap items-center gap-3 mt-1 text-[var(--color-on-surface-variant)] label-md">
+                <span class="flex items-center gap-1" rendered="#{task.targetDate != null}">
+                    <span class="material-symbols-outlined text-xs">event</span>
+                    #{task.targetDate}
+                </span>
+                <span class="flex items-center gap-1" rendered="#{task.assignee != null}">
+                    <span class="material-symbols-outlined text-xs">person</span>
+                    #{task.assignee}
+                </span>
+                <span class="flex items-center gap-1" rendered="#{task.taskList != null}">
+                    <span class="material-symbols-outlined text-xs">folder</span>
+                    #{task.taskList.name}
+                </span>
+                <span class="flex items-center gap-1" rendered="#{task.horizon != null}">
+                    <span class="material-symbols-outlined text-xs">schedule</span>
+                    #{task.horizon}
+                </span>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+            <p:commandLink action="#{taskBean.viewTask(task.id)}" styleClass="p-2 rounded-md hover:bg-[var(--color-surface-container-high)] transition-colors" title="View Details">
+                <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]">visibility</span>
+            </p:commandLink>
+            <p:commandLink action="#{taskBean.editTask(task.id)}" styleClass="p-2 rounded-md hover:bg-[var(--color-surface-container-high)] transition-colors" title="Edit">
+                <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]">edit</span>
+            </p:commandLink>
+            <p:commandLink action="#{taskBean.deleteTask(task.id)}" styleClass="p-2 rounded-md hover:bg-[var(--color-error-container)] hover:text-[var(--color-error)] transition-colors" title="Delete" onclick="return confirm('Delete this task?')">
+                <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]">delete</span>
+            </p:commandLink>
+        </div>
+    </div>
+</ui:composition>
+</html>

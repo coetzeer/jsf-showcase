@@ -1,0 +1,14 @@
+FROM eclipse-temurin:27-jre-alpine
+
+WORKDIR /app
+
+RUN apk add --no-cache curl
+
+COPY target/jsf-butterfaces-*.war app.war
+
+EXPOSE 9093
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
+  CMD curl -f http://localhost:9093/jsf-butterfaces/actuator/health || exit 1
+
+ENTRYPOINT ["java", "-XX:+UseContainerSupport", "-XX:MaxRAMPercentage=75.0", "-Djava.security.egd=file:/dev/./urandom", "-jar", "app.war"]

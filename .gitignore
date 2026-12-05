@@ -1,0 +1,37 @@
+# Maven
+target/
+*.war
+*.jar
+*.ear
+*.class
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Maven wrapper
+.mvn/wrapper/maven-wrapper.jar
+
+# Local env
+.env
+.env.local
+.env.*.local
+
+# PID files
+.pids/
+
+# Stitch
+stitch-api-key.txt

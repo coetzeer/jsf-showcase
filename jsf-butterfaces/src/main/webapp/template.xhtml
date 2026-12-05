@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:b="http://butterfaces.org/ui"
+      lang="en">
+<h:head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title><ui:insert name="title">Orchestra - Hybrid Task Management &amp; Bullet Journal</ui:insert></title>
+
+    <!-- Preconnect for fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    
+    <!-- Google Fonts: Manrope (display) + Inter (body) -->
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+
+    <!-- Tailwind CSS via CDN (for development) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#00478d',
+                            container: '#005eb8',
+                        },
+                        surface: {
+                            DEFAULT: '#f7f9fb',
+                            'container-low': '#f2f4f6',
+                            'container-lowest': '#ffffff',
+                            'container-high': '#eaecee',
+                            'container-highest': '#e0e3e5',
+                        },
+                        on: {
+                            surface: '#191c1e',
+                            'surface-variant': '#515f74',
+                            primary: '#ffffff',
+                        },
+                        error: {
+                            DEFAULT: '#ba1a1a',
+                            container: '#ffdad6',
+                        },
+                        tertiary: {
+                            DEFAULT: '#00514a',
+                            container: '#a7f3e8',
+                        },
+                        secondary: {
+                            DEFAULT: '#515f74',
+                            container: '#e0e3e5',
+                        },
+                    },
+                    fontFamily: {
+                        display: ['Manrope', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    fontSize: {
+                        'display-md': ['45px', { lineHeight: '52px', fontWeight: '700' }],
+                        'headline-sm': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+                        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+                        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+                    },
+                    borderRadius: {
+                        'sm': '0.125rem',
+                        'md': '0.375rem',
+                        'lg': '0.5rem',
+                        'full': '9999px',
+                    },
+                    boxShadow: {
+                        'ambient': '0px 12px 32px rgba(25, 28, 30, 0.06)',
+                        'glass': '0px 4px 16px rgba(25, 28, 30, 0.08)',
+                        'ghost': '0px 0px 0px 2px rgba(0, 71, 141, 0.2)',
+                    },
+                    backgroundImage: {
+                        'primary-gradient': 'linear-gradient(to right, #00478d, #005eb8)',
+                    },
+                },
+            },
+        }
+    </script>
+
+    <!-- Main CSS -->
+    <h:outputStylesheet name="css/main.css"/>
+
+    <!-- Google Material Symbols -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"/>
+
+    <ui:insert name="head"/>
+</h:head>
+<h:body class="surface-base font-body antialiased">
+    <div id="app" class="flex min-h-screen">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="sidebar-nav no-print w-64 flex flex-col hidden lg:flex" role="navigation" aria-label="Main navigation">
+            <!-- Logo/Brand -->
+            <div class="p-4 border-b border-[var(--color-surface-container-high)]">
+                <a href="#{request.contextPath}/dashboard.xhtml" class="flex items-center gap-2" aria-label="Orchestra Home">
+                    <span class="material-symbols-outlined text-[var(--color-primary)] text-3xl">music_note</span>
+                    <span class="headline-sm font-display">Orchestra</span>
+                </a>
+            </div>
+
+            <!-- Navigation Items -->
+            <nav class="flex-1 p-3 space-y-1" aria-label="Primary">
+                <a href="#{request.contextPath}/dashboard.xhtml" class="sidebar-nav-item flex items-center gap-3 #{navigationBean.currentView == 'dashboard' ? 'sidebar-nav-item-active' : ''}" aria-current="#{navigationBean.currentView == 'dashboard' ? 'page' : 'false'}">
+                    <span class="material-symbols-outlined sidebar-nav-icon text-[var(--color-on-surface-variant)]">dashboard</span>
+                    <span>Dashboard</span>
+                </a>
+                
+                <a href="#{request.contextPath}/lists.xhtml" class="sidebar-nav-item flex items-center gap-3 #{navigationBean.currentView == 'lists' ? 'sidebar-nav-item-active' : ''}" aria-current="#{navigationBean.currentView == 'lists' ? 'page' : 'false'}">
+                    <span class="material-symbols-outlined sidebar-nav-icon text-[var(--color-on-surface-variant)]">view_list</span>
+                    <span>Lists</span>
+                </a>
+                
+                <a href="#{request.contextPath}/kanban.xhtml" class="sidebar-nav-item flex items-center gap-3 #{navigationBean.currentView == 'kanban' ? 'sidebar-nav-item-active' : ''}" aria-current="#{navigationBean.currentView == 'kanban' ? 'page' : 'false'}">
+                    <span class="material-symbols-outlined sidebar-nav-icon text-[var(--color-on-surface-variant)]">view_kanban</span>
+                    <span>Kanban</span>
+                </a>
+                
+                <a href="#{request.contextPath}/filters.xhtml" class="sidebar-nav-item flex items-center gap-3 #{navigationBean.currentView == 'filters' ? 'sidebar-nav-item-active' : ''}" aria-current="#{navigationBean.currentView == 'filters' ? 'page' : 'false'}">
+                    <span class="material-symbols-outlined sidebar-nav-icon text-[var(--color-on-surface-variant)]">filter_list</span>
+                    <span>Filters</span>
+                </a>
+                
+                <hr class="border-[var(--color-surface-container-high)] my-2"/>
+                
+                <a href="#{request.contextPath}/bujo/daily.xhtml" class="sidebar-nav-item flex items-center gap-3 #{navigationBean.currentView == 'daily' ? 'sidebar-nav-item-active' : ''}" aria-current="#{navigationBean.currentView == 'daily' ? 'page' : 'false'}">
+                    <span class="material-symbols-outlined sidebar-nav-icon text-[var(--color-on-surface-variant)]">today</span>
+                    <span>Daily Log</span>
+                </a>
+                
+                <a href="#{request.contextPath}/bujo/monthly.xhtml" class="sidebar-nav-item flex items-center gap-3 #{navigationBean.currentView == 'monthly' ? 'sidebar-nav-item-active' : ''}" aria-current="#{navigationBean.currentView == 'monthly' ? 'page' : 'false'}">
+                    <span class="material-symbols-outlined sidebar-nav-icon text-[var(--color-on-surface-variant)]">calendar_month</span>
+                    <span>Monthly Log</span>
+                </a>
+                
+                <hr class="border-[var(--color-surface-container-high)] my-2"/>
+                
+                <a href="#{request.contextPath}/settings.xhtml" class="sidebar-nav-item flex items-center gap-3 #{navigationBean.currentView == 'settings' ? 'sidebar-nav-item-active' : ''}" aria-current="#{navigationBean.currentView == 'settings' ? 'page' : 'false'}">
+                    <span class="material-symbols-outlined sidebar-nav-icon text-[var(--color-on-surface-variant)]">settings</span>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <!-- Footer -->
+            <div class="p-3 border-t border-[var(--color-surface-container-high)]">
+                <div class="text-xs text-[var(--color-on-surface-variant)] text-center">
+                    Orchestra v1.0.0
+                </div>
+            </div>
+        </aside>
+
+        <!-- Mobile Sidebar Overlay -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-40 lg:hidden hidden" aria-hidden="true"></div>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col min-w-0" role="main">
+            <!-- Top Navigation Bar -->
+            <header class="top-nav no-print" role="banner">
+                <div class="flex items-center justify-between h-16 px-4 lg:px-6">
+                    <!-- Left: Mobile Menu Button + Page Title -->
+                    <div class="flex items-center gap-4">
+                        <button 
+                            id="mobile-menu-btn" 
+                            class="lg:hidden p-2 rounded-md text-[var(--color-on-surface-variant)] hover:bg-[var(--color-surface-container-high)] transition-colors" 
+                            aria-label="Open navigation menu"
+                            aria-expanded="false"
+                            aria-controls="sidebar">
+                            <span class="material-symbols-outlined text-2xl">menu</span>
+                        </button>
+                        
+                        <h1 class="top-nav-title"><ui:insert name="pageTitle">Dashboard</ui:insert></h1>
+                    </div>
+
+                    <!-- Right: Search, Notifications, User Menu -->
+                    <div class="flex items-center gap-2">
+                        <!-- Search -->
+                        <div class="relative hidden sm:block">
+                            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-on-surface-variant)]">search</span>
+                            <input type="search" placeholder="Search tasks..." class="input-field pl-10 pr-4 w-64 sm:w-80" aria-label="Search tasks"/>
+                        </div>
+
+                        <!-- Notifications -->
+                        <button class="p-2 rounded-full text-[var(--color-on-surface-variant)] hover:bg-[var(--color-surface-container-high)] transition-colors relative" aria-label="Notifications">
+                            <span class="material-symbols-outlined text-2xl">notifications</span>
+                            <span class="absolute top-1 right-1 w-4 h-4 bg-[var(--color-error)] text-white text-xs rounded-full flex items-center justify-center">3</span>
+                        </button>
+
+                        <!-- User Menu -->
+                        <div class="relative">
+                            <button id="user-menu-btn" class="flex items-center gap-2 p-1 rounded-full hover:bg-[var(--color-surface-container-high)] transition-colors" aria-label="User menu" aria-expanded="false" aria-haspopup="true">
+                                <div class="w-8 h-8 rounded-full bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-container)] flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-[var(--color-on-primary)] text-xl">person</span>
+                                </div>
+                                <span class="hidden md:block body-md font-medium">User</span>
+                                <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]">expand_more</span>
+                            </button>
+                            <div id="user-menu" class="hidden absolute right-0 mt-2 w-48 glass-card py-2 shadow-[var(--shadow-ambient)]">
+                                <a href="#" class="block px-4 py-2 text-[var(--color-on-surface)] hover:bg-[var(--color-surface-container-high)]">Profile</a>
+                                <a href="#" class="block px-4 py-2 text-[var(--color-on-surface)] hover:bg-[var(--color-surface-container-high)]">Preferences</a>
+                                <hr class="border-[var(--color-surface-container-high)] my-1"/>
+                                <a href="#" class="block px-4 py-2 text-[var(--color-error)] hover:bg-[var(--color-error-container)]">Sign Out</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="flex-1 p-4 lg:p-6 overflow-auto">
+                <ui:insert name="content">
+                    <!-- Default content placeholder -->
+                    <div class="empty-state animate-fade-in">
+                        <span class="material-symbols-outlined empty-state-icon">dashboard</span>
+                        <h2 class="empty-state-title">Welcome to Orchestra</h2>
+                        <p class="empty-state-description">Select a view from the navigation to get started with your hybrid task management and Bullet Journal workflow.</p>
+                        <a href="#{request.contextPath}/dashboard.xhtml" class="btn-primary">
+                            <span class="material-symbols-outlined">play_arrow</span>
+                            Go to Dashboard
+                        </a>
+                    </div>
+                </ui:insert>
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript for Interactions -->
+    <script>
+        // Mobile sidebar toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        
+        if (mobileMenuBtn && sidebar && sidebarOverlay) {
+            mobileMenuBtn.addEventListener('click', () => {
+                const isOpen = sidebar.classList.toggle('open');
+                sidebarOverlay.classList.toggle('hidden', !isOpen);
+                mobileMenuBtn.setAttribute('aria-expanded', isOpen);
+                mobileMenuBtn.innerHTML = isOpen ? '<span class="material-symbols-outlined text-2xl">close</span>' : '<span class="material-symbols-outlined text-2xl">menu</span>';
+            });
+            
+            sidebarOverlay.addEventListener('click', () => {
+                sidebar.classList.remove('open');
+                sidebarOverlay.classList.add('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                mobileMenuBtn.innerHTML = '<span class="material-symbols-outlined text-2xl">menu</span>';
+            });
+        }
+
+        // User menu dropdown
+        const userMenuBtn = document.getElementById('user-menu-btn');
+        const userMenu = document.getElementById('user-menu');
+        
+        if (userMenuBtn && userMenu) {
+            userMenuBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                userMenu.classList.toggle('hidden');
+                userMenuBtn.setAttribute('aria-expanded', !userMenu.classList.contains('hidden'));
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!userMenuBtn.contains(e.target) && !userMenu.contains(e.target)) {
+                    userMenu.classList.add('hidden');
+                    userMenuBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+
+        // Keyboard navigation for dropdowns
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (userMenu && !userMenu.classList.contains('hidden')) {
+                    userMenu.classList.add('hidden');
+                    userMenuBtn?.focus();
+                }
+                if (sidebar && sidebar.classList.contains('open')) {
+                    sidebar.classList.remove('open');
+                    sidebarOverlay.classList.add('hidden');
+                    mobileMenuBtn?.focus();
+                }
+            }
+        });
+
+        // Auto-hide flash messages
+        document.querySelectorAll('.flash-message').forEach(msg => {
+            setTimeout(() => {
+                msg.style.opacity = '0';
+                msg.style.transform = 'translateY(-8px)';
+                setTimeout(() => msg.remove(), 300);
+            }, 5000);
+        });
+    </script>
+
+    <ui:insert name="scripts"/>
+</h:body>
+</html>

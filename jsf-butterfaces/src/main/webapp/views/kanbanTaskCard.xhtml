@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:b="http://butterfaces.org/ui"
+      xmlns:c="jakarta.faces.core">
+
+<ui:composition>
+    <div class="kanban-task-card" 
+         data-task-id="#{task.id}" 
+         data-source-column="#{sourceColumn}"
+         draggable="true">
+        <div class="flex items-start gap-2 mb-2">
+            <!-- Priority indicator -->
+            <c:choose>
+                <c:when test="#{task.priority == 'P1_HIGH'}">
+                    <div class="w-1 h-full rounded-l-lg bg-[var(--color-error)]"></div>
+                </c:when>
+                <c:when test="#{task.priority == 'P2_MEDIUM'}">
+                    <div class="w-1 h-full rounded-l-lg bg-[var(--color-tertiary)]"></div>
+                </c:when>
+                <c:otherwise>
+                    <div class="w-1 h-full rounded-l-lg bg-[var(--color-secondary)]"></div>
+                </c:otherwise>
+            </c:choose>
+            
+            <div class="flex-1 min-w-0">
+                <h4 class="body-md font-medium truncate">#{task.title}</h4>
+                
+                <!-- Tags -->
+                <div class="flex flex-wrap gap-1 mt-1" rendered="#{not empty task.tags}">
+                    <ui:repeat value="#{task.tags}" var="tag">
+                        <span class="px-1.5 py-0.5 text-xs rounded bg-[var(--color-surface-container-high)] text-[var(--color-on-surface-variant)]">
+                            #{tag.name}
+                        </span>
+                    </ui:repeat>
+                </div>
+            </div>
+        </div>
+        
+        <div class="flex items-center justify-between text-xs text-[var(--color-on-surface-variant)]">
+            <span class="flex items-center gap-1" rendered="#{task.targetDate != null}">
+                <span class="material-symbols-outlined text-xs">event</span>
+                #{task.targetDate}
+            </span>
+            <span class="flex items-center gap-1" rendered="#{task.assignee != null}">
+                <span class="material-symbols-outlined text-xs">person</span>
+                #{task.assignee}
+            </span>
+        </div>
+        
+        <!-- Click to open detail -->
+        <p:ajax event="click" listener="#{kanbanBean.selectTask(task)}" 
+                oncomplete="PF('taskDialog').show()" process="@this"/>
+    </div>
+</ui:composition>
+</html>

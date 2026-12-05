@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:b="http://bootsfaces.net/ui"
+      template="/template.xhtml">
+
+<ui:define name="title">Dashboard - Orchestra</ui:define>
+<ui:define name="pageTitle">Today's Dashboard</ui:define>
+
+<ui:define name="content">
+    <div class="animate-slide-up">
+        <!-- Page Header with Quick Add -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+            <div>
+                <h1 class="headline-sm">Today's Dashboard</h1>
+                <p class="body-md text-[var(--color-on-surface-variant)] mt-1">
+                    #{dashboardBean.todayTaskCount} tasks due today • #{dashboardBean.tomorrowTaskCount} due tomorrow
+                </p>
+            </div>
+            
+            <!-- Quick Add Form -->
+            <form id="quick-add-form" class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto" onsubmit="return false;">
+                <input type="text" id="quick-add-input" class="input-field flex-1 min-w-[200px]" placeholder="Add a task..." aria-label="Quick add task"/>
+                <button type="button" class="btn-primary whitespace-nowrap" onclick="dashboardBean.quickAddTask()">
+                    <span class="material-symbols-outlined">add</span>
+                    Add
+                </button>
+            </form>
+        </div>
+
+        <!-- Priority Sections -->
+        <div class="space-y-6">
+            <!-- High Priority (P1) -->
+            <section aria-labelledby="p1-heading" class="animate-slide-up" style="animation-delay: 50ms;">
+                <header class="flex items-center justify-between mb-3">
+                    <h2 id="p1-heading" class="label-md text-[var(--color-error)] flex items-center gap-2">
+                        <span class="material-symbols-outlined">flag</span>
+                        High Priority (P1)
+                        <span class="badge-priority-high">#{dashboardBean.highPriorityCount}</span>
+                    </h2>
+                    <button type="button" class="btn-tertiary" onclick="dashboardBean.expandCollapse('p1')">
+                        <span class="material-symbols-outlined">expand_more</span>
+                    </button>
+                </header>
+                <div id="p1-tasks" class="space-y-2">
+                    <p:dataList value="#{dashboardBean.highPriorityTasks}" var="task" itemType="none" 
+                               rendered="#{not empty dashboardBean.highPriorityTasks}">
+                        <f:facet name="item">
+                            <ui:include src="/views/taskRow.xhtml">
+                                <ui:param name="task" value="#{task}"/>
+                                <ui:param name="showPriority" value="false"/>
+                            </ui:include>
+                        </f:facet>
+                    </p:dataList>
+                    <div class="empty-state py-4 text-center" rendered="#{empty dashboardBean.highPriorityTasks}">
+                        <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]/30 text-3xl">flag</span>
+                        <p class="body-md text-[var(--color-on-surface-variant)] mt-2">No high priority tasks</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Medium Priority (P2) -->
+            <section aria-labelledby="p2-heading" class="animate-slide-up" style="animation-delay: 100ms;">
+                <header class="flex items-center justify-between mb-3">
+                    <h2 id="p2-heading" class="label-md text-[var(--color-tertiary)] flex items-center gap-2">
+                        <span class="material-symbols-outlined">flag</span>
+                        Medium Priority (P2)
+                        <span class="badge-priority-medium">#{dashboardBean.mediumPriorityCount}</span>
+                    </h2>
+                    <button type="button" class="btn-tertiary" onclick="dashboardBean.expandCollapse('p2')">
+                        <span class="material-symbols-outlined">expand_more</span>
+                    </button>
+                </header>
+                <div id="p2-tasks" class="space-y-2">
+                    <p:dataList value="#{dashboardBean.mediumPriorityTasks}" var="task" itemType="none"
+                               rendered="#{not empty dashboardBean.mediumPriorityTasks}">
+                        <f:facet name="item">
+                            <ui:include src="/views/taskRow.xhtml">
+                                <ui:param name="task" value="#{task}"/>
+                                <ui:param name="showPriority" value="false"/>
+                            </ui:include>
+                        </f:facet>
+                    </p:dataList>
+                    <div class="empty-state py-4 text-center" rendered="#{empty dashboardBean.mediumPriorityTasks}">
+                        <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]/30 text-3xl">flag</span>
+                        <p class="body-md text-[var(--color-on-surface-variant)] mt-2">No medium priority tasks</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Low Priority (P3) -->
+            <section aria-labelledby="p3-heading" class="animate-slide-up" style="animation-delay: 150ms;">
+                <header class="flex items-center justify-between mb-3">
+                    <h2 id="p3-heading" class="label-md text-[var(--color-secondary)] flex items-center gap-2">
+                        <span class="material-symbols-outlined">flag</span>
+                        Low Priority (P3)
+                        <span class="badge-priority-low">#{dashboardBean.lowPriorityCount}</span>
+                    </h2>
+                    <button type="button" class="btn-tertiary" onclick="dashboardBean.expandCollapse('p3')">
+                        <span class="material-symbols-outlined">expand_more</span>
+                    </button>
+                </header>
+                <div id="p3-tasks" class="space-y-2">
+                    <p:dataList value="#{dashboardBean.lowPriorityTasks}" var="task" itemType="none"
+                               rendered="#{not empty dashboardBean.lowPriorityTasks}">
+                        <f:facet name="item">
+                            <ui:include src="/views/taskRow.xhtml">
+                                <ui:param name="task" value="#{task}"/>
+                                <ui:param name="showPriority" value="false"/>
+                            </ui:include>
+                        </f:facet>
+                    </p:dataList>
+                    <div class="empty-state py-4 text-center" rendered="#{empty dashboardBean.lowPriorityTasks}">
+                        <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]/30 text-3xl">flag</span>
+                        <p class="body-md text-[var(--color-on-surface-variant)] mt-2">No low priority tasks</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Tomorrow Preview -->
+        <section class="mt-8 animate-slide-up" style="animation-delay: 200ms;">
+            <header class="flex items-center justify-between mb-3">
+                <h2 class="label-md text-[var(--color-on-surface-variant)] flex items-center gap-2">
+                    <span class="material-symbols-outlined">event</span>
+                    Tomorrow Preview
+                    <span class="badge-status-open">#{dashboardBean.tomorrowTaskCount}</span>
+                </h2>
+            </header>
+            <div class="card p-4">
+                <p:dataList value="#{dashboardBean.tomorrowTasks}" var="task" itemType="none"
+                           rendered="#{not empty dashboardBean.tomorrowTasks}">
+                    <f:facet name="item">
+                        <div class="flex items-center gap-3 py-2 px-3 hover:bg-[var(--color-surface-container-high)] rounded-md transition-colors">
+                            <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]">schedule</span>
+                            <div class="flex-1 min-w-0">
+                                <h4 class="body-md truncate">#{task.title}</h4>
+                                <p class="label-md text-[var(--color-on-surface-variant)] truncate">#{task.taskList?.name}</p>
+                            </div>
+                            <p:commandLink value="View" action="#{taskBean.viewTask(task.id)}" styleClass="btn-tertiary text-sm"/>
+                        </div>
+                    </f:facet>
+                </p:dataList>
+                <div class="empty-state py-4" rendered="#{empty dashboardBean.tomorrowTasks}">
+                    <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]/30 text-3xl">event</span>
+                    <p class="body-md text-[var(--color-on-surface-variant)] mt-2">No tasks due tomorrow</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</ui:define>
+
+<ui:define name="scripts">
+    <script>
+        // Quick add functionality
+        function quickAddTask() {
+            const input = document.getElementById('quick-add-input');
+            const title = input.value.trim();
+            if (title) {
+                // Submit via PrimeFaces remote command
+                PF('quickAddRC')([{name: 'taskTitle', value: title}]);
+                input.value = '';
+            }
+        }
+    </script>
+    
+    <p:remoteCommand name="quickAddRC" action="#{dashboardBean.quickAddTask}" update="@form" 
+                     oncomplete="console.log('Task added')" process="@this"/>
+</ui:define>
+</html>
