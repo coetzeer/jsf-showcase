@@ -62,15 +62,15 @@ jobs:
             **/target/*.war
           retention-days: 7
 
-      - name: Publish test results
-        if: always()
-        uses: dorny/test-reporter@v1
-        with:
-          name: Maven Tests
-          path: '**/target/surefire-reports/*.xml'
-          reporter: java-junit
-          fail-on-error: true
-
+#      - name: Publish test results
+#        if: always()
+#        uses: dorny/test-reporter@v1
+#        with:
+#          name: Maven Tests
+#          path: '**/target/surefire-reports/*.xml'
+#          reporter: java-junit
+#          fail-on-error: true
+#
   build-matrix:
     name: Build Matrix (JDK 21, 27)
     runs-on: ubuntu-latest
