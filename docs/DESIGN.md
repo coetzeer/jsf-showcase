@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-A multi-module Maven project demonstrating various JSF implementations and UI component libraries with Spring Boot. Each module implements the same "Orchestra" todo application - a hybrid task management and productivity application combining structured Todoist-style project management with an intentional Bullet Journal (BuJo) workflow.
+A multi-module Maven project demonstrating various JSF implementations and UI component libraries with Spring Boot. Each module implements the same "TODOME" todo application - a hybrid task management and productivity application combining structured Todoist-style project management with an intentional Bullet Journal (BuJo) workflow.
 
 ## Architecture
 
@@ -24,16 +24,16 @@ jsf-showcase/
 ### Full Application vs. Reduced-Scope Galleries
 
 The two PrimeFaces modules (`jsf-mojarra`, `jsf-myfaces`) implement the complete
-"Orchestra" application described in this document. The three vendor modules
+"TODOME" application described in this document. The three vendor modules
 (`jsf-bootsfaces`, `jsf-butterfaces`, `jsf-icefaces`) still contain copied
-PrimeFaces views and are **not** complete Orchestra implementations; they are
+PrimeFaces views and are **not** complete TODOME implementations; they are
 kept untouched for a later, deliberate conversion.
 
 Because those vendor libraries do not provide many of the components the full
 application needs, each vendor also has a **reduced-scope gallery** module. A
 gallery is a single `gallery.xhtml` page that exercises the library's native
 components against an in-memory task list. It is meant to prove that the stack
-boots and that the components render; it is not a replacement for Orchestra.
+boots and that the components render; it is not a replacement for TODOME.
 
 | Gallery module | Vendor components demonstrated |
 |----------------|-------------------------------|
@@ -144,7 +144,7 @@ bytecode while still running on the Java 27 JDK. See
 - **ICEfaces ACE**: Advanced AJAX components (ICEfaces module; reduced-scope gallery is the runnable demonstration)
 
 The reduced-scope galleries intentionally demonstrate the native component API
-rather than the full Orchestra feature set. The original vendor modules remain
+rather than the full TODOME feature set. The original vendor modules remain
 in place but are not yet runnable full applications.
 
 ## Configuration

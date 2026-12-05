@@ -1,7 +1,7 @@
 # Design System Specification: Editorial Efficiency
 
-## 1. Overview & Creative North Star: "The Orchestrated Workspace"
-This design system moves beyond the utility of a standard "to-do list" to create a high-end, editorial productivity environment. Our Creative North Star is **The Orchestrated Workspace**. 
+## 1. Overview & Creative North Star: "The TODOMEted Workspace"
+This design system moves beyond the utility of a standard "to-do list" to create a high-end, editorial productivity environment. Our Creative North Star is **The TODOMEted Workspace**. 
 
 We reject the "boxed-in" feeling of legacy productivity tools. Instead of rigid grids and heavy borders, we utilize **intentional asymmetry**, **tonal depth**, and **breathable white space**. The interface should feel like a premium physical planner—expensive paper, crisp ink, and a sense of calm authority. By leveraging high-contrast typography (Manrope for headlines) against a utilitarian body face (Inter), we create a visual rhythm that guides the user's focus toward deep work, not the interface itself.
 

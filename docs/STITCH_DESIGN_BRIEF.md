@@ -1,7 +1,7 @@
-# Orchestra Todo App - Stitch Design Brief
+# TODOME Todo App - Stitch Design Brief
 
 ## Project Overview
-**Project Name:** Orchestra - Hybrid Task Management & Bullet Journal
+**Project Name:** TODOME - Hybrid Task Management & Bullet Journal
 **Platform:** Desktop Web (JSF Facelets + Tailwind CSS)
 **Design System:** Editorial Efficiency (see DESIGN_SYSTEM.md)
 
@@ -153,16 +153,16 @@
 ## Stitch Prompts for Screen Generation
 
 ### Prompt 1: Today's Dashboard
-> "Create a desktop dashboard for a productivity app called 'Orchestra'. Left sidebar navigation (Dashboard, Lists, Kanban, Filters, Daily Log, Monthly Log, Settings). Main content shows 'Today's Dashboard' with quick-add input at top, then tasks grouped by priority (High/Medium/Low) as collapsible sections. Tasks use rapid logging symbols (• for tasks). Priority badges are pill-shaped: High=red, Medium=teal, Low=gray. Clean editorial aesthetic with Manrope headlines, Inter body, #00478d primary blue, no divider lines, tonal surface layers (white cards on light slate background). Glassmorphism date picker. 1440px wide."
+> "Create a desktop dashboard for a productivity app called 'TODOME'. Left sidebar navigation (Dashboard, Lists, Kanban, Filters, Daily Log, Monthly Log, Settings). Main content shows 'Today's Dashboard' with quick-add input at top, then tasks grouped by priority (High/Medium/Low) as collapsible sections. Tasks use rapid logging symbols (• for tasks). Priority badges are pill-shaped: High=red, Medium=teal, Low=gray. Clean editorial aesthetic with Manrope headlines, Inter body, #00478d primary blue, no divider lines, tonal surface layers (white cards on light slate background). Glassmorphism date picker. 1440px wide."
 
 ### Prompt 2: Kanban Board
-> "Create a Kanban board view for Orchestra productivity app. Four columns: TO DO, IN PROGRESS, BLOCKED, DONE. Each column has header with status name and task count badge. Task cards are white with 8px radius, hover shows subtle shadow. Drag-and-drop visual feedback. Persistent left sidebar nav. Editorial design system: Manrope/Inter fonts, #00478d primary, tonal surfaces, no hard borders. 1440px wide."
+> "Create a Kanban board view for TODOME productivity app. Four columns: TO DO, IN PROGRESS, BLOCKED, DONE. Each column has header with status name and task count badge. Task cards are white with 8px radius, hover shows subtle shadow. Drag-and-drop visual feedback. Persistent left sidebar nav. Editorial design system: Manrope/Inter fonts, #00478d primary, tonal surfaces, no hard borders. 1440px wide."
 
 ### Prompt 3: Daily Log (BuJo)
-> "Create a Bullet Journal daily log screen for Orchestra app. Date header large (Manrope). Three sections: Tasks (• bullets), Events (○ circles), Notes (— dashes). Completed tasks show × with strikethrough. 'Close Day' floating action button (primary gradient, glassmorphism). Migrated tasks show > symbol. Left sidebar nav persists. Clean whitespace-heavy layout, tonal surfaces, Manrope/Inter typography. 1440px wide."
+> "Create a Bullet Journal daily log screen for TODOME app. Date header large (Manrope). Three sections: Tasks (• bullets), Events (○ circles), Notes (— dashes). Completed tasks show × with strikethrough. 'Close Day' floating action button (primary gradient, glassmorphism). Migrated tasks show > symbol. Left sidebar nav persists. Clean whitespace-heavy layout, tonal surfaces, Manrope/Inter typography. 1440px wide."
 
 ### Prompt 4: Task Detail Editor
-> "Create a task detail editor modal for Orchestra app. Full-screen or large modal. Title input (Manrope headline), rich text description, metadata grid: due date (glassmorphism picker), priority (segmented), status, assignee, horizon (DAILY/WEEKLY/MONTHLY/FUTURE), tags (multi-select pills), list dropdown. Activity log at bottom. Save (primary gradient), Cancel, Delete actions. Editorial design system. 1440px wide."
+> "Create a task detail editor modal for TODOME app. Full-screen or large modal. Title input (Manrope headline), rich text description, metadata grid: due date (glassmorphism picker), priority (segmented), status, assignee, horizon (DAILY/WEEKLY/MONTHLY/FUTURE), tags (multi-select pills), list dropdown. Activity log at bottom. Save (primary gradient), Cancel, Delete actions. Editorial design system. 1440px wide."
 
 ## Implementation Notes for JSF + Tailwind
 
@@ -189,7 +189,7 @@ Each screen should be implemented as a Facelets template (`template.xhtml`) with
 
 ## Next Steps
 1. Set up Stitch API key: `source setup-stitch.sh`
-2. Create Stitch project: "Orchestra Todo App"
+2. Create Stitch project: "TODOME Todo App"
 3. Generate screens using prompts above
 4. Export HTML/CSS from Stitch
 5. Map to JSF Facelets + Tailwind components per module

@@ -1,7 +1,7 @@
 # JSF Showcase - Remaining Tasks with Full Context
 
 **Project:** Multi-module Maven Spring Boot JSF Showcase  
-**Application:** "Orchestra" - Hybrid Task Management + Bullet Journal  
+**Application:** "TODOME" - Hybrid Task Management + Bullet Journal  
 **Date:** 2026-12-05  
 **Status:** All 8 modules build; reduced-scope galleries run for BootsFaces, ButterFaces and ICEfaces
 
@@ -10,7 +10,7 @@
 
 ## Project Overview
 
-This project demonstrates the same "Orchestra" application implemented across **5 different JSF implementations**, each in its own independent module with zero code sharing:
+This project demonstrates the same "TODOME" application implemented across **5 different JSF implementations**, each in its own independent module with zero code sharing:
 
 | Module | JSF Implementation | Spring Boot | DI Framework | Port | Build Status |
 |--------|-------------------|-------------|--------------|------|--------------|
@@ -548,7 +548,7 @@ jsf-*/src/test/java/com/jsf/showcase/<module>/
 
 #### 6.2 Test Dashboard Loads and Shows Quick-Add Form
 - **Steps:** Navigate to `/dashboard.xhtml` → wait for network idle
-- **Assertions:** Page title "Orchestra", quick-add input visible, 3 priority sections, tomorrow preview
+- **Assertions:** Page title "TODOME", quick-add input visible, 3 priority sections, tomorrow preview
 
 #### 6.3 Test Navigation Between All Views via Sidebar
 - **Views:** Dashboard, Lists, Kanban, Filters, Daily Log, Monthly Log, Settings

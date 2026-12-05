@@ -4,7 +4,7 @@
 Accepted
 
 ## Context
-We need to create a showcase demonstrating 5 different combinations of JSF implementations, UI libraries, and CDI providers with Spring Boot. Each combination should implement the same "Orchestra" todo application to enable direct comparison.
+We need to create a showcase demonstrating 5 different combinations of JSF implementations, UI libraries, and CDI providers with Spring Boot. Each combination should implement the same "TODOME" todo application to enable direct comparison.
 
 ## Decision
 Use a multi-module Maven project with a parent POM containing 5 child modules, one for each JSF stack combination.

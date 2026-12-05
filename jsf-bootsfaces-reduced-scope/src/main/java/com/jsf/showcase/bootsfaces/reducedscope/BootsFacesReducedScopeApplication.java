@@ -7,7 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * Reduced-scope BootsFaces gallery.
  *
  * <p>This module demonstrates the native BootsFaces component library on the
- * JSF 2.3 / javax stack. It intentionally does not implement the full Orchestra
+ * JSF 2.3 / javax stack. It intentionally does not implement the full TODOME
  * application; the full application lives in {@code jsf-bootsfaces}.</p>
  */
 @SpringBootApplication

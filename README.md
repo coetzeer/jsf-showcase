@@ -1,6 +1,6 @@
-# JSF Showcase - Orchestra Todo Application
+# JSF Showcase - TODOME Todo Application
 
-A multi-module Maven project demonstrating different JSF/Spring Boot stack combinations. The two PrimeFaces modules (`jsf-mojarra`, `jsf-myfaces`) implement the full "Orchestra" todo application - a hybrid task management and Bullet Journal (BuJo) productivity app. The BootsFaces, ButterFaces and ICEfaces modules add reduced-scope native component galleries for those vendor libraries.
+A multi-module Maven project demonstrating different JSF/Spring Boot stack combinations. The two PrimeFaces modules (`jsf-mojarra`, `jsf-myfaces`) implement the full "TODOME" todo application - a hybrid task management and Bullet Journal (BuJo) productivity app. The BootsFaces, ButterFaces and ICEfaces modules add reduced-scope native component galleries for those vendor libraries.
 
 ## Quick Start
 
@@ -52,7 +52,7 @@ A multi-module Maven project demonstrating different JSF/Spring Boot stack combi
 
 Then open `http://localhost:<port>/<context-path>/` in your browser.
 
-> **Scope note:** `jsf-mojarra` and `jsf-myfaces` implement the full Orchestra
+> **Scope note:** `jsf-mojarra` and `jsf-myfaces` implement the full TODOME
 > application. The `*-reduced-scope` modules are native component galleries, not
 > full applications. The original `jsf-bootsfaces`, `jsf-butterfaces` and
 > `jsf-icefaces` modules still contain copied PrimeFaces views and are not yet
