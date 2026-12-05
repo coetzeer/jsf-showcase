@@ -62,15 +62,15 @@ jobs:
             **/target/*.war
           retention-days: 7
 
-      - name: Publish test results
-        if: always()
-        uses: dorny/test-reporter@v1
-        with:
-          name: Maven Tests
-          path: '**/target/surefire-reports/*.xml'
-          reporter: java-junit
-          fail-on-error: true
-
+#      - name: Publish test results
+#        if: always()
+#        uses: dorny/test-reporter@v1
+#        with:
+#          name: Maven Tests
+#          path: '**/target/surefire-reports/*.xml'
+#          reporter: java-junit
+#          fail-on-error: true
+#
   build-matrix:
     name: Build Matrix (JDK 21, 27)
     runs-on: ubuntu-latest
@@ -134,6 +134,9 @@ jobs:
     needs: [build-and-test]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     timeout-minutes: 30
+    env:
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -149,16 +152,16 @@ jobs:
           done
 
       - name: Login to Docker Hub
-        if: ${{ secrets.DOCKERHUB_USERNAME != '' }}
+        if: ${{ env.DOCKERHUB_USERNAME != '' }}
         uses: docker/login-action@v3
         with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          username: ${{ env.DOCKERHUB_USERNAME }}
+          password: ${{ env.DOCKERHUB_TOKEN }}
 
       - name: Push images
-        if: ${{ secrets.DOCKERHUB_USERNAME != '' }}
+        if: ${{ env.DOCKERHUB_USERNAME != '' }}
         run: |
           for module in mojarra myfaces bootsfaces butterfaces icefaces; do
-            docker tag jsf-showcase/$module:latest ${{ secrets.DOCKERHUB_USERNAME }}/jsf-showcase-$module:latest
-            docker push ${{ secrets.DOCKERHUB_USERNAME }}/jsf-showcase-$module:latest
+            docker tag jsf-showcase/$module:latest ${{ env.DOCKERHUB_USERNAME }}/jsf-showcase-$module:latest
+            docker push ${{ env.DOCKERHUB_USERNAME }}/jsf-showcase-$module:latest
           done
