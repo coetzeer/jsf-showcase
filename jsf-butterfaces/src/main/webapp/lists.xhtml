@@ -26,7 +26,7 @@
         <!-- Lists Grid -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" 
              rendered="#{not empty listBean.lists}">
-            <p:dataGrid value="#{listBean.lists}" var="list" columns="1" 
+            <b:dataGrid value="#{listBean.lists}" var="list" columns="1" 
                        layout="grid" gridIcon="none" styleClass="contents">
                 <div class="card-hover h-full flex flex-col">
                     <div class="p-4 flex-1 flex flex-col">
@@ -47,19 +47,19 @@
                         <div class="flex-1"></div>
                         
                         <div class="flex items-center gap-2 pt-3 border-t border-[var(--color-surface-container-high)]">
-                            <p:commandLink action="#{listBean.viewList(list.id)}" styleClass="btn-tertiary flex-1 text-center">
+                            <b:commandLink action="#{listBean.viewList(list.id)}" styleClass="btn-tertiary flex-1 text-center">
                                 Open
-                            </p:commandLink>
-                            <p:commandLink action="#{listBean.editList(list.id)}" styleClass="btn-secondary flex-1 text-center" onclick="PF('listDialog').show(); return false;">
+                            </b:commandLink>
+                            <b:commandLink action="#{listBean.editList(list.id)}" styleClass="btn-secondary flex-1 text-center" onclick="PF('listDialog').show(); return false;">
                                 Edit
-                            </p:commandLink>
-                            <p:commandLink action="#{listBean.toggleArchive(list)}" styleClass="btn-secondary flex-1 text-center">
+                            </b:commandLink>
+                            <b:commandLink action="#{listBean.toggleArchive(list)}" styleClass="btn-secondary flex-1 text-center">
                                 #{list.archived ? 'Restore' : 'Archive'}
-                            </p:commandLink>
+                            </b:commandLink>
                         </div>
                     </div>
                 </div>
-            </p:dataGrid>
+            </b:dataGrid>
         </div>
 
         <!-- Empty State -->
@@ -74,21 +74,21 @@
         </div>
 
         <!-- List Dialog -->
-        <p:dialog widgetVar="listDialog" header="Create New List" modal="true" 
+        <b:modalPanel widgetVar="listDialog" header="Create New List" modal="true" 
                   draggable="false" resizable="false" width="500" styleClass="glass-card">
             <h:form id="listForm">
                 <div class="space-y-4">
                     <div>
                         <label for="listName" class="label-md block mb-1">Name</label>
-                        <p:inputText id="listName" value="#{listBean.newList.name}" 
+                        <b:inputText value="#{listBean.newList.name}" 
                                     required="true" requiredMessage="Name is required"
                                     styleClass="input-field" placeholder="e.g., Work, Personal, Project Alpha"/>
-                        <p:message for="listName" styleClass="text-[var(--color-error)] text-sm mt-1"/>
+                        <b:message for="listName" styleClass="text-[var(--color-error)] text-sm mt-1"/>
                     </div>
                     
                     <div>
                         <label for="listDescription" class="label-md block mb-1">Description</label>
-                        <p:inputTextarea id="listDescription" value="#{listBean.newList.description}" 
+                        <b:inputTextarea id="listDescription" value="#{listBean.newList.description}" 
                                         rows="3" styleClass="input-field" placeholder="Optional description"/>
                     </div>
                     
@@ -120,21 +120,21 @@
                     </div>
                     
                     <div class="flex items-center gap-2">
-                        <p:selectBooleanCheckbox value="#{listBean.newList.shared}" itemLabel="Share with team" styleClass="mr-2"/>
-                        <p:selectBooleanCheckbox value="#{listBean.newList.archived}" itemLabel="Archive" styleClass="ml-4"/>
+                        <b:selectBooleanCheckbox value="#{listBean.newList.shared}" itemLabel="Share with team" styleClass="mr-2"/>
+                        <b:selectBooleanCheckbox value="#{listBean.newList.archived}" itemLabel="Archive" styleClass="ml-4"/>
                     </div>
                 </div>
                 
                 <f:facet name="footer">
                     <div class="flex justify-end gap-3">
                         <button type="button" class="btn-secondary" onclick="PF('listDialog').hide()">Cancel</button>
-                        <p:commandButton value="Create" action="#{listBean.createList}" 
+                        <b:commandButton value="Create" action="#{listBean.createList}" 
                                         update="@form :listsContainer" oncomplete="if (!args.validationFailed) PF('listDialog').hide()"
                                         styleClass="btn-primary"/>
                     </div>
                 </f:facet>
             </h:form>
-        </p:dialog>
+        </b:modalPanel>
     </div>
 </ui:define>
 </html>

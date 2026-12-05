@@ -34,7 +34,7 @@
                         </button>
                     </header>
                     <div class="space-y-2" id="tasks-list">
-                        <p:dataList value="#{bujoBean.todayTasks}" var="task" itemType="none"
+                        <b:dataList value="#{bujoBean.todayTasks}" var="task" itemType="none"
                                    rendered="#{not empty bujoBean.todayTasks}">
                             <f:facet name="item">
                                 <div class="bujo-task task-row flex items-start gap-3 p-3 rounded-lg hover:bg-[var(--color-surface-container-high)] transition-colors group"
@@ -43,14 +43,14 @@
                                     <span class="material-symbols-outlined text-[var(--color-primary)] text-lg mt-0.5 shrink-0">radio_button_unchecked</span>
                                     
                                     <div class="flex-1 min-w-0">
-                                        <p:commandLink action="#{bujoBean.toggleTaskComplete(task)}" styleClass="flex items-center gap-2 w-full">
-                                            <p:selectBooleanCheckbox value="#{task.status == 'DONE'}" 
+                                        <b:commandLink action="#{bujoBean.toggleTaskComplete(task)}" styleClass="flex items-center gap-2 w-full">
+                                            <b:selectBooleanCheckbox value="#{task.status == 'DONE'}" 
                                                                      itemLabel="" 
                                                                      styleClass="w-5 h-5 text-[var(--color-primary)] border-[var(--color-on-surface-variant)]/30 rounded focus:ring-[var(--color-primary)] focus:ring-2">
-                                                <p:ajax event="change" listener="#{bujoBean.toggleTaskComplete(task)}" update="@form"/>
-                                            </p:selectBooleanCheckbox>
+                                                <f:ajax event="change" listener="#{bujoBean.toggleTaskComplete(task)}" render="@form"/>
+                                            </b:selectBooleanCheckbox>
                                             <h3 class="body-md #{task.status == 'DONE' ? 'line-through text-[var(--color-on-surface-variant)]' : ''} truncate">#{task.title}</h3>
-                                        </p:commandLink>
+                                        </b:commandLink>
                                         
                                         <div class="flex flex-wrap items-center gap-2 mt-1 text-[var(--color-on-surface-variant)] label-md">
                                             <span class="flex items-center gap-1" rendered="#{task.targetDate != null}">
@@ -68,16 +68,16 @@
                                     </div>
                                     
                                     <div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                                        <p:commandLink action="#{bujoBean.editTask(task.id)}" styleClass="p-2 rounded hover:bg-[var(--color-surface-container-high)]" title="Edit">
+                                        <b:commandLink action="#{bujoBean.editTask(task.id)}" styleClass="p-2 rounded hover:bg-[var(--color-surface-container-high)]" title="Edit">
                                             <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]">edit</span>
-                                        </p:commandLink>
-                                        <p:commandLink action="#{bujoBean.migrateTask(task.id)}" styleClass="p-2 rounded hover:bg-[var(--color-primary-container)] hover:text-[var(--color-primary)]" title="Migrate" onclick="return confirm('Migrate this task?')">
+                                        </b:commandLink>
+                                        <b:commandLink action="#{bujoBean.migrateTask(task.id)}" styleClass="p-2 rounded hover:bg-[var(--color-primary-container)] hover:text-[var(--color-primary)]" title="Migrate" onclick="return confirm('Migrate this task?')">
                                             <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]">arrow_forward</span>
-                                        </p:commandLink>
+                                        </b:commandLink>
                                     </div>
                                 </div>
                             </f:facet>
-                        </p:dataList>
+                        </b:dataList>
                         <div class="empty-state py-6 text-center" rendered="#{empty bujoBean.todayTasks}">
                             <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]/30 text-4xl">radio_button_unchecked</span>
                             <p class="body-md text-[var(--color-on-surface-variant)] mt-2">No tasks for today. Add one above!</p>
@@ -99,7 +99,7 @@
                         </button>
                     </header>
                     <div class="space-y-2" id="events-list">
-                        <p:dataList value="#{bujoBean.todayEvents}" var="event" itemType="none"
+                        <b:dataList value="#{bujoBean.todayEvents}" var="event" itemType="none"
                                    rendered="#{not empty bujoBean.todayEvents}">
                             <f:facet name="item">
                                 <div class="bujo-event task-row flex items-start gap-3 p-3 rounded-lg hover:bg-[var(--color-surface-container-high)] transition-colors group"
@@ -121,13 +121,13 @@
                                     </div>
                                     
                                     <div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                                        <p:commandLink action="#{bujoBean.editEvent(event.id)}" styleClass="p-2 rounded hover:bg-[var(--color-surface-container-high)]" title="Edit">
+                                        <b:commandLink action="#{bujoBean.editEvent(event.id)}" styleClass="p-2 rounded hover:bg-[var(--color-surface-container-high)]" title="Edit">
                                             <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]">edit</span>
-                                        </p:commandLink>
+                                        </b:commandLink>
                                     </div>
                                 </div>
                             </f:facet>
-                        </p:dataList>
+                        </b:dataList>
                         <div class="empty-state py-6 text-center" rendered="#{empty bujoBean.todayEvents}">
                             <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]/30 text-4xl">schedule</span>
                             <p class="body-md text-[var(--color-on-surface-variant)] mt-2">No events scheduled</p>
@@ -149,7 +149,7 @@
                         </button>
                     </header>
                     <div class="space-y-2" id="notes-list">
-                        <p:dataList value="#{bujoBean.todayNotes}" var="note" itemType="none"
+                        <b:dataList value="#{bujoBean.todayNotes}" var="note" itemType="none"
                                    rendered="#{not empty bujoBean.todayNotes}">
                             <f:facet name="item">
                                 <div class="bujo-note task-row flex items-start gap-3 p-3 rounded-lg hover:bg-[var(--color-surface-container-high)] transition-colors group"
@@ -167,13 +167,13 @@
                                     </div>
                                     
                                     <div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                                        <p:commandLink action="#{bujoBean.editNote(note.id)}" styleClass="p-2 rounded hover:bg-[var(--color-surface-container-high)]" title="Edit">
+                                        <b:commandLink action="#{bujoBean.editNote(note.id)}" styleClass="p-2 rounded hover:bg-[var(--color-surface-container-high)]" title="Edit">
                                             <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]">edit</span>
-                                        </p:commandLink>
+                                        </b:commandLink>
                                     </div>
                                 </div>
                             </f:facet>
-                        </p:dataList>
+                        </b:dataList>
                         <div class="empty-state py-6 text-center" rendered="#{empty bujoBean.todayNotes}">
                             <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]/30 text-4xl">edit_note</span>
                             <p class="body-md text-[var(--color-on-surface-variant)] mt-2">No notes for today</p>
@@ -191,7 +191,7 @@
                         </h2>
                     </header>
                     <div class="space-y-2">
-                        <p:dataList value="#{bujoBean.migratedTasks}" var="task" itemType="none">
+                        <b:dataList value="#{bujoBean.migratedTasks}" var="task" itemType="none">
                             <f:facet name="item">
                                 <div class="bujo-migrated task-row flex items-start gap-3 p-3 rounded-lg bg-[var(--color-primary-container)]/10 hover:bg-[var(--color-primary-container)]/20 transition-colors">
                                     <span class="material-symbols-outlined text-[var(--color-primary)] text-lg mt-0.5 shrink-0">arrow_forward</span>
@@ -201,12 +201,12 @@
                                         <p class="label-md text-[var(--color-primary)] mt-1">Migrated to #{task.targetDate}</p>
                                     </div>
                                     
-                                    <p:commandLink action="#{bujoBean.viewTask(task.id)}" styleClass="p-2 rounded hover:bg-[var(--color-primary-container)] text-[var(--color-primary)]" title="View">
+                                    <b:commandLink action="#{bujoBean.viewTask(task.id)}" styleClass="p-2 rounded hover:bg-[var(--color-primary-container)] text-[var(--color-primary)]" title="View">
                                         <span class="material-symbols-outlined">visibility</span>
-                                    </p:commandLink>
+                                    </b:commandLink>
                                 </div>
                             </f:facet>
-                        </p:dataList>
+                        </b:dataList>
                     </div>
                 </section>
             </div>
@@ -227,7 +227,7 @@
         </div>
 
         <!-- Close Day Dialog -->
-        <p:dialog widgetVar="closeDayDialog" header="Close Day Review" modal="true" 
+        <b:modalPanel widgetVar="closeDayDialog" header="Close Day Review" modal="true" 
                   draggable="false" resizable="false" width="700" styleClass="glass-card" 
                   dynamic="true" fitViewport="true">
             <div class="p-6">
@@ -237,7 +237,7 @@
                 </p>
                 
                 <div class="space-y-3 max-h-96 overflow-y-auto" rendered="#{not empty bujoBean.incompleteTasks}">
-                    <p:dataList value="#{bujoBean.incompleteTasks}" var="task" itemType="none">
+                    <b:dataList value="#{bujoBean.incompleteTasks}" var="task" itemType="none">
                         <f:facet name="item">
                             <div class="card p-4 flex flex-col sm:flex-row sm:items-center gap-4">
                                 <div class="flex-1 min-w-0">
@@ -245,17 +245,17 @@
                                     <p class="label-md text-[var(--color-on-surface-variant)] truncate">#{task.taskList?.name}</p>
                                 </div>
                                 <div class="flex flex-wrap gap-2">
-                                    <p:commandButton value="Migrate to Tomorrow" action="#{bujoBean.migrateToTomorrow(task)}" 
+                                    <b:commandButton value="Migrate to Tomorrow" action="#{bujoBean.migrateToTomorrow(task)}" 
                                                     update="@form" styleClass="btn-secondary text-sm" icon="arrow_forward"/>
-                                    <p:commandButton value="Promote to Monthly" action="#{bujoBean.promoteToMonthly(task)}" 
+                                    <b:commandButton value="Promote to Monthly" action="#{bujoBean.promoteToMonthly(task)}" 
                                                     update="@form" styleClass="btn-secondary text-sm" icon="arrow_upward"/>
-                                    <p:commandButton value="Discard" action="#{bujoBean.discardTask(task)}" 
+                                    <b:commandButton value="Discard" action="#{bujoBean.discardTask(task)}" 
                                                     update="@form" styleClass="btn-danger text-sm" icon="delete" 
                                                     onclick="return confirm('Discard this task permanently?')"/>
                                 </div>
                             </div>
                         </f:facet>
-                    </p:dataList>
+                    </b:dataList>
                 </div>
                 
                 <div class="empty-state py-8 text-center" rendered="#{empty bujoBean.incompleteTasks}">
@@ -267,12 +267,12 @@
                 <f:facet name="footer">
                     <div class="flex justify-end gap-3">
                         <button type="button" class="btn-secondary" onclick="PF('closeDayDialog').hide()">Cancel</button>
-                        <p:commandButton value="Complete Close Day" action="#{bujoBean.completeCloseDay}" 
+                        <b:commandButton value="Complete Close Day" action="#{bujoBean.completeCloseDay}" 
                                         update="@form" oncomplete="PF('closeDayDialog').hide()" 
                                         styleClass="btn-primary" icon="check"/>
                     </div>
                 </f:facet>
             </div>
-        </p:dialog>
+        </b:modalPanel>
 </ui:define>
 </html>
