@@ -5,19 +5,6 @@
 **Date:** 2026-12-05  
 **Status:** All 8 modules build; reduced-scope galleries run for BootsFaces, ButterFaces and ICEfaces
 
-> **⚠️ Superseded guidance (2026-12-05):** Sections 1–3 below describe a bulk
-> conversion of the full Orchestra views in `jsf-bootsfaces`, `jsf-butterfaces`
-> and `jsf-icefaces`. **Do not execute those sections as written.** Several of
-> the proposed tag mappings are wrong (for example BootsFaces has no
-> `dataList`/`modalPanel`/`fileUpload`, ButterFaces has no
-> `commandButton`/`dataTable`/`tabView`, and ICEfaces has no
-> `dataList`/`commandLink`/`checkBox`), and the copied views are JSF 2.3/javax
-> rather than Jakarta. The agreed replacement is a set of native, reduced-scope
-> component galleries — see
-> [ADR 0006](adr/0006-reduced-scope-gallery-modules.md) and the
-> "Full Application vs. Reduced-Scope Galleries" section of
-> [DESIGN.md](DESIGN.md). Sections 1–3 are retained only as historical context
-> for a future deliberate conversion of the original modules.
 
 ---
 
