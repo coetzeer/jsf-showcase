@@ -17,7 +17,7 @@
                 <h1 class="headline-sm">Kanban Board</h1>
                 <p class="body-md text-[var(--color-on-surface-variant)] mt-1">Visual workflow management</p>
             </div>
-            <button type="button" class="btn-primary" onclick="PF('taskDialog').show()">
+            <button type="button" class="btn-primary" onclick="ice.ace.instance('taskDialog').show()">
                 <span class="material-symbols-outlined">add</span>
                 New Task
             </button>
@@ -38,7 +38,7 @@
                      ondragover="kanbanBean.allowDrop(event)" 
                      ondrop="kanbanBean.drop(event, 'OPEN')"
                      ondragleave="kanbanBean.dragLeave(event)">
-                    <p:dataList value="#{kanbanBean.todoTasks}" var="task" itemType="none"
+                    <ace:dataList value="#{kanbanBean.todoTasks}" var="task" renderAs="ul"
                                rendered="#{not empty kanbanBean.todoTasks}">
                         <f:facet name="item">
                             <ui:include src="/views/kanbanTaskCard.xhtml">
@@ -46,7 +46,7 @@
                                 <ui:param name="sourceColumn" value="'OPEN'"/>
                             </ui:include>
                         </f:facet>
-                    </p:dataList>
+                    </ace:dataList>
                     <div class="drop-zone py-8 text-center border-2 border-dashed border-[var(--color-on-surface-variant)]/20 rounded-lg" 
                          rendered="#{empty kanbanBean.todoTasks}"
                          ondragover="kanbanBean.allowDrop(event)" 
@@ -70,7 +70,7 @@
                      ondragover="kanbanBean.allowDrop(event)" 
                      ondrop="kanbanBean.drop(event, 'IN_PROGRESS')"
                      ondragleave="kanbanBean.dragLeave(event)">
-                    <p:dataList value="#{kanbanBean.inProgressTasks}" var="task" itemType="none"
+                    <ace:dataList value="#{kanbanBean.inProgressTasks}" var="task" renderAs="ul"
                                rendered="#{not empty kanbanBean.inProgressTasks}">
                         <f:facet name="item">
                             <ui:include src="/views/kanbanTaskCard.xhtml">
@@ -78,7 +78,7 @@
                                 <ui:param name="sourceColumn" value="'IN_PROGRESS'"/>
                             </ui:include>
                         </f:facet>
-                    </p:dataList>
+                    </ace:dataList>
                     <div class="drop-zone py-8 text-center border-2 border-dashed border-[var(--color-on-surface-variant)]/20 rounded-lg" 
                          rendered="#{empty kanbanBean.inProgressTasks}"
                          ondragover="kanbanBean.allowDrop(event)" 
@@ -102,7 +102,7 @@
                      ondragover="kanbanBean.allowDrop(event)" 
                      ondrop="kanbanBean.drop(event, 'BLOCKED')"
                      ondragleave="kanbanBean.dragLeave(event)">
-                    <p:dataList value="#{kanbanBean.blockedTasks}" var="task" itemType="none"
+                    <ace:dataList value="#{kanbanBean.blockedTasks}" var="task" renderAs="ul"
                                rendered="#{not empty kanbanBean.blockedTasks}">
                         <f:facet name="item">
                             <ui:include src="/views/kanbanTaskCard.xhtml">
@@ -110,7 +110,7 @@
                                 <ui:param name="sourceColumn" value="'BLOCKED'"/>
                             </ui:include>
                         </f:facet>
-                    </p:dataList>
+                    </ace:dataList>
                     <div class="drop-zone py-8 text-center border-2 border-dashed border-[var(--color-on-surface-variant)]/20 rounded-lg" 
                          rendered="#{empty kanbanBean.blockedTasks}"
                          ondragover="kanbanBean.allowDrop(event)" 
@@ -134,7 +134,7 @@
                      ondragover="kanbanBean.allowDrop(event)" 
                      ondrop="kanbanBean.drop(event, 'DONE')"
                      ondragleave="kanbanBean.dragLeave(event)">
-                    <p:dataList value="#{kanbanBean.doneTasks}" var="task" itemType="none"
+                    <ace:dataList value="#{kanbanBean.doneTasks}" var="task" renderAs="ul"
                                rendered="#{not empty kanbanBean.doneTasks}">
                         <f:facet name="item">
                             <ui:include src="/views/kanbanTaskCard.xhtml">
@@ -142,7 +142,7 @@
                                 <ui:param name="sourceColumn" value="'DONE'"/>
                             </ui:include>
                         </f:facet>
-                    </p:dataList>
+                    </ace:dataList>
                     <div class="drop-zone py-8 text-center border-2 border-dashed border-[var(--color-on-surface-variant)]/20 rounded-lg" 
                          rendered="#{empty kanbanBean.doneTasks}"
                          ondragover="kanbanBean.allowDrop(event)" 
@@ -156,7 +156,7 @@
     </div>
 
     <!-- Task Detail Dialog -->
-    <p:dialog widgetVar="taskDialog" header="Task Details" modal="true" 
+    <ace:dialog widgetVar="taskDialog" title="Task Details" modal="true" 
               draggable="false" resizable="false" width="700" styleClass="glass-card"
               dynamic="true" fitViewport="true">
         <div class="p-6">
@@ -177,66 +177,66 @@
                         
                         <div>
                             <label class="label-md text-[var(--color-on-surface-variant)] block mb-1">Status</label>
-                            <p:selectOneMenu value="#{kanbanBean.selectedTask.status}" styleClass="input-field w-full">
-                                <f:selectItem itemLabel="Open" itemValue="OPEN"/>
-                                <f:selectItem itemLabel="In Progress" itemValue="IN_PROGRESS"/>
-                                <f:selectItem itemLabel="Blocked" itemValue="BLOCKED"/>
-                                <f:selectItem itemLabel="Done" itemValue="DONE"/>
-                                <f:selectItem itemLabel="Migrated" itemValue="MIGRATED"/>
-                                <p:ajax event="change" listener="#{kanbanBean.updateStatus}" update="@form"/>
-                            </p:selectOneMenu>
+                        <ace:comboBox value="#{kanbanBean.selectedTask.status}" styleClass="input-field w-full">
+                            <f:selectItem itemLabel="Open" itemValue="OPEN"/>
+                            <f:selectItem itemLabel="In Progress" itemValue="IN_PROGRESS"/>
+                            <f:selectItem itemLabel="Blocked" itemValue="BLOCKED"/>
+                            <f:selectItem itemLabel="Done" itemValue="DONE"/>
+                            <f:selectItem itemLabel="Migrated" itemValue="MIGRATED"/>
+                            <ace:ajax event="change" listener="#{kanbanBean.updateStatus}" render="@form"/>
+                        </ace:comboBox>
                         </div>
                         
                         <div>
                             <label for="dueDate" class="label-md text-[var(--color-on-surface-variant)] block mb-1">Due Date</label>
-                            <p:calendar id="dueDate" value="#{kanbanBean.selectedTask.targetDate}" 
-                                       pattern="yyyy-MM-dd" styleClass="input-field w-full"
-                                       showButtonBar="true" readonlyInput="true">
-                                <p:ajax event="dateSelect" listener="#{kanbanBean.updateDueDate}" update="@form"/>
-                            </p:calendar>
+                        <ace:dateTimeEntry id="dueDate" value="#{kanbanBean.selectedTask.targetDate}" 
+                                          pattern="yyyy-MM-dd" styleClass="input-field w-full"
+                                          showButtonBar="true" readonlyInput="true">
+                            <ace:ajax event="dateSelect" listener="#{kanbanBean.updateDueDate}" render="@form"/>
+                        </ace:dateTimeEntry>
                         </div>
                         
                         <div>
                             <label for="assignee" class="label-md text-[var(--color-on-surface-variant)] block mb-1">Assignee</label>
-                            <p:autoComplete id="assignee" value="#{kanbanBean.selectedTask.assignee}" 
+                            <ace:autoCompleteEntry id="assignee" value="#{kanbanBean.selectedTask.assignee}" 
                                            completeMethod="#{kanbanBean.completeAssignee}" 
                                            styleClass="input-field w-full" dropdown="true"/>
                         </div>
                         
                         <div>
                             <label class="label-md text-[var(--color-on-surface-variant)] block mb-1">Horizon</label>
-                            <p:selectOneMenu value="#{kanbanBean.selectedTask.horizon}" styleClass="input-field w-full">
-                                <f:selectItem itemLabel="Daily" itemValue="DAILY"/>
-                                <f:selectItem itemLabel="Weekly" itemValue="WEEKLY"/>
-                                <f:selectItem itemLabel="Monthly" itemValue="MONTHLY"/>
-                                <f:selectItem itemLabel="Future" itemValue="FUTURE"/>
-                            </p:selectOneMenu>
+                        <ace:comboBox value="#{kanbanBean.selectedTask.horizon}" styleClass="input-field w-full">
+                            <f:selectItem itemLabel="Daily" itemValue="DAILY"/>
+                            <f:selectItem itemLabel="Weekly" itemValue="WEEKLY"/>
+                            <f:selectItem itemLabel="Monthly" itemValue="MONTHLY"/>
+                            <f:selectItem itemLabel="Future" itemValue="FUTURE"/>
+                        </ace:comboBox>
                         </div>
                         
                         <div>
                             <label class="label-md text-[var(--color-on-surface-variant)] block mb-1">List</label>
-                            <p:selectOneMenu value="#{kanbanBean.selectedTask.taskList.id}" styleClass="input-field w-full"
+                            <ace:comboBox value="#{kanbanBean.selectedTask.taskList.id}" styleClass="input-field w-full"
                                            converter="#{listConverter}">
                                 <f:selectItems value="#{listBean.lists}" var="l" itemLabel="#{l.name}" itemValue="#{l.id}"/>
-                            </p:selectOneMenu>
+                            </ace:comboBox>
                         </div>
                         
                         <div class="md:col-span-2">
                             <label class="label-md text-[var(--color-on-surface-variant)] block mb-1">Tags</label>
-                            <p:autoComplete value="#{kanbanBean.selectedTask.tagIds}" multiple="true"
+                            <ace:autoCompleteEntry value="#{kanbanBean.selectedTask.tagIds}" multiple="true"
                                            completeMethod="#{kanbanBean.completeTags}" 
                                            styleClass="input-field w-full" dropdown="true">
-                                <p:ajax event="itemSelect itemUnselect" listener="#{kanbanBean.updateTags}" update="@form"/>
-                            </p:autoComplete>
+                                <ace:ajax event="itemSelect itemUnselect" listener="#{kanbanBean.updateTags}" render="@form"/>
+                            </ace:autoCompleteEntry>
                         </div>
                     </div>
                     
                     <div class="mb-6">
                         <label class="label-md text-[var(--color-on-surface-variant)] block mb-1">Description</label>
-                        <p:inputTextarea value="#{kanbanBean.selectedTask.description}" rows="4" 
-                                        styleClass="input-field w-full" placeholder="Add details...">
-                            <p:ajax event="blur" listener="#{kanbanBean.updateDescription}" update="@form"/>
-                        </p:inputTextarea>
+                        <ace:textEntry value="#{kanbanBean.selectedTask.description}" rows="4" 
+                                       styleClass="input-field w-full" placeholder="Add details...">
+                            <ace:ajax event="blur" listener="#{kanbanBean.updateDescription}" render="@form"/>
+                        </ace:textEntry>
                     </div>
                     
                     <!-- Activity Log -->
@@ -254,7 +254,7 @@
                     </div>
                 </ui:fragment>
             </div>
-        </p:dialog>
+        </ace:dialog>
     </div>
 </ui:define>
 
@@ -284,7 +284,7 @@
                 const sourceColumn = ev.dataTransfer.getData('sourceColumn');
                 
                 if (taskId && sourceColumn !== targetColumn) {
-                    kanbanBean.moveTask([{name: 'taskId', value: taskId}, {name: 'targetColumn', value: targetColumn}]);
+                    ice.ace.instance('kanbanMoveRC').click();
                 }
             }
             
@@ -298,7 +298,6 @@
             });
         </script>
         
-        <p:remoteCommand name="kanbanBean.moveTask" action="#{kanbanBean.moveTask}" 
-                         update="@form" process="@this"/>
+        <ace:pushButton widgetVar="kanbanMoveRC" style="display:none" actionListener="#{kanbanBean.moveTask}" render="@form" execute="@this"/>
 </ui:define>
 </html>

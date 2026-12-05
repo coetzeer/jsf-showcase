@@ -45,7 +45,7 @@
                     </button>
                 </header>
                 <div id="p1-tasks" class="space-y-2">
-                    <p:dataList value="#{dashboardBean.highPriorityTasks}" var="task" itemType="none" 
+                    <ace:dataList value="#{dashboardBean.highPriorityTasks}" var="task" renderAs="ul" 
                                rendered="#{not empty dashboardBean.highPriorityTasks}">
                         <f:facet name="item">
                             <ui:include src="/views/taskRow.xhtml">
@@ -53,7 +53,7 @@
                                 <ui:param name="showPriority" value="false"/>
                             </ui:include>
                         </f:facet>
-                    </p:dataList>
+                    </ace:dataList>
                     <div class="empty-state py-4 text-center" rendered="#{empty dashboardBean.highPriorityTasks}">
                         <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]/30 text-3xl">flag</span>
                         <p class="body-md text-[var(--color-on-surface-variant)] mt-2">No high priority tasks</p>
@@ -74,7 +74,7 @@
                     </button>
                 </header>
                 <div id="p2-tasks" class="space-y-2">
-                    <p:dataList value="#{dashboardBean.mediumPriorityTasks}" var="task" itemType="none"
+                    <ace:dataList value="#{dashboardBean.mediumPriorityTasks}" var="task" renderAs="ul"
                                rendered="#{not empty dashboardBean.mediumPriorityTasks}">
                         <f:facet name="item">
                             <ui:include src="/views/taskRow.xhtml">
@@ -82,7 +82,7 @@
                                 <ui:param name="showPriority" value="false"/>
                             </ui:include>
                         </f:facet>
-                    </p:dataList>
+                    </ace:dataList>
                     <div class="empty-state py-4 text-center" rendered="#{empty dashboardBean.mediumPriorityTasks}">
                         <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]/30 text-3xl">flag</span>
                         <p class="body-md text-[var(--color-on-surface-variant)] mt-2">No medium priority tasks</p>
@@ -103,7 +103,7 @@
                     </button>
                 </header>
                 <div id="p3-tasks" class="space-y-2">
-                    <p:dataList value="#{dashboardBean.lowPriorityTasks}" var="task" itemType="none"
+                    <ace:dataList value="#{dashboardBean.lowPriorityTasks}" var="task" renderAs="ul"
                                rendered="#{not empty dashboardBean.lowPriorityTasks}">
                         <f:facet name="item">
                             <ui:include src="/views/taskRow.xhtml">
@@ -111,7 +111,7 @@
                                 <ui:param name="showPriority" value="false"/>
                             </ui:include>
                         </f:facet>
-                    </p:dataList>
+                    </ace:dataList>
                     <div class="empty-state py-4 text-center" rendered="#{empty dashboardBean.lowPriorityTasks}">
                         <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]/30 text-3xl">flag</span>
                         <p class="body-md text-[var(--color-on-surface-variant)] mt-2">No low priority tasks</p>
@@ -130,7 +130,7 @@
                 </h2>
             </header>
             <div class="card p-4">
-                <p:dataList value="#{dashboardBean.tomorrowTasks}" var="task" itemType="none"
+                <ace:dataList value="#{dashboardBean.tomorrowTasks}" var="task" renderAs="ul"
                            rendered="#{not empty dashboardBean.tomorrowTasks}">
                     <f:facet name="item">
                         <div class="flex items-center gap-3 py-2 px-3 hover:bg-[var(--color-surface-container-high)] rounded-md transition-colors">
@@ -139,10 +139,10 @@
                                 <h4 class="body-md truncate">#{task.title}</h4>
                                 <p class="label-md text-[var(--color-on-surface-variant)] truncate">#{task.taskList?.name}</p>
                             </div>
-                            <p:commandLink value="View" action="#{taskBean.viewTask(task.id)}" styleClass="btn-tertiary text-sm"/>
+                            <ace:link actionListener="#{taskBean.viewTask(task.id)}" render="@form" styleClass="btn-tertiary text-sm">View</ace:link>
                         </div>
                     </f:facet>
-                </p:dataList>
+                </ace:dataList>
                 <div class="empty-state py-4" rendered="#{empty dashboardBean.tomorrowTasks}">
                     <span class="material-symbols-outlined text-[var(--color-on-surface-variant)]/30 text-3xl">event</span>
                     <p class="body-md text-[var(--color-on-surface-variant)] mt-2">No tasks due tomorrow</p>
@@ -160,13 +160,12 @@
             const title = input.value.trim();
             if (title) {
                 // Submit via PrimeFaces remote command
-                PF('quickAddRC')([{name: 'taskTitle', value: title}]);
+                ice.ace.instance('quickAddRC').click();
                 input.value = '';
             }
         }
     </script>
     
-    <p:remoteCommand name="quickAddRC" action="#{dashboardBean.quickAddTask}" update="@form" 
-                     oncomplete="console.log('Task added')" process="@this"/>
+    <ace:pushButton widgetVar="quickAddRC" style="display:none" actionListener="#{dashboardBean.quickAddTask}" render="@form" execute="@this" oncomplete="console.log('Task added')"/>
 </ui:define>
 </html>

@@ -51,8 +51,8 @@
         </div>
         
         <!-- Click to open detail -->
-        <p:ajax event="click" listener="#{kanbanBean.selectTask(task)}" 
-                oncomplete="PF('taskDialog').show()" process="@this"/>
+<ace:ajax event="click" listener="#{kanbanBean.selectTask(task)}" 
+          render="@form" execute="@this" oncomplete="ice.ace.instance('taskDialog').show()"/>
     </div>
 </ui:composition>
 </html>
