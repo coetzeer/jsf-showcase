@@ -1,11 +1,11 @@
 # ADR 0006: Reduced-Scope Native Component Galleries for BootsFaces, ButterFaces and ICEfaces
 
 ## Status
-Accepted (supersedes the "convert the full Orchestra app" plan for these three vendors)
+Accepted (supersedes the "convert the full TODOME app" plan for these three vendors)
 
 ## Context
 
-The showcase started with five modules. Two of them — `jsf-mojarra` and `jsf-myfaces` — implement the full "Orchestra" application on PrimeFaces 14. The other three — `jsf-bootsfaces`, `jsf-butterfaces` and `jsf-icefaces` — were created by copying the PrimeFaces views and swapping only the XML namespace.
+The showcase started with five modules. Two of them — `jsf-mojarra` and `jsf-myfaces` — implement the full "TODOME" application on PrimeFaces 14. The other three — `jsf-bootsfaces`, `jsf-butterfaces` and `jsf-icefaces` — were created by copying the PrimeFaces views and swapping only the XML namespace.
 
 That approach does not work:
 
@@ -18,7 +18,7 @@ We still want the showcase to prove that each vendor library works in a runnable
 
 ## Decision
 
-Keep the two PrimeFaces modules (`jsf-mojarra`, `jsf-myfaces`) as the full "Orchestra" application. Add three **reduced-scope gallery modules** alongside the existing vendor modules:
+Keep the two PrimeFaces modules (`jsf-mojarra`, `jsf-myfaces`) as the full "TODOME" application. Add three **reduced-scope gallery modules** alongside the existing vendor modules:
 
 | New module | Vendor library | Stack | Port | Context path |
 |------------|----------------|-------|------|--------------|
@@ -39,7 +39,7 @@ The original `jsf-bootsfaces`, `jsf-butterfaces` and `jsf-icefaces` modules are 
 ## Alternatives Considered
 
 ### Option A: Convert the full application in the existing vendor modules (rejected)
-- Pros: one consistent Orchestra implementation per stack.
+- Pros: one consistent TODOME implementation per stack.
 - Cons: high effort; depends on components the libraries do not provide; the copied views are already broken and would need a redesign, not a rename.
 
 ### Option B: Replace the vendor modules entirely (rejected)
@@ -47,7 +47,7 @@ The original `jsf-bootsfaces`, `jsf-butterfaces` and `jsf-icefaces` modules are 
 - Cons: throws away the existing module scaffolding and makes the repository history and comparison less clear. The user wants to keep the originals for later.
 
 ### Option C: Add reduced-scope galleries and keep the originals (selected)
-- Pros: each vendor library gets a small, runnable, honest demonstration; the full Orchestra app stays on the two best-supported PrimeFaces modules; the originals remain available for a later, deliberate conversion.
+- Pros: each vendor library gets a small, runnable, honest demonstration; the full TODOME app stays on the two best-supported PrimeFaces modules; the originals remain available for a later, deliberate conversion.
 - Cons: the repository now has eight modules, and the three vendor libraries are demonstrated on a smaller surface than PrimeFaces.
 
 ## Consequences
@@ -59,7 +59,7 @@ The original `jsf-bootsfaces`, `jsf-butterfaces` and `jsf-icefaces` modules are 
 - `mvn -Preduced-scope` builds only the three galleries, which is fast.
 
 ### Negative
-- The three original vendor modules still do not implement Orchestra and are not runnable as full applications. This is explicit and intentional until they are addressed.
+- The three original vendor modules still do not implement TODOME and are not runnable as full applications. This is explicit and intentional until they are addressed.
 - The reduced-scope modules duplicate a small amount of model/bean code. That duplication is accepted for the same isolation reasons as ADR 0001.
 - Because Spring Boot 2.7 / Spring Framework 5.3 cannot read Java 27 class files, the three reduced-scope modules compile to **Java 21 bytecode** while still running on the Java 27 JDK. This is a module-local compiler setting, not a change to the project-wide Java 27 baseline.
 - ICEfaces needs the full `jsf-spring-boot-starter` (not just `mojarra-spring-boot-starter`) so that `joinfaces-autoconfigure` registers `FacesServlet`.
