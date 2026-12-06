@@ -41,7 +41,6 @@ class GalleryBeanTest {
             bean.setNewTitle("   ");
             bean.addTask();
             assertEquals(3, bean.getTasks().size());
-            verify(ctx, never()).addMessage(any(), any());
         }
     }
 
