@@ -37,7 +37,6 @@ class FiltersBeanTest {
 
     @Test
     void applyFilterHighPriority() {
-        when(tagRepository.findAllByOrderByNameAsc()).thenReturn(List.of());
         when(taskRepository.findByPriorityAndStatusNotOrderByTargetDateAsc(Priority.P1_HIGH, Status.DONE))
                 .thenReturn(List.of());
 
@@ -49,7 +48,6 @@ class FiltersBeanTest {
 
     @Test
     void applyFilterDueThisWeek() {
-        when(tagRepository.findAllByOrderByNameAsc()).thenReturn(List.of());
         when(taskRepository.findByTargetDateBetweenAndStatusNotOrderByTargetDateAsc(any(), any(), any(Status.class)))
                 .thenReturn(List.of());
 
@@ -60,7 +58,6 @@ class FiltersBeanTest {
 
     @Test
     void applyFilterBlocked() {
-        when(tagRepository.findAllByOrderByNameAsc()).thenReturn(List.of());
         when(taskRepository.findByStatusOrderByTargetDateAsc(Status.BLOCKED)).thenReturn(List.of());
 
         filtersBean.applyFilter("blocked");
@@ -70,7 +67,6 @@ class FiltersBeanTest {
 
     @Test
     void applyFilterCompleted() {
-        when(tagRepository.findAllByOrderByNameAsc()).thenReturn(List.of());
         when(taskRepository.findByStatusOrderByUpdatedAtDesc(Status.DONE)).thenReturn(List.of());
 
         filtersBean.applyFilter("completed");
@@ -107,7 +103,7 @@ class FiltersBeanTest {
         filtersBean.createTag();
 
         verify(tagRepository).save(tag);
-        assertNotNull(filtersBean.getNewTag().getName());
+        assertNull(filtersBean.getNewTag().getName());
     }
 
     @Test
@@ -145,9 +141,6 @@ class FiltersBeanTest {
 
     @Test
     void setSortOrderTriggersApplySort() {
-        when(tagRepository.findAllByOrderByNameAsc()).thenReturn(List.of());
-        when(taskRepository.findByStatusNotOrderByPriorityDescTargetDateAsc(any(Status.class))).thenReturn(List.of());
-
         filtersBean.setSortOrder("title-asc");
 
         assertEquals("title-asc", filtersBean.getSortOrder());
