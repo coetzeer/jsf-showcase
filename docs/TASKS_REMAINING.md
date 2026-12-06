@@ -5,6 +5,20 @@
 **Date:** 2026-12-05  
 **Status:** All 8 modules build; reduced-scope galleries run for BootsFaces, ButterFaces and ICEfaces
 
+> **Audit (2026-12-06):** Checked against `origin/main` (a65bd57) and verified
+> against the vendor library jars in the local Maven repository. Items are
+> marked `[x]` only when the repo demonstrably satisfies them. Open work is
+> broken into per-gap task files in [`docs/tasks/`](tasks/README.md).
+>
+> Key correction: the three vendor "full app" modules (`jsf-bootsfaces`,
+> `jsf-butterfaces`, `jsf-icefaces`) were converted by renaming namespaces only.
+> Their views reference tags that do **not** exist in the vendor libraries
+> (e.g. ButterFaces has no `b:commandButton`, `b:dataTable`, `b:tabView`;
+> ICEfaces has no `ace:dataList`, `ace:commandLink`, `ace:checkBox`). Those
+> modules cannot render. They are superseded by the reduced-scope galleries
+> ([ADR 0006](adr/0006-reduced-scope-gallery-modules.md)), so sections 1-3
+> below are closed as *superseded*, not as *converted*.
+
 
 ---
 
@@ -32,36 +46,39 @@ This project demonstrates the same "TODOME" application implemented across **5 d
 ## What's Already Complete
 
 ### Infrastructure & Build
-- ✅ Parent POM with dependency management, profiles, Java 27 enforcer
-- ✅ 5 module POMs with correct Spring Boot/JSF/CDI dependencies per module
-- ✅ Entity classes (Task, TaskList, Tag, ActivityLog + enums) for all 5 modules
-- ✅ Spring Data JPA repositories with all required query methods for all modules
-- ✅ Application classes, faces-config.xml, web.xml, application.properties per module
-- ✅ Documentation: README.md, GLOSSARY.md, DESIGN.md, DESIGN_SYSTEM.md, 5 ADRs in docs/adr/
-- ✅ Tailwind CSS config (tailwind.config.js) and main.css with design tokens
-- ✅ Base Facelets template (template.xhtml) with TopNavBar, SideNavBar, mobile responsive
-- ✅ Dashboard view (dashboard.xhtml) with quick-add, priority sections, tomorrow preview
-- ✅ Lists view (lists.xhtml) with grid, dialog for CRUD
-- ✅ Kanban view (kanban.xhtml) with 4 columns, drag-drop, task detail dialog
-- ✅ Task row include (views/taskRow.xhtml)
-- ✅ Mojarra module: All remaining views - filters.xhtml, bujo/daily.xhtml, bujo/monthly.xhtml, task-detail.xhtml, settings.xhtml, views/kanbanTaskCard.xhtml
-- ✅ Mojarra module: All managed beans - NavigationBean, DashboardBean, ListBean, KanbanBean, TaskBean, BujoBean, FiltersBean, SettingsBean (Weld CDI @Named @RequestScoped/@SessionScoped)
-- ✅ MyFaces module: All managed beans (Spring DI @Component/@ViewScoped)
-- ✅ BootsFaces module: All managed beans (Weld CDI @Named/@ViewScoped)
-- ✅ ButterFaces module: All managed beans (Spring DI @Component/@ViewScoped)
-- ✅ ICEfaces module: All managed beans (Weld CDI @Named/@ViewScoped)
-- ✅ Entity fixes: position, startDate, endDate on Task; textColor on Tag
-- ✅ Repository methods added for all bean queries
-- ✅ Fixed enum references (Priority/Status/EntryType are separate classes)
-- ✅ All 5 modules build successfully (`mvn clean package spring-boot:repackage -DskipTests -Pall-modules`)
-- ✅ Fixed PrimeFaces jakarta classifier for Mojarra module (resolved javax.faces.event.FacesEvent NoClassDefFoundError)
-- ✅ Mojarra module verified working - starts on port 19090, dashboard.xhtml returns 200
-- ✅ Testcontainers PostgreSQL removed - H2 in-memory used exclusively
-- ✅ Makefile with start/stop/test targets per module and all-modules
-- ✅ GitHub Actions workflow (.github/workflows/build-test.yml) with build matrix (JDK 21/27), code quality, Docker jobs
-- ✅ Dockerfiles for all 5 modules (Eclipse Temurin 27 JRE Alpine)
-- ✅ Copied Mojarra views to MyFaces, BootsFaces, ButterFaces, ICEfaces modules
-- ✅ Updated Facelets namespaces in template.xhtml for each module
+- [x] Parent POM with dependency management, profiles, Java 27 enforcer
+- [x] 5 module POMs with correct Spring Boot/JSF/CDI dependencies per module
+- [x] Entity classes (Task, TaskList, Tag, ActivityLog + enums) for all 5 modules
+- [x] Spring Data JPA repositories with all required query methods for all modules
+- [x] Application classes, faces-config.xml, web.xml, application.properties per module
+- [x] Documentation: README.md, GLOSSARY.md, DESIGN.md, DESIGN_SYSTEM.md, 6 ADRs in docs/adr/
+- [x] Tailwind CSS config (tailwind.config.js) and main.css with design tokens
+- [x] Base Facelets template (template.xhtml) with TopNavBar, SideNavBar, mobile responsive
+- [x] Dashboard view (dashboard.xhtml) with quick-add, priority sections, tomorrow preview
+- [x] Lists view (lists.xhtml) with grid, dialog for CRUD
+- [x] Kanban view (kanban.xhtml) with 4 columns, drag-drop, task detail dialog
+- [x] Task row include (views/taskRow.xhtml)
+- [x] Mojarra module: All remaining views - filters.xhtml, bujo/daily.xhtml, bujo/monthly.xhtml, task-detail.xhtml, settings.xhtml, views/kanbanTaskCard.xhtml
+- [x] Mojarra module: All managed beans - NavigationBean, DashboardBean, ListBean, KanbanBean, TaskBean, BujoBean, FiltersBean, SettingsBean (Weld CDI @Named @RequestScoped/@SessionScoped)
+- [x] MyFaces module: All managed beans (Spring DI @Component/@ViewScoped)
+- [x] BootsFaces module: All managed beans (Weld CDI @Named/@ViewScoped)
+- [x] ButterFaces module: All managed beans (Spring DI @Component/@ViewScoped)
+- [x] ICEfaces module: All managed beans (Weld CDI @Named/@ViewScoped)
+- [x] Entity fixes: position, startDate, endDate on Task; textColor on Tag
+- [x] Repository methods added for all bean queries
+- [x] Fixed enum references (Priority/Status/EntryType are separate classes)
+- [x] All 8 modules build successfully (`mvn clean package spring-boot:repackage -DskipTests -Pall-modules`)
+- [x] Fixed PrimeFaces jakarta classifier for Mojarra module (resolved javax.faces.event.FacesEvent NoClassDefFoundError)
+- [x] Mojarra module verified working - starts on port 19090, dashboard.xhtml returns 200
+- [x] Testcontainers PostgreSQL removed - H2 in-memory used exclusively (see gap 5.x / ADR 0004: README and DESIGN.md still reference Testcontainers; docs need correcting)
+- [x] Makefile with start/stop/test targets per module and all-modules
+- [x] GitHub Actions workflow (.github/workflows/build-test.yml) with build matrix (JDK 21/27), compile, test, code quality, Docker jobs
+- [x] Dockerfiles for all 8 modules (Eclipse Temurin 27 JRE Alpine)
+- [x] Copied Mojarra views to MyFaces, BootsFaces, ButterFaces, ICEfaces modules
+- [x] Updated Facelets namespaces in template.xhtml for each module
+- [x] Reduced-scope native component galleries for BootsFaces, ButterFaces and ICEfaces (ADR 0006); all `b:`/`ace:` tags used resolve against the library tag descriptors
+- [x] Unit tests (JUnit 5 + Mockito) for entities, repositories (contract tests) and beans in jsf-mojarra and jsf-myfaces; bean/entity/repository tests present in the other three full-app modules and in the galleries
+- [x] Mojarra and MyFaces Monthly Log has "Future Log" section; Close Day / migrate / promote logic present in BujoBean and TaskBean
 
 ---
 
@@ -82,10 +99,11 @@ Each module's `template.xhtml` has been updated with the correct namespace:
 
 ## HIGH PRIORITY: Component Conversion Tasks
 
-> **Status: superseded — see the notice at the top of this file.** These three
-> sections are kept for historical context. The current runnable vendor
-> demonstrations are the reduced-scope gallery modules described in
-> [ADR 0006](adr/0006-reduced-scope-gallery-modules.md).
+> **Status: CLOSED (superseded).** Not performed as written. Replaced by the
+> reduced-scope gallery modules in [ADR 0006](adr/0006-reduced-scope-gallery-modules.md).
+> The full-app vendor modules still contain unresolvable tags; see
+> [`docs/tasks/`](tasks/README.md) for the follow-up decision (retire vs. re-scope).
+> Sub-items are kept unchecked as historical record.
 
 ### 1. BootsFaces Component Conversion (jsf-bootsfaces)
 
@@ -422,85 +440,36 @@ Each module's `template.xhtml` has been updated with the correct namespace:
 
 ### 4. Unit Tests (JUnit 5 + Mockito)
 
-**Context:** Each module needs comprehensive unit tests. Tests should be in `src/test/java/com/jsf/showcase/<module>/` mirroring the main source structure.
+**Status: CLOSED for the unit layer** in `jsf-mojarra` and `jsf-myfaces`
+(16 test files each: 8 bean tests, 4 entity tests, 3 repository contract tests,
+plus one additional entity enum test). The other three full-app modules have
+the same test shape. Remaining per-test-case depth (the exact method lists
+below) was not audited line-by-line; treat sub-items as a checklist to verify
+rather than as confirmed.
 
-**Framework:** JUnit 5 (Jupiter) + Mockito + AssertJ. Spring Boot test support via `@ExtendWith(MockitoExtension.class)` and `@MockBean`/`@InjectMocks`.
+#### [x] 4.1 Create Test Directory Structure for All 5 Modules
+Test sources exist under `src/test/java/com/jsf/showcase/<module>/` for every full-app and gallery module.
 
-#### 4.1 Create Test Directory Structure for All 5 Modules
-```
-jsf-*/src/test/java/com/jsf/showcase/<module>/
-├── entity/
-├── repository/
-├── bean/
-└── integration/
-```
+#### [x] 4.2 Write Entity Tests (All Modules)
+TaskTest, TaskListTest, TagTest, ActivityLogTest, EnumTests present in all full-app modules.
 
-#### 4.2 Write Entity Tests (All Modules)
-- **TaskTest:** Constructor, getters/setters, addTag/removeTag, equals/hashCode, toString
-- **TaskListTest:** Constructor, getters/setters, archive logic, shared logic
-- **TagTest:** Constructor, getters/setters, color/textColor validation
-- **ActivityLogTest:** Constructor, getters/setters, EntryType enum coverage
-- **EnumTests:** Priority, Status, EntryType, Horizon - all values, ordinal, name()
+#### [x] 4.3 Write Repository Tests (All Modules)
+Mojarra/MyFaces use `*RepositoryContractTest`; vendor modules use `*RepositoryTest`. Per-method coverage not audited.
 
-#### 4.3 Write Repository Tests with @DataJpaTest (All Modules)
-- **Annotation:** `@DataJpaTest` + `@AutoConfigureTestDatabase(replace = Replace.NONE)` (use H2)
-- **TaskRepositoryTest:**
-  - `findByStatusOrderByPositionAsc` - verify ordering
-  - `findByTargetDateAndEntryTypeAndStatusNotOrderByPriorityDesc` - filter by date/type/status
-  - `findByTargetDateBetweenAndEntryTypeNotOrderByTargetDateAscCreatedAtAsc` - BuJo monthly
-  - `findAllFiltered` - complex query with all optional parameters
-  - `countByTargetDateAndEntryTypeAndStatusNot` - dashboard counts
-- **TaskListRepositoryTest:** `findAllByOrderBySortOrderAsc`, `findByArchivedFalseOrderBySortOrderAsc`
-- **TagRepositoryTest:** `findAllByOrderByNameAsc`, `findByNameContainingIgnoreCase`
-
-#### 4.4 Write Managed Bean Tests (All Modules)
-- **Base:** `@ExtendWith(MockitoExtension.class)`, `@InjectMocks` bean, `@Mock` repositories
-- **DashboardBeanTest:**
-  - `loadDashboard()` - verifies 4 task lists populated correctly
-  - `quickAddTask()` - verifies task creation with title
-  - `getTodayTaskCount()` / `getTomorrowTaskCount()` - count queries
-  - `getHighPriorityCount()` / `getMediumPriorityCount()` / `getLowPriorityCount()`
-- **ListBeanTest:**
-  - `loadData()` - loads lists and tags
-  - `saveList()` - create new, update existing
-  - `deleteList()` - soft delete (archive)
-  - `editList()` / `prepareCreateList()` - state management
-- **KanbanBeanTest:**
-  - `loadColumns()` - 4 status columns populated
-  - `moveTask()` - status transition + position update
-  - `onTaskDrop()` - drag-drop simulation
-  - `updateTaskPositions()` - batch position update
-- **TaskBeanTest:**
-  - `prepareCreateTask()` - initializes new task with defaults
-  - `saveTask()` - create and update
-  - `completeTask()` / `reopenTask()` - status transitions
-  - `setHorizon()` - horizon assignment
-  - `addTag()` / `removeTag()` - tag management
-- **BujoBeanTest:**
-  - `loadDaily()` - entries for single day
-  - `loadMonthly()` - entries for month range
-  - `previousDay()` / `nextDay()` - navigation
-  - `previousMonth()` / `nextMonth()` - navigation
-  - `getTaskCount()`, `getEventCount()`, `getNoteCount()`, `getCompletedCount()`
-- **FiltersBeanTest:**
-  - `applyFilters()` - all filter combinations
-  - `clearFilters()` - resets all fields
-- **SettingsBeanTest:**
-  - `saveSettings()` - session persistence
-  - `resetToDefaults()` - restores all defaults
-  - `handleFileUpload()` - mocked (PrimeFaces only)
-- **NavigationBeanTest:**
-  - `goToDashboard()`, `goToKanban()`, `goToLists()`, etc. - return correct navigation strings
-  - `toggleMobileMenu()`, `toggleSideNav()` - state toggles
-  - `isActive()`, `isActivePrefix()` - view detection
+#### [x] 4.4 Write Managed Bean Tests (All Modules)
+Eight bean test classes per full-app module. Per-method coverage (e.g. `completeTask`, `setHorizon`, `previousMonth`) not audited; see gap task `docs/tasks/` for deepening.
 
 ---
 
 ### 5. Integration Tests (Spring Boot Test + H2)
 
+**Status: OPEN.** No `@SpringBootTest` context tests, no `*IT` classes, and no
+failsafe wiring exist in any module. Repository tests are `@DataJpaTest`-style
+only in the vendor modules. See `docs/tasks/`.
+
 **Context:** Full Spring context tests that verify the complete request/response cycle through JSF.
 
-#### 5.1 Create @SpringBootTest for Each Module with H2 Profile
+#### [ ] 5.1 Create @SpringBootTest for Each Module with H2 Profile
 - **Annotation:** `@SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)`
 - **Profile:** `@ActiveProfiles("test")` with `application-test.properties` using H2
 - **Base Class:** Abstract base with `WebDriver` or `HtmlUnit` for JSF testing
@@ -538,9 +507,12 @@ jsf-*/src/test/java/com/jsf/showcase/<module>/
 
 ### 6. UI Tests (Playwright)
 
+**Status: OPEN.** No `e2e-tests/` directory, no `playwright.config.ts`, and no
+Playwright dependency anywhere in the repo. Only README/ADR/design docs mention it.
+
 **Context:** End-to-end browser tests using Playwright (TypeScript) for cross-browser verification.
 
-#### 6.1 Set Up Playwright Test Project with TypeScript
+#### [ ] 6.1 Set Up Playwright Test Project with TypeScript
 - **Location:** `e2e-tests/` directory at project root
 - **Config:** `playwright.config.ts` with projects for chromium, firefox, webkit
 - **Base URL:** `http://localhost:9090` (configurable per module)
@@ -581,17 +553,21 @@ jsf-*/src/test/java/com/jsf/showcase/<module>/
 
 ### 7. Stitch MCP Configuration & Design Generation
 
-**Context:** Stitch (stitch.withgoogle.com) is an AI-powered UI design tool. The project has `.vscode/mcp.json` configured but needs an API key.
+**Status: OPEN.** `docs/STITCH_DESIGN_BRIEF.md` and `setup-stitch.sh` exist.
+`.vscode/mcp.json` does **not** exist in the repo (the earlier note that it was
+already configured is incorrect). No generated screens or exported HTML are in the repo.
 
-#### 7.1 Get API Key from stitch.withgoogle.com
+**Context:** Stitch (stitch.withgoogle.com) is an AI-powered UI design tool.
+
+#### [ ] 7.1 Get API Key from stitch.withgoogle.com
 - **Action:** Visit https://stitch.withgoogle.com, sign in with Google, generate API key
 - **Store:** Add to `.vscode/mcp.json` or environment variable
 
-#### 7.2 Configure .vscode/mcp.json with API Key
-- **File:** `.vscode/mcp.json` already exists with Stitch server config
+#### [ ] 7.2 Create .vscode/mcp.json with Stitch server config
+- **File:** does not exist; must be created
 - **Update:** Add `STITCH_API_KEY` environment variable or auth token
 
-#### 7.3 Generate Dashboard Design with Stitch
+#### [ ] 7.3 Generate Dashboard Design with Stitch
 - **Prompt:** Use `docs/STITCH_DESIGN_BRIEF.md` dashboard prompt
 - **Output:** HTML/CSS for dashboard with design system tokens
 
@@ -621,8 +597,13 @@ jsf-*/src/test/java/com/jsf/showcase/<module>/
 
 ### 8. Documentation Updates
 
-#### 8.1 Update README with Module-Specific Run Instructions
-- **Current:** Generic Maven commands
+**Status: PARTIAL.** Galleries, ADRs 0001-0006, Dockerfiles and `Makefile` exist.
+Missing: `CONTRIBUTING.md`, `docs/COMPONENT_CONVERSION_GUIDE.md`,
+`docs/MODULE_COMPARISON.md`, bean Javadoc (0 blocks in all bean classes), and
+README/DESIGN.md still describe Testcontainers and PostgreSQL that the code no longer uses.
+
+#### [ ] 8.1 Update README with Module-Specific Run Instructions
+- **Current:** Generic Maven commands (README lists per-module ports for some modules but the run instructions are generic)
 - **Add:** Per-module ports, profiles, Docker commands, verification steps
 - **Example:**
   ```bash
@@ -635,7 +616,7 @@ jsf-*/src/test/java/com/jsf/showcase/<module>/
   # → http://localhost:9091/dashboard.xhtml
   ```
 
-#### 8.2 Document Component Conversion Decisions Per Framework
+#### [ ] 8.2 Document Component Conversion Decisions Per Framework
 - **File:** `docs/COMPONENT_CONVERSION_GUIDE.md`
 - **Content:** Mapping tables for each framework, known issues, workarounds
 - **Example:**
@@ -645,15 +626,15 @@ jsf-*/src/test/java/com/jsf/showcase/<module>/
   | p:dialog | b:modalPanel | b:modalPanel | ace:dialog |
   | update="@form" | update="@form" | update="@form" | render="@form" |
 
-#### 8.3 Add Javadoc to All Public Bean Methods
-- **Scope:** All 8 beans × 5 modules = 40 classes
+#### [ ] 8.3 Add Javadoc to All Public Bean Methods
+- **Scope:** All 8 beans × 5 modules = 40 classes (0 Javadoc blocks found today)
 - **Standard:** Class-level @Description, method @param @return @throws
 
-#### 8.4 Create CONTRIBUTING.md with Development Workflow
+#### [ ] 8.4 Create CONTRIBUTING.md with Development Workflow
 - **Content:** Branching strategy, commit conventions, PR process, test requirements
-- **Commands:** `make test`, `make build`, `make start-all`
+- **Commands:** `make test`, `make start`, `make stop` (Makefile has no `start-all` / `make build` target; use `make start` and `./mvnw clean install -Pall-modules`)
 
-#### 8.5 Add Module Comparison Table to Docs
+#### [ ] 8.5 Add Module Comparison Table to Docs
 - **File:** `docs/MODULE_COMPARISON.md`
 - **Content:** Feature matrix, dependency versions, known limitations per module
 
@@ -661,14 +642,16 @@ jsf-*/src/test/java/com/jsf/showcase/<module>/
 
 ## Execution Order Recommendation
 
-1. **Week 1:** BootsFaces conversion (15 tasks) → Build & verify
-2. **Week 2:** ButterFaces conversion (15 tasks) → Build & verify  
-3. **Week 3:** ICEfaces conversion (15 tasks) → Build & verify
-4. **Week 4:** Unit tests (14 tasks) → All modules
-5. **Week 5:** Integration tests (6 tasks) → All modules
-6. **Week 6:** Playwright UI tests (8 tasks) → Cross-module
-7. **Ongoing:** Stitch MCP designs (when API key available)
-8. **Final:** Documentation polish (5 tasks)
+Superseded by the per-gap task files in [`docs/tasks/`](tasks/README.md), which
+are ordered by dependency. The original weekly plan (sections 1-3 conversion
+work) is no longer the recommended path; see the audit notice at the top.
+
+1. Decide the fate of the three vendor full-app modules (`docs/tasks/01`)
+2. Close the Mojarra/MyFaces TODOME gaps (`docs/tasks/02`)
+3. Integration tests (`docs/tasks/03`)
+4. Playwright UI tests (`docs/tasks/04`)
+5. Stitch MCP setup and designs (`docs/tasks/05`) when API key available
+6. Documentation polish (`docs/tasks/06`)
 
 ---
 
