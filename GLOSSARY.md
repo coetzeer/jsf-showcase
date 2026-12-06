@@ -1,6 +1,6 @@
 # Glossary
 
-This glossary defines the core domain terms used in the JSF Showcase "Orchestra" todo application.
+This glossary defines the core domain terms used in the JSF Showcase "TODOME" todo application.
 
 ---
 
