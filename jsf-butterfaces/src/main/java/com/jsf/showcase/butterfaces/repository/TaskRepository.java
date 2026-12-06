@@ -87,7 +87,7 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
 
     List<Task> findByTargetDateAfterAndEntryTypeOrderByTargetDateAsc(LocalDate targetDate, EntryType entryType);
 
-    @Query("SELECT t FROM Task t WHERE (:tagId IS NULL OR t.tags.id = :tagId) AND (:listId IS NULL OR t.taskList.id = :listId) AND (:status IS NULL OR t.status = :status) AND (:priority IS NULL OR t.priority = :priority) AND (:entryType IS NULL OR t.entryType = :entryType) AND (:dateFrom IS NULL OR t.targetDate >= :dateFrom) AND (:dateTo IS NULL OR t.targetDate <= :dateTo) ORDER BY t.priority DESC, t.targetDate ASC")
+    @Query("SELECT t FROM Task t WHERE (:tagId IS NULL OR EXISTS (SELECT tag FROM Tag tag WHERE tag MEMBER OF t.tags AND tag.id = :tagId)) AND (:listId IS NULL OR t.taskList.id = :listId) AND (:status IS NULL OR t.status = :status) AND (:priority IS NULL OR t.priority = :priority) AND (:entryType IS NULL OR t.entryType = :entryType) AND (:dateFrom IS NULL OR t.targetDate >= :dateFrom) AND (:dateTo IS NULL OR t.targetDate <= :dateTo) ORDER BY t.priority DESC, t.targetDate ASC")
     List<Task> findAllFiltered(@Param("tagId") Long tagId, @Param("listId") Long listId,
                                @Param("status") Status status, @Param("priority") Priority priority, @Param("entryType") EntryType entryType,
                                @Param("dateFrom") LocalDate dateFrom, @Param("dateTo") LocalDate dateTo);

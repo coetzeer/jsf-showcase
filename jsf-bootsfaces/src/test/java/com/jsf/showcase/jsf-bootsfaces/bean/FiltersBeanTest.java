@@ -33,7 +33,6 @@ class FiltersBeanTest {
 
     @Test
     void applyFilterHighPriority() {
-        when(tagRepository.findAllByOrderByNameAsc()).thenReturn(List.of());
         when(taskRepository.findByPriorityAndStatusNotOrderByTargetDateAsc(Priority.P1_HIGH, Status.DONE))
                 .thenReturn(List.of());
 
@@ -45,7 +44,6 @@ class FiltersBeanTest {
 
     @Test
     void applyFilterBlocked() {
-        when(tagRepository.findAllByOrderByNameAsc()).thenReturn(List.of());
         when(taskRepository.findByStatusOrderByTargetDateAsc(Status.BLOCKED)).thenReturn(List.of());
 
         filtersBean.applyFilter("blocked");

@@ -88,6 +88,7 @@ public class FiltersBean {
 
     private void applySort() {
         if (filteredTasks == null) return;
+        filteredTasks = new ArrayList<>(filteredTasks);
 
         switch (sortOrder) {
             case "due-date-asc":

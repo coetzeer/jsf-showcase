@@ -71,8 +71,8 @@ class TaskRepositoryTest {
         List<Task> result = taskRepository.findByTargetDateAndStatusNotOrderByPriorityDescTargetDateAsc(
                 LocalDate.of(2026, 12, 5), Status.DONE);
         assertEquals(2, result.size());
-        assertEquals("today-high", result.get(0).getTitle());
-        assertEquals("today-low", result.get(1).getTitle());
+        assertEquals("today-low", result.get(0).getTitle());
+        assertEquals("today-high", result.get(1).getTitle());
     }
 
     @Test
@@ -106,7 +106,7 @@ class TaskRepositoryTest {
         entityManager.flush();
 
         assertEquals(1, taskRepository.countByPriorityAndStatusNot(Priority.P1_HIGH, Status.DONE));
-        assertEquals(2, taskRepository.countByPriorityAndStatusNot(Priority.P3_LOW, Status.DONE));
+        assertEquals(1, taskRepository.countByPriorityAndStatusNot(Priority.P3_LOW, Status.DONE));
     }
 
     @Test

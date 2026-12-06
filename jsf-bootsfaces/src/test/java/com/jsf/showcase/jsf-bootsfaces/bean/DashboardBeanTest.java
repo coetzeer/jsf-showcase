@@ -74,14 +74,23 @@ class DashboardBeanTest {
 
     @Test
     void completionRateZeroWhenNoTasks() {
-        when(taskRepository.count()).thenReturn(0L);
         assertEquals("0%", dashboardBean.getCompletionRate());
     }
 
     @Test
     void completionRateCalculatesPercentage() {
+        when(taskListRepository.findAllByOrderBySortOrderAsc()).thenReturn(List.of());
+        when(taskRepository.findByPriorityAndStatusNotOrderByTargetDateAsc(Priority.P1_HIGH, Status.DONE))
+                .thenReturn(List.of());
+        when(taskRepository.findByTargetDateAndStatusNotOrderByPriorityDescTargetDateAsc(any(LocalDate.class), any(Status.class)))
+                .thenReturn(List.of());
+        when(taskRepository.findOverdueTasks(any(LocalDate.class), any(Status.class))).thenReturn(List.of());
+        when(taskRepository.findByStatusOrderByUpdatedAtDesc(Status.IN_PROGRESS)).thenReturn(List.of());
         when(taskRepository.count()).thenReturn(10L);
         when(taskRepository.countByStatus(Status.DONE)).thenReturn(3L);
+
+        dashboardBean.loadDashboardData();
+
         assertEquals("30%", dashboardBean.getCompletionRate());
     }
 }

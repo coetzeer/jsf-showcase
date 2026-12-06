@@ -81,7 +81,6 @@ class SettingsBeanTest {
 
     @Test
     void saveListIgnoresBlankName() {
-        when(taskListRepository.findAllByOrderBySortOrderAsc()).thenReturn(List.of());
         settingsBean.getCurrentList().setName("   ");
         settingsBean.saveList();
         verify(taskListRepository, never()).save(any());
@@ -91,6 +90,7 @@ class SettingsBeanTest {
     void saveListSavesAndReloads() {
         when(taskListRepository.findAllByOrderBySortOrderAsc()).thenReturn(List.of());
         when(taskListRepository.save(any(TaskList.class))).thenAnswer(inv -> inv.getArgument(0));
+        settingsBean.loadData();
         settingsBean.prepareCreateList();
         settingsBean.getCurrentList().setName("New List");
         settingsBean.saveList();

@@ -69,6 +69,7 @@ class SettingsBeanTest {
         when(taskListRepository.findAllByOrderBySortOrderAsc()).thenReturn(List.of());
         when(taskListRepository.save(any(TaskList.class))).thenAnswer(inv -> inv.getArgument(0));
 
+        settingsBean.loadData();
         settingsBean.prepareCreateList();
         settingsBean.getCurrentList().setName("New List");
         settingsBean.saveList();
