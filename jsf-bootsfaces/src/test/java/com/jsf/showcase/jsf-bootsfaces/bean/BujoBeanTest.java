@@ -60,8 +60,6 @@ class BujoBeanTest {
 
     @Test
     void previousMonthAndNextMonthShiftMonth() {
-        when(taskListRepository.findAllByOrderBySortOrderAsc()).thenReturn(List.of());
-        when(tagRepository.findAllByOrderByNameAsc()).thenReturn(List.of());
         when(taskRepository.findByTargetDateBetweenOrderByPriorityDescTargetDateAsc(any(), any())).thenReturn(List.of());
         when(taskRepository.findByTargetDateAfterOrderByTargetDateAsc(any())).thenReturn(List.of());
 
@@ -78,8 +76,6 @@ class BujoBeanTest {
         Task task = new Task("T");
         task.setStatus(Status.OPEN);
         when(taskRepository.save(any(Task.class))).thenAnswer(inv -> inv.getArgument(0));
-        when(taskListRepository.findAllByOrderBySortOrderAsc()).thenReturn(List.of());
-        when(tagRepository.findAllByOrderByNameAsc()).thenReturn(List.of());
 
         bujoBean.toggleTaskComplete(task);
 
@@ -91,8 +87,6 @@ class BujoBeanTest {
     void migrateTaskSetsMigratedAndTomorrow() {
         Task task = new Task("T");
         when(taskRepository.save(any(Task.class))).thenAnswer(inv -> inv.getArgument(0));
-        when(taskListRepository.findAllByOrderBySortOrderAsc()).thenReturn(List.of());
-        when(tagRepository.findAllByOrderByNameAsc()).thenReturn(List.of());
 
         bujoBean.migrateTask(task);
 
@@ -104,8 +98,6 @@ class BujoBeanTest {
     void migrateToTomorrowSetsOpenAndTomorrow() {
         Task task = new Task("T");
         when(taskRepository.save(any(Task.class))).thenAnswer(inv -> inv.getArgument(0));
-        when(taskListRepository.findAllByOrderBySortOrderAsc()).thenReturn(List.of());
-        when(tagRepository.findAllByOrderByNameAsc()).thenReturn(List.of());
 
         bujoBean.migrateToTomorrow(task);
 
@@ -119,8 +111,6 @@ class BujoBeanTest {
         task.setStatus(Status.DONE);
         task.setTargetDate(LocalDate.of(2026, 12, 1));
         when(taskRepository.save(any(Task.class))).thenAnswer(inv -> inv.getArgument(0));
-        when(taskListRepository.findAllByOrderBySortOrderAsc()).thenReturn(List.of());
-        when(tagRepository.findAllByOrderByNameAsc()).thenReturn(List.of());
 
         bujoBean.promoteToMonthly(task);
 
@@ -131,8 +121,6 @@ class BujoBeanTest {
     @Test
     void discardTaskDeletesTask() {
         Task task = new Task("T");
-        when(taskListRepository.findAllByOrderBySortOrderAsc()).thenReturn(List.of());
-        when(tagRepository.findAllByOrderByNameAsc()).thenReturn(List.of());
 
         bujoBean.discardTask(task);
 
@@ -143,7 +131,6 @@ class BujoBeanTest {
     void completeTagsFiltersByQuery() {
         Tag tag1 = new Tag("Work");
         Tag tag2 = new Tag("Personal");
-        when(taskListRepository.findAllByOrderBySortOrderAsc()).thenReturn(List.of());
         when(tagRepository.findAllByOrderByNameAsc()).thenReturn(List.of(tag1, tag2));
 
         bujoBean.loadDaily();

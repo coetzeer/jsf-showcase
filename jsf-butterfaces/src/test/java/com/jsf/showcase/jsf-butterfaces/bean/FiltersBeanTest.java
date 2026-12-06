@@ -38,8 +38,6 @@ class FiltersBeanTest {
 
     @Test
     void applyFiltersCallsRepository() {
-        when(tagRepository.findAllByOrderByNameAsc()).thenReturn(List.of());
-        when(taskListRepository.findAllByOrderBySortOrderAsc()).thenReturn(List.of());
         when(taskRepository.findAllFiltered(null, null, null, null, null, null, null)).thenReturn(List.of());
 
         filtersBean.applyFilters();
@@ -49,8 +47,6 @@ class FiltersBeanTest {
 
     @Test
     void applyFiltersWithTagAndStatus() {
-        when(tagRepository.findAllByOrderByNameAsc()).thenReturn(List.of());
-        when(taskListRepository.findAllByOrderBySortOrderAsc()).thenReturn(List.of());
         when(taskRepository.findAllFiltered(1L, null, Status.DONE, null, null, null, null)).thenReturn(List.of());
 
         Tag tag = new Tag("Work");

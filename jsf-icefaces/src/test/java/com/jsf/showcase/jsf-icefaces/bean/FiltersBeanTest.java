@@ -124,7 +124,6 @@ class FiltersBeanTest {
 
     @Test
     void createTagIgnoresBlankName() {
-        when(tagRepository.findAllByOrderByNameAsc()).thenReturn(List.of());
         filtersBean.getNewTag().setName("   ");
         filtersBean.createTag();
         verify(tagRepository, never()).save(any());
@@ -138,8 +137,7 @@ class FiltersBeanTest {
         filtersBean.createTag();
 
         verify(tagRepository).save(argThat(t -> "New Tag".equals(t.getName())));
-        assertNotNull(filtersBean.getNewTag().getName());
-        assertTrue(filtersBean.getNewTag().getName().isEmpty());
+        assertNull(filtersBean.getNewTag().getName());
     }
 
     @Test

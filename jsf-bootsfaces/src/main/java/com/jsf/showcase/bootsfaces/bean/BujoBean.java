@@ -222,6 +222,9 @@ public class BujoBean {
     }
 
     public List<Tag> completeTags(String query) {
+        if (allTags == null) {
+            allTags = tagRepository.findAllByOrderByNameAsc();
+        }
         return allTags.stream()
                 .filter(t -> t.getName().toLowerCase().contains(query.toLowerCase()))
                 .collect(Collectors.toList());

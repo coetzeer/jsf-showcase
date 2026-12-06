@@ -77,7 +77,6 @@ class TaskBeanTest {
     void saveTaskSavesNewTaskWithDefaults() {
         Task task = new Task("New Task");
         taskBean.setTask(task);
-        when(taskListRepository.findAllByOrderBySortOrderAsc()).thenReturn(List.of());
         when(taskRepository.save(any(Task.class))).thenAnswer(inv -> inv.getArgument(0));
 
         String result = taskBean.saveTask();

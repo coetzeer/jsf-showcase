@@ -89,6 +89,7 @@ class ListBeanTest {
         when(taskListRepository.findAllByOrderBySortOrderAsc()).thenReturn(List.of());
         when(taskListRepository.save(any(TaskList.class))).thenAnswer(inv -> inv.getArgument(0));
 
+        listBean.loadLists();
         listBean.setNewListName("New List");
         listBean.saveList();
 
